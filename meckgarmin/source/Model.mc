@@ -45,6 +45,10 @@ class Model {
     var admin = null;            // repeater session: {:pubkey, :prefix, :name, :state, :sentAt}
     var cli = null;              // last CLI command: {:cmd, :label, :state, :text, :sentAt}
     var telem = null;            // sensor telemetry: {:pubkey, :name, :state, :rows, :at, :sentAt, :waitS}
+    var lgAvailable = false;     // the node is a Meck-P4 with LoRaGotchi (hello flag)
+    var lgPage = null;           // last LoRaGotchi page: {:what, :flags, :page, :poop, :clean, :feed, :alert, :items}
+    var lgInputSeq = 0;          // counts LoRaGotchi button replies
+    var lgInputResult = 0;       // last reply: 0 stay, 1 exit, 2 home (tank), 3 open the fish screen
 
     // Meck-style toast: shown centred for 2.5 seconds.
     function showToast(t) {
@@ -111,6 +115,13 @@ class Model {
             t += msgs.get(ks[i]).size();
         }
         return t;
+    }
+
+    // A LoRaGotchi button reply.
+    function lgInputDone(r) {
+        lgInputResult = r;
+        lgInputSeq++;
+        WatchUi.requestUpdate();
     }
 
     // ---- repeater admin ----

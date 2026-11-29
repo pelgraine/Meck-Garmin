@@ -14,7 +14,7 @@ using Toybox.Time.Gregorian;
 class HomeView extends WatchUi.View {
 
     const RING_R     = 112;   // arc radius (screen radius is 120)
-    const RING_SPAN  = 60;    // degrees per segment (72 per slot, 12 gap)
+    const RING_GAP   = 12;    // degrees between segments (five: 72 per slot, 60 drawn)
     const SEL_PEN    = 8;     // pen width of the selected segment
     const IDLE_PEN   = 3;     // pen width of the other four
     const INFO_Y     = 48;    // top of the name / volts / battery line
@@ -42,6 +42,17 @@ class HomeView extends WatchUi.View {
             {:label => "Trace",      :color => 0xFF0000},   // pure red
             {:label => "Favourites", :color => 0xFFEB3B}
         ];
+    }
+
+    // The options on the ring: the five, plus LoRaGotchi while the node is a
+    // Meck-P4 with LoRaGotchi.
+    function tiles() {
+        if (!gModel.lgAvailable) {
+            return _tiles;
+        }
+        var t = _tiles.slice(0, _tiles.size());
+        t.add({:label => "LoRaGotchi", :color => 0x00BCD4});
+        return t;
     }
 
     function onShow() {
@@ -82,17 +93,21 @@ class HomeView extends WatchUi.View {
         dc.clear();
         var fh = dc.getFontHeight(Draw.FONT);
 
-        // ring: slot i is centred at 90 - 72i degrees (Garmin angles run
+        var tl = tiles();
+        if (_sel >= tl.size()) { _sel = 0; }
+        var slot = 360 / tl.size();
+        var span = slot - RING_GAP;
+        // ring: slot i is centred at 90 - slot*i degrees (Garmin angles run
         // counter-clockwise from 3 o'clock, so 90 is 12 o'clock); each arc
         // is drawn clockwise from centre+30 to centre-30
-        for (var i = 0; i < _tiles.size(); i++) {
-            var c = 90 - 72 * i;
-            var a0 = c + RING_SPAN / 2;
-            var a1 = c - RING_SPAN / 2;
+        for (var i = 0; i < tl.size(); i++) {
+            var c = 90 - slot * i;
+            var a0 = c + span / 2;
+            var a1 = c - span / 2;
             if (a0 < 0) { a0 += 360; }
             if (a1 < 0) { a1 += 360; }
             if (i == _sel) {
-                dc.setColor(_tiles[i].get(:color), Graphics.COLOR_TRANSPARENT);
+                dc.setColor(tl[i].get(:color), Graphics.COLOR_TRANSPARENT);
                 dc.setPenWidth(SEL_PEN);
             } else {
                 dc.setColor(Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
@@ -132,14 +147,14 @@ class HomeView extends WatchUi.View {
         var dateStr = "" + g.day_of_week + " " + g.day + " " + g.month;
         dc.drawText(Draw.CX, DATE_CY, LINE_FONT, dateStr, MID);
 
-        var label = _tiles[_sel].get(:label);
+        var label = tl[_sel].get(:label);
         if (_sel == 0) {
             var unread = gModel.totalUnread();
             if (unread > 0) {
                 label = label + "  " + unread;
             }
         }
-        dc.setColor(_tiles[_sel].get(:color), Graphics.COLOR_TRANSPARENT);
+        dc.setColor(tl[_sel].get(:color), Graphics.COLOR_TRANSPARENT);
         dc.drawText(Draw.CX, SEL_CY, LINE_FONT, label, MID);
 
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
@@ -151,7 +166,8 @@ class HomeView extends WatchUi.View {
     }
 
     function move(d) {
-        _sel = (_sel + d + _tiles.size()) % _tiles.size();
+        var n = tiles().size();
+        _sel = (_sel + d + n) % n;
         WatchUi.requestUpdate();
     }
 
@@ -168,9 +184,12 @@ class HomeView extends WatchUi.View {
         } else if (_sel == 3) {
             var tv = new TraceView();
             WatchUi.pushView(tv, new TraceDelegate(tv), WatchUi.SLIDE_LEFT);
-        } else {
+        } else if (_sel == 4) {
             var fv = new FavouritesView();
             WatchUi.pushView(fv, new FavouritesDelegate(fv), WatchUi.SLIDE_LEFT);
+        } else if (_sel == 5 && gModel.lgAvailable) {
+            var lv = new LgTankView();
+            WatchUi.pushView(lv, new LgTankDelegate(lv), WatchUi.SLIDE_LEFT);
         }
     }
 }

@@ -33,6 +33,8 @@ module Proto {
     const CMD_MECK_DISCOVER_GET    = 0x75;
     const CMD_MECK_GET_FAV         = 0x76;
     const CMD_MECK_RESOLVE         = 0x77;
+    const CMD_LG_PAGE              = 0x78;   // Meck-P4 LoRaGotchi: [what][start item]
+    const CMD_LG_INPUT             = 0x79;   // Meck-P4 LoRaGotchi: [kind][key]
 
     const RESP_OK                  = 0;
     const RESP_ERR                 = 1;
@@ -54,6 +56,8 @@ module Proto {
     const RESP_MECK_DISCOVER       = 0x65;
     const RESP_MECK_FAV            = 0x66;
     const RESP_MECK_RESOLVE        = 0x67;
+    const RESP_LG_PAGE             = 0x68;
+    const RESP_LG_INPUT            = 0x69;
     const PUSH_MSG_WAITING         = 0x83;
     const PUSH_LOGIN_SUCCESS       = 0x85;
     const PUSH_LOGIN_FAIL          = 0x86;
@@ -95,6 +99,9 @@ class NodeLink extends Ble.BleDelegate {
     var _radioPending = null; // preset being applied (Settings > Radio)
     var _target = null;       // ScanResult of the node picked from the list
     var _found = [];          // ScanResults of nodes seen while picking
+    var _lgBusy = false;      // a LoRaGotchi page request is in flight
+    var _lgItems = [];        // items of the page being collected
+    var _lgHead = null;       // its header
 
     function initialize() {
         BleDelegate.initialize();
@@ -250,6 +257,9 @@ class NodeLink extends Ble.BleDelegate {
             _awaitEnc = false;
             _q = [];
             _rxBuf = null;
+            _lgBusy = false;
+            gModel.lgAvailable = false;
+            gModel.lgPage = null;
             gSched.cancel("timeout");
             gSched.after(2000, "rescan", method(:startScan));
         } else {
@@ -330,6 +340,9 @@ class NodeLink extends Ble.BleDelegate {
 
     function beginSession() {
         gModel.setStatus("Handshake...");
+        gModel.lgAvailable = false;
+        gModel.lgPage = null;
+        _lgBusy = false;
         _q = [];
         _inflight = null;
         enqueue([Proto.CMD_DEVICE_QUERY, 3]b);
@@ -383,6 +396,9 @@ class NodeLink extends Ble.BleDelegate {
 
     function onTimeout() {
         if (_inflight != null) {
+            if (_inflight[0] == Proto.CMD_LG_PAGE) {
+                _lgBusy = false;
+            }
             System.println("[link] timeout on cmd " + _inflight[0]);
             _inflight = null;
             _txSlices = null;
@@ -561,6 +577,8 @@ class NodeLink extends Ble.BleDelegate {
             if (f.size() > 3) {
                 gModel.bph = f[3];
             }
+            // [ext_ver][canned][bph][scopes][flags]: flags 1 = LoRaGotchi (Meck-P4)
+            gModel.lgAvailable = (f.size() > 5) && ((f[5] & 0x01) != 0);
             finishHandshake(slots);
         } else if (code == Proto.RESP_CHANNEL_INFO) {
             if (f.size() >= 34) {
@@ -588,6 +606,10 @@ class NodeLink extends Ble.BleDelegate {
             _syncPending = true;   // keep draining the queue past DMs
         } else if (code == Proto.RESP_MECK_FAV) {
             parseFav(f);
+        } else if (code == Proto.RESP_LG_PAGE) {
+            parseLgPage(f);
+        } else if (code == Proto.RESP_LG_INPUT) {
+            gModel.lgInputDone((f.size() > 1) ? f[1] : 0);
         } else if (code == Proto.RESP_MECK_RESOLVE) {
             // [plen][prefix][name]
             if (f.size() >= 2) {
@@ -648,6 +670,8 @@ class NodeLink extends Ble.BleDelegate {
                 finishHandshake(0);
             } else if (cmd == Proto.CMD_SEND_LOGIN) {
                 gModel.adminResult(false);
+            } else if (cmd == Proto.CMD_LG_PAGE) {
+                _lgBusy = false;
             } else if (cmd == Proto.CMD_MECK_GET_FAV) {
                 // Standard node whose firmware has no favourites command.
                 _favBusy = false;
@@ -1292,6 +1316,101 @@ class NodeLink extends Ble.BleDelegate {
     }
 
     // ---------------------------------------------------------------- helpers
+
+    // ---- LoRaGotchi (Meck-P4) ----
+    // Ask for a page: what 0 = the tank, 1 = the fish screen. One at a time;
+    // a page larger than one frame arrives in parts and is collected here.
+    function lgPageFetch(what) {
+        if (!_ready || _lgBusy || !gModel.lgAvailable) {
+            return;
+        }
+        _lgBusy = true;
+        _lgItems = [];
+        _lgHead = null;
+        enqueue([Proto.CMD_LG_PAGE, what, 0]b);
+    }
+
+    // A button: kind 0 = a fish screen key (0 left, 1 right, 2 up, 3 down,
+    // 4 enter, 5 back), 1 = open the fish screen, 2 = long press on the tank.
+    function lgInput(kind, key) {
+        if (!_ready || !gModel.lgAvailable) {
+            return;
+        }
+        enqueue([Proto.CMD_LG_INPUT, kind, key]b);
+    }
+
+    // 0x68: [what][start][total][flags][page][poop][cleanPct][feedPct] items
+    // (see Meck-P4 LoRaFish.cpp loRaFishWatchPage)
+    function parseLgPage(f) {
+        if (f.size() < 9) {
+            _lgBusy = false;
+            return;
+        }
+        var what = f[1];
+        var start = f[2];
+        var total = f[3];
+        if (start == 0) {
+            _lgItems = [];
+            _lgHead = {:what => what, :flags => f[4], :page => f[5], :poop => f[6],
+                       :clean => f[7], :feed => f[8], :alert => null};
+        }
+        var got = 0;
+        var o = 9;
+        while (o < f.size()) {
+            var k = f[o];
+            if (k == 5) {
+                if (o + 2 > f.size()) { break; }
+                var n = f[o + 1];
+                if (_lgHead != null) { _lgHead.put(:alert, bytesToString(f, o + 2, n)); }
+                o += 2 + n;
+                continue;
+            }
+            if (o + 3 > f.size()) { break; }
+            var it = {:kind => k, :x => toSigned(f[o + 1]), :y => toSigned(f[o + 2])};
+            if (k == 1) {
+                if (o + 5 > f.size()) { break; }
+                var tl = f[o + 4];
+                it.put(:role, f[o + 3]);
+                it.put(:text, bytesToString(f, o + 5, tl));
+                o += 5 + tl;
+            } else if (k == 2) {
+                if (o + 12 > f.size()) { break; }
+                it.put(:right, (f[o + 3] & 1) != 0);
+                it.put(:stage, (f[o + 3] >> 1) & 7);
+                it.put(:species, f[o + 4] | (f[o + 5] << 8));
+                it.put(:body, f[o + 6] | (f[o + 7] << 8));
+                it.put(:fins, f[o + 8] | (f[o + 9] << 8));
+                it.put(:eyes, f[o + 10] | (f[o + 11] << 8));
+                o += 12;
+            } else if (k == 3) {
+                if (o + 8 > f.size()) { break; }
+                it.put(:progress, f[o + 3]);
+                it.put(:tint, f[o + 4] | (f[o + 5] << 8));
+                it.put(:mystery, f[o + 6] != 0);
+                it.put(:hatch, f[o + 7] - 1);
+                o += 8;
+            } else if (k == 4) {
+                if (o + 6 > f.size()) { break; }
+                it.put(:variant, f[o + 3]);
+                it.put(:ornament, f[o + 4] | (f[o + 5] << 8));
+                o += 6;
+            } else {
+                break;   // unknown item: stop reading this frame
+            }
+            _lgItems.add(it);
+            got++;
+        }
+        var next = start + got;
+        if (got > 0 && next < total) {
+            _q.add([Proto.CMD_LG_PAGE, what, next]b);   // the rest of the page
+        } else {
+            if (_lgHead != null) {
+                _lgHead.put(:items, _lgItems);
+                gModel.lgPage = _lgHead;
+            }
+            _lgBusy = false;
+        }
+    }
 
     function u32le(f, off) {
         return f.decodeNumber(Lang.NUMBER_FORMAT_UINT32, {:offset => off, :endianness => Lang.ENDIAN_LITTLE});

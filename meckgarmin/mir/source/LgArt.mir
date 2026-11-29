@@ -1,0 +1,2999 @@
+[ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc"; @line = 1; @symbol_usingdef<0> = [Toybox,1,6,12]; @symbol_usingdef<1> = [WatchUi,1,13,20]; ]
+using Toybox.WatchUi;
+[ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc"; @line = 2; @symbol_usingdef<0> = [Toybox,2,6,12]; @symbol_usingdef<1> = [Graphics,2,13,21]; ]
+using Toybox.Graphics;
+[ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc"; @line = 3; @symbol_usingdef<0> = [Toybox,3,6,12]; @symbol_usingdef<1> = [Lang,3,13,17]; ]
+using Toybox.Lang;
+[ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc"; @line = 17; @symbol_classdef = [LgArt,17,6,11]; ]
+class LgArt {
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc"; @line = 17; ]
+    <init> {
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 21 10 ]
+        %tmp.1 = newa 7;
+        %tmp.2 = 0;
+        %tmp.3 = dup %tmp.1;
+        %tmp.4 = aputv %tmp.3 0 %tmp.2;
+        %tmp.5 = 10;
+        %tmp.6 = dup %tmp.4;
+        %tmp.7 = aputv %tmp.6 1 %tmp.5;
+        %tmp.8 = 25;
+        %tmp.9 = dup %tmp.7;
+        %tmp.10 = aputv %tmp.9 2 %tmp.8;
+        %tmp.11 = 40;
+        %tmp.12 = dup %tmp.10;
+        %tmp.13 = aputv %tmp.12 3 %tmp.11;
+        %tmp.14 = 55;
+        %tmp.15 = dup %tmp.13;
+        %tmp.16 = aputv %tmp.15 4 %tmp.14;
+        %tmp.17 = 70;
+        %tmp.18 = dup %tmp.16;
+        %tmp.19 = aputv %tmp.18 5 %tmp.17;
+        %tmp.20 = 85;
+        %tmp.21 = dup %tmp.19;
+        %tmp.22 = aputv %tmp.21 6 %tmp.20;
+        putv self :EGG_PROGRESS %tmp.22;
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 24 8 ]
+        %tmp.23 = newd 0;
+        putv self :_cache %tmp.23;
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 25 8 ]
+        %tmp.24 = newa 0;
+        putv self :_order %tmp.24;
+    }
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc"; @line = 17; ]
+    static
+    <init> {
+    }
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc"; @line = 19; @position = 10; @symbol_constdef = [FRAMES,19,10,16]; ]
+    const FRAMES = 9;
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc"; @line = 20; @position = 10; @symbol_constdef = [PERIOD_MS,20,10,19]; ]
+    const PERIOD_MS = 1111;
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc"; @line = 21; @position = 10; @symbol_constdef = [EGG_PROGRESS,21,10,22]; ]
+    const EGG_PROGRESS;
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc"; @line = 23; @position = 8; @symbol_vardef = [_placeholders,23,8,21]; ]
+    var _placeholders;
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc"; @line = 24; @position = 8; @symbol_vardef = [_cache,24,8,14]; ]
+    var _cache;
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc"; @line = 25; @position = 8; @symbol_vardef = [_order,25,8,14]; ]
+    var _order;
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc"; @line = 27; @symbol_functiondef = [initialize,27,13,23]; ]
+    function initialize() as Void {
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_27_26_40_4_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 28 8 ]
+        %tmp.1 = newa 0;
+        symbol [ _placeholders ? 28 8 21 ];
+        putv self :_placeholders %tmp.1;
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 29 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_27_26_40_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_27_26_40_4_stop" ]
+        %lv.1 = local;
+        symbol [ lv %lv.1 29 12 14 ];
+        %tmp.2 = newa 4;
+        %tmp.3 = 0x00;
+        %tmp.4 = dup %tmp.2;
+        %tmp.5 = aputv %tmp.4 0 %tmp.3;
+        %tmp.6 = 0x55;
+        %tmp.7 = dup %tmp.5;
+        %tmp.8 = aputv %tmp.7 1 %tmp.6;
+        %tmp.9 = 0xAA;
+        %tmp.10 = dup %tmp.8;
+        %tmp.11 = aputv %tmp.10 2 %tmp.9;
+        %tmp.12 = 0xFF;
+        %tmp.13 = dup %tmp.11;
+        %tmp.14 = aputv %tmp.13 3 %tmp.12;
+        lputv %lv.1 %tmp.14;
+        symbol [ lv %lv.1 29 12 14 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 30 8 ]
+        for @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_30_8_39_8_for_test @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_30_8_39_8_for_incr @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_30_8_39_8_for_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_30_8_39_8_for_init:
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_30_8_39_8_for_begin" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_30_8_39_8_for_end" ]
+        %r.2 = local;
+        symbol [ r %r.2 30 17 18 ];
+        %tmp.15 = 0;
+        lputv %r.2 %tmp.15;
+        symbol [ r %r.2 30 17 18 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_30_8_39_8_for_test:
+        %tmp.16 = lgetv %r.2;
+        symbol [ r %tmp.16 30 24 25 ];
+        %tmp.17 = 4;
+        %tmp.18 = lt %tmp.16 %tmp.17;
+        bf %tmp.18 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_30_8_39_8_for_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_30_8_39_8_for_begin:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_30_36_39_8_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 31 12 ]
+        for @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_31_12_38_12_for_test @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_31_12_38_12_for_incr @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_31_12_38_12_for_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_31_12_38_12_for_init:
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_31_12_38_12_for_begin" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_31_12_38_12_for_end" ]
+        %g.3 = local;
+        symbol [ g %g.3 31 21 22 ];
+        %tmp.19 = 0;
+        lputv %g.3 %tmp.19;
+        symbol [ g %g.3 31 21 22 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_31_12_38_12_for_test:
+        %tmp.20 = lgetv %g.3;
+        symbol [ g %tmp.20 31 28 29 ];
+        %tmp.21 = 4;
+        %tmp.22 = lt %tmp.20 %tmp.21;
+        bf %tmp.22 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_31_12_38_12_for_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_31_12_38_12_for_begin:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_31_40_38_12_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 32 16 ]
+        for @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_32_16_37_16_for_test @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_32_16_37_16_for_incr @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_32_16_37_16_for_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_32_16_37_16_for_init:
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_32_16_37_16_for_begin" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_32_16_37_16_for_end" ]
+        %b.4 = local;
+        symbol [ b %b.4 32 25 26 ];
+        %tmp.23 = 0;
+        lputv %b.4 %tmp.23;
+        symbol [ b %b.4 32 25 26 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_32_16_37_16_for_test:
+        %tmp.24 = lgetv %b.4;
+        symbol [ b %tmp.24 32 32 33 ];
+        %tmp.25 = 4;
+        %tmp.26 = lt %tmp.24 %tmp.25;
+        bf %tmp.26 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_32_16_37_16_for_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_32_16_37_16_for_begin:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_32_44_37_16_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 33 20 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_32_44_37_16_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_32_44_37_16_stop" ]
+        %c.5 = local;
+        symbol [ c %c.5 33 24 25 ];
+        %tmp.27 = lgetv %lv.1;
+        symbol [ lv %tmp.27 33 29 31 ];
+        %tmp.28 = lgetv %r.2;
+        symbol [ r %tmp.28 33 32 33 ];
+        %tmp.29 = agetv %tmp.27 %tmp.28;
+        %tmp.30 = 16;
+        %tmp.31 = shl %tmp.29 %tmp.30;
+        %tmp.32 = lgetv %lv.1;
+        symbol [ lv %tmp.32 33 45 47 ];
+        %tmp.33 = lgetv %g.3;
+        symbol [ g %tmp.33 33 48 49 ];
+        %tmp.34 = agetv %tmp.32 %tmp.33;
+        %tmp.35 = 8;
+        %tmp.36 = shl %tmp.34 %tmp.35;
+        %tmp.37 = bitor %tmp.31 %tmp.36;
+        %tmp.38 = lgetv %lv.1;
+        symbol [ lv %tmp.38 33 59 61 ];
+        %tmp.39 = lgetv %b.4;
+        symbol [ b %tmp.39 33 62 63 ];
+        %tmp.40 = agetv %tmp.38 %tmp.39;
+        %tmp.41 = bitor %tmp.37 %tmp.40;
+        lputv %c.5 %tmp.41;
+        symbol [ c %c.5 33 24 25 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 34 20 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_34_20_36_20_if_stmt:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_34_24_34_46_begin:
+        %tmp.42 = lgetv %c.5;
+        symbol [ c %tmp.42 34 24 25 ];
+        %tmp.43 = 0x000000;
+        %tmp.44 = ne %tmp.42 %tmp.43;
+        bf %tmp.44 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_34_20_36_20_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_34_41_34_46_true:
+        %tmp.45 = lgetv %c.5;
+        symbol [ c %tmp.45 34 41 42 ];
+        %tmp.46 = 0xFFFFFF;
+        %tmp.47 = ne %tmp.45 %tmp.46;
+        push %tmp.47;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_34_41_34_46_end:
+        %tmp.48 = phi [%tmp.44 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_34_24_34_46_begin] [%tmp.47 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_34_41_34_46_true] [%tmp.48 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_34_41_34_46_end];
+        bf %tmp.48 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_34_20_36_20_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_34_20_36_20_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_34_56_36_20_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 35 24 ]
+        symbol [ _placeholders %tmp.50 35 24 37 ];
+        %tmp.50 = getv ? :_placeholders;
+        symbol [ add %tmp.51 35 38 41 ];
+        %tmp.51 = getv function %tmp.50 :add;
+        %tmp.52 = lgetv %c.5;
+        symbol [ c %tmp.52 35 42 43 ];
+        invoke %tmp.50 %tmp.51(%tmp.52);
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_34_56_36_20_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_34_20_36_20_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_34_20_36_20_if_end:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_32_44_37_16_stop:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_32_16_37_16_for_incr:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 32 ]
+        %tmp.55 = lgetv %b.4;
+        symbol [ b %tmp.55 32 39 40 ];
+        %tmp.56 = add %tmp.55 1;
+        lputv %b.4 %tmp.56;
+        symbol [ b %b.4 32 39 40 ];
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_32_16_37_16_for_test;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_32_16_37_16_for_end:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_31_40_38_12_stop:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_31_12_38_12_for_incr:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 31 ]
+        %tmp.59 = lgetv %g.3;
+        symbol [ g %tmp.59 31 35 36 ];
+        %tmp.60 = add %tmp.59 1;
+        lputv %g.3 %tmp.60;
+        symbol [ g %g.3 31 35 36 ];
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_31_12_38_12_for_test;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_31_12_38_12_for_end:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_30_36_39_8_stop:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_30_8_39_8_for_incr:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 30 ]
+        %tmp.63 = lgetv %r.2;
+        symbol [ r %tmp.63 30 31 32 ];
+        %tmp.64 = add %tmp.63 1;
+        lputv %r.2 %tmp.64;
+        symbol [ r %r.2 30 31 32 ];
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_30_8_39_8_for_test;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_30_8_39_8_for_end:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_27_26_40_4_stop:
+    }
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc"; @line = 42; @symbol_functiondef = [animalIds,42,13,22]; ]
+    function animalIds() {
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_42_25_60_4_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 43 8 ]
+        %tmp.1 = newa 60;
+        symbol [ Rez %tmp.3 44 12 15 ];
+        %tmp.3 = getv ? :Rez;
+        symbol [ Drawables %tmp.4 44 16 25 ];
+        %tmp.4 = getv %tmp.3 :Drawables;
+        symbol [ Lg00_0 %tmp.5 44 26 32 ];
+        %tmp.5 = getv %tmp.4 :Lg00_0;
+        %tmp.6 = dup %tmp.1;
+        %tmp.7 = aputv %tmp.6 0 %tmp.5;
+        symbol [ Rez %tmp.9 44 34 37 ];
+        %tmp.9 = getv ? :Rez;
+        symbol [ Drawables %tmp.10 44 38 47 ];
+        %tmp.10 = getv %tmp.9 :Drawables;
+        symbol [ Lg00_1 %tmp.11 44 48 54 ];
+        %tmp.11 = getv %tmp.10 :Lg00_1;
+        %tmp.12 = dup %tmp.7;
+        %tmp.13 = aputv %tmp.12 1 %tmp.11;
+        symbol [ Rez %tmp.15 44 56 59 ];
+        %tmp.15 = getv ? :Rez;
+        symbol [ Drawables %tmp.16 44 60 69 ];
+        %tmp.16 = getv %tmp.15 :Drawables;
+        symbol [ Lg00_2 %tmp.17 44 70 76 ];
+        %tmp.17 = getv %tmp.16 :Lg00_2;
+        %tmp.18 = dup %tmp.13;
+        %tmp.19 = aputv %tmp.18 2 %tmp.17;
+        symbol [ Rez %tmp.21 44 78 81 ];
+        %tmp.21 = getv ? :Rez;
+        symbol [ Drawables %tmp.22 44 82 91 ];
+        %tmp.22 = getv %tmp.21 :Drawables;
+        symbol [ Lg00_3 %tmp.23 44 92 98 ];
+        %tmp.23 = getv %tmp.22 :Lg00_3;
+        %tmp.24 = dup %tmp.19;
+        %tmp.25 = aputv %tmp.24 3 %tmp.23;
+        symbol [ Rez %tmp.27 45 12 15 ];
+        %tmp.27 = getv ? :Rez;
+        symbol [ Drawables %tmp.28 45 16 25 ];
+        %tmp.28 = getv %tmp.27 :Drawables;
+        symbol [ Lg01_0 %tmp.29 45 26 32 ];
+        %tmp.29 = getv %tmp.28 :Lg01_0;
+        %tmp.30 = dup %tmp.25;
+        %tmp.31 = aputv %tmp.30 4 %tmp.29;
+        symbol [ Rez %tmp.33 45 34 37 ];
+        %tmp.33 = getv ? :Rez;
+        symbol [ Drawables %tmp.34 45 38 47 ];
+        %tmp.34 = getv %tmp.33 :Drawables;
+        symbol [ Lg01_1 %tmp.35 45 48 54 ];
+        %tmp.35 = getv %tmp.34 :Lg01_1;
+        %tmp.36 = dup %tmp.31;
+        %tmp.37 = aputv %tmp.36 5 %tmp.35;
+        symbol [ Rez %tmp.39 45 56 59 ];
+        %tmp.39 = getv ? :Rez;
+        symbol [ Drawables %tmp.40 45 60 69 ];
+        %tmp.40 = getv %tmp.39 :Drawables;
+        symbol [ Lg01_2 %tmp.41 45 70 76 ];
+        %tmp.41 = getv %tmp.40 :Lg01_2;
+        %tmp.42 = dup %tmp.37;
+        %tmp.43 = aputv %tmp.42 6 %tmp.41;
+        symbol [ Rez %tmp.45 45 78 81 ];
+        %tmp.45 = getv ? :Rez;
+        symbol [ Drawables %tmp.46 45 82 91 ];
+        %tmp.46 = getv %tmp.45 :Drawables;
+        symbol [ Lg01_3 %tmp.47 45 92 98 ];
+        %tmp.47 = getv %tmp.46 :Lg01_3;
+        %tmp.48 = dup %tmp.43;
+        %tmp.49 = aputv %tmp.48 7 %tmp.47;
+        symbol [ Rez %tmp.51 46 12 15 ];
+        %tmp.51 = getv ? :Rez;
+        symbol [ Drawables %tmp.52 46 16 25 ];
+        %tmp.52 = getv %tmp.51 :Drawables;
+        symbol [ Lg02_0 %tmp.53 46 26 32 ];
+        %tmp.53 = getv %tmp.52 :Lg02_0;
+        %tmp.54 = dup %tmp.49;
+        %tmp.55 = aputv %tmp.54 8 %tmp.53;
+        symbol [ Rez %tmp.57 46 34 37 ];
+        %tmp.57 = getv ? :Rez;
+        symbol [ Drawables %tmp.58 46 38 47 ];
+        %tmp.58 = getv %tmp.57 :Drawables;
+        symbol [ Lg02_1 %tmp.59 46 48 54 ];
+        %tmp.59 = getv %tmp.58 :Lg02_1;
+        %tmp.60 = dup %tmp.55;
+        %tmp.61 = aputv %tmp.60 9 %tmp.59;
+        symbol [ Rez %tmp.63 46 56 59 ];
+        %tmp.63 = getv ? :Rez;
+        symbol [ Drawables %tmp.64 46 60 69 ];
+        %tmp.64 = getv %tmp.63 :Drawables;
+        symbol [ Lg02_2 %tmp.65 46 70 76 ];
+        %tmp.65 = getv %tmp.64 :Lg02_2;
+        %tmp.66 = dup %tmp.61;
+        %tmp.67 = aputv %tmp.66 10 %tmp.65;
+        symbol [ Rez %tmp.69 46 78 81 ];
+        %tmp.69 = getv ? :Rez;
+        symbol [ Drawables %tmp.70 46 82 91 ];
+        %tmp.70 = getv %tmp.69 :Drawables;
+        symbol [ Lg02_3 %tmp.71 46 92 98 ];
+        %tmp.71 = getv %tmp.70 :Lg02_3;
+        %tmp.72 = dup %tmp.67;
+        %tmp.73 = aputv %tmp.72 11 %tmp.71;
+        symbol [ Rez %tmp.75 47 12 15 ];
+        %tmp.75 = getv ? :Rez;
+        symbol [ Drawables %tmp.76 47 16 25 ];
+        %tmp.76 = getv %tmp.75 :Drawables;
+        symbol [ Lg03_0 %tmp.77 47 26 32 ];
+        %tmp.77 = getv %tmp.76 :Lg03_0;
+        %tmp.78 = dup %tmp.73;
+        %tmp.79 = aputv %tmp.78 12 %tmp.77;
+        symbol [ Rez %tmp.81 47 34 37 ];
+        %tmp.81 = getv ? :Rez;
+        symbol [ Drawables %tmp.82 47 38 47 ];
+        %tmp.82 = getv %tmp.81 :Drawables;
+        symbol [ Lg03_1 %tmp.83 47 48 54 ];
+        %tmp.83 = getv %tmp.82 :Lg03_1;
+        %tmp.84 = dup %tmp.79;
+        %tmp.85 = aputv %tmp.84 13 %tmp.83;
+        symbol [ Rez %tmp.87 47 56 59 ];
+        %tmp.87 = getv ? :Rez;
+        symbol [ Drawables %tmp.88 47 60 69 ];
+        %tmp.88 = getv %tmp.87 :Drawables;
+        symbol [ Lg03_2 %tmp.89 47 70 76 ];
+        %tmp.89 = getv %tmp.88 :Lg03_2;
+        %tmp.90 = dup %tmp.85;
+        %tmp.91 = aputv %tmp.90 14 %tmp.89;
+        symbol [ Rez %tmp.93 47 78 81 ];
+        %tmp.93 = getv ? :Rez;
+        symbol [ Drawables %tmp.94 47 82 91 ];
+        %tmp.94 = getv %tmp.93 :Drawables;
+        symbol [ Lg03_3 %tmp.95 47 92 98 ];
+        %tmp.95 = getv %tmp.94 :Lg03_3;
+        %tmp.96 = dup %tmp.91;
+        %tmp.97 = aputv %tmp.96 15 %tmp.95;
+        symbol [ Rez %tmp.99 48 12 15 ];
+        %tmp.99 = getv ? :Rez;
+        symbol [ Drawables %tmp.100 48 16 25 ];
+        %tmp.100 = getv %tmp.99 :Drawables;
+        symbol [ Lg04_0 %tmp.101 48 26 32 ];
+        %tmp.101 = getv %tmp.100 :Lg04_0;
+        %tmp.102 = dup %tmp.97;
+        %tmp.103 = aputv %tmp.102 16 %tmp.101;
+        symbol [ Rez %tmp.105 48 34 37 ];
+        %tmp.105 = getv ? :Rez;
+        symbol [ Drawables %tmp.106 48 38 47 ];
+        %tmp.106 = getv %tmp.105 :Drawables;
+        symbol [ Lg04_1 %tmp.107 48 48 54 ];
+        %tmp.107 = getv %tmp.106 :Lg04_1;
+        %tmp.108 = dup %tmp.103;
+        %tmp.109 = aputv %tmp.108 17 %tmp.107;
+        symbol [ Rez %tmp.111 48 56 59 ];
+        %tmp.111 = getv ? :Rez;
+        symbol [ Drawables %tmp.112 48 60 69 ];
+        %tmp.112 = getv %tmp.111 :Drawables;
+        symbol [ Lg04_2 %tmp.113 48 70 76 ];
+        %tmp.113 = getv %tmp.112 :Lg04_2;
+        %tmp.114 = dup %tmp.109;
+        %tmp.115 = aputv %tmp.114 18 %tmp.113;
+        symbol [ Rez %tmp.117 48 78 81 ];
+        %tmp.117 = getv ? :Rez;
+        symbol [ Drawables %tmp.118 48 82 91 ];
+        %tmp.118 = getv %tmp.117 :Drawables;
+        symbol [ Lg04_3 %tmp.119 48 92 98 ];
+        %tmp.119 = getv %tmp.118 :Lg04_3;
+        %tmp.120 = dup %tmp.115;
+        %tmp.121 = aputv %tmp.120 19 %tmp.119;
+        symbol [ Rez %tmp.123 49 12 15 ];
+        %tmp.123 = getv ? :Rez;
+        symbol [ Drawables %tmp.124 49 16 25 ];
+        %tmp.124 = getv %tmp.123 :Drawables;
+        symbol [ Lg05_0 %tmp.125 49 26 32 ];
+        %tmp.125 = getv %tmp.124 :Lg05_0;
+        %tmp.126 = dup %tmp.121;
+        %tmp.127 = aputv %tmp.126 20 %tmp.125;
+        symbol [ Rez %tmp.129 49 34 37 ];
+        %tmp.129 = getv ? :Rez;
+        symbol [ Drawables %tmp.130 49 38 47 ];
+        %tmp.130 = getv %tmp.129 :Drawables;
+        symbol [ Lg05_1 %tmp.131 49 48 54 ];
+        %tmp.131 = getv %tmp.130 :Lg05_1;
+        %tmp.132 = dup %tmp.127;
+        %tmp.133 = aputv %tmp.132 21 %tmp.131;
+        symbol [ Rez %tmp.135 49 56 59 ];
+        %tmp.135 = getv ? :Rez;
+        symbol [ Drawables %tmp.136 49 60 69 ];
+        %tmp.136 = getv %tmp.135 :Drawables;
+        symbol [ Lg05_2 %tmp.137 49 70 76 ];
+        %tmp.137 = getv %tmp.136 :Lg05_2;
+        %tmp.138 = dup %tmp.133;
+        %tmp.139 = aputv %tmp.138 22 %tmp.137;
+        symbol [ Rez %tmp.141 49 78 81 ];
+        %tmp.141 = getv ? :Rez;
+        symbol [ Drawables %tmp.142 49 82 91 ];
+        %tmp.142 = getv %tmp.141 :Drawables;
+        symbol [ Lg05_3 %tmp.143 49 92 98 ];
+        %tmp.143 = getv %tmp.142 :Lg05_3;
+        %tmp.144 = dup %tmp.139;
+        %tmp.145 = aputv %tmp.144 23 %tmp.143;
+        symbol [ Rez %tmp.147 50 12 15 ];
+        %tmp.147 = getv ? :Rez;
+        symbol [ Drawables %tmp.148 50 16 25 ];
+        %tmp.148 = getv %tmp.147 :Drawables;
+        symbol [ Lg06_0 %tmp.149 50 26 32 ];
+        %tmp.149 = getv %tmp.148 :Lg06_0;
+        %tmp.150 = dup %tmp.145;
+        %tmp.151 = aputv %tmp.150 24 %tmp.149;
+        symbol [ Rez %tmp.153 50 34 37 ];
+        %tmp.153 = getv ? :Rez;
+        symbol [ Drawables %tmp.154 50 38 47 ];
+        %tmp.154 = getv %tmp.153 :Drawables;
+        symbol [ Lg06_1 %tmp.155 50 48 54 ];
+        %tmp.155 = getv %tmp.154 :Lg06_1;
+        %tmp.156 = dup %tmp.151;
+        %tmp.157 = aputv %tmp.156 25 %tmp.155;
+        symbol [ Rez %tmp.159 50 56 59 ];
+        %tmp.159 = getv ? :Rez;
+        symbol [ Drawables %tmp.160 50 60 69 ];
+        %tmp.160 = getv %tmp.159 :Drawables;
+        symbol [ Lg06_2 %tmp.161 50 70 76 ];
+        %tmp.161 = getv %tmp.160 :Lg06_2;
+        %tmp.162 = dup %tmp.157;
+        %tmp.163 = aputv %tmp.162 26 %tmp.161;
+        symbol [ Rez %tmp.165 50 78 81 ];
+        %tmp.165 = getv ? :Rez;
+        symbol [ Drawables %tmp.166 50 82 91 ];
+        %tmp.166 = getv %tmp.165 :Drawables;
+        symbol [ Lg06_3 %tmp.167 50 92 98 ];
+        %tmp.167 = getv %tmp.166 :Lg06_3;
+        %tmp.168 = dup %tmp.163;
+        %tmp.169 = aputv %tmp.168 27 %tmp.167;
+        symbol [ Rez %tmp.171 51 12 15 ];
+        %tmp.171 = getv ? :Rez;
+        symbol [ Drawables %tmp.172 51 16 25 ];
+        %tmp.172 = getv %tmp.171 :Drawables;
+        symbol [ Lg07_0 %tmp.173 51 26 32 ];
+        %tmp.173 = getv %tmp.172 :Lg07_0;
+        %tmp.174 = dup %tmp.169;
+        %tmp.175 = aputv %tmp.174 28 %tmp.173;
+        symbol [ Rez %tmp.177 51 34 37 ];
+        %tmp.177 = getv ? :Rez;
+        symbol [ Drawables %tmp.178 51 38 47 ];
+        %tmp.178 = getv %tmp.177 :Drawables;
+        symbol [ Lg07_1 %tmp.179 51 48 54 ];
+        %tmp.179 = getv %tmp.178 :Lg07_1;
+        %tmp.180 = dup %tmp.175;
+        %tmp.181 = aputv %tmp.180 29 %tmp.179;
+        symbol [ Rez %tmp.183 51 56 59 ];
+        %tmp.183 = getv ? :Rez;
+        symbol [ Drawables %tmp.184 51 60 69 ];
+        %tmp.184 = getv %tmp.183 :Drawables;
+        symbol [ Lg07_2 %tmp.185 51 70 76 ];
+        %tmp.185 = getv %tmp.184 :Lg07_2;
+        %tmp.186 = dup %tmp.181;
+        %tmp.187 = aputv %tmp.186 30 %tmp.185;
+        symbol [ Rez %tmp.189 51 78 81 ];
+        %tmp.189 = getv ? :Rez;
+        symbol [ Drawables %tmp.190 51 82 91 ];
+        %tmp.190 = getv %tmp.189 :Drawables;
+        symbol [ Lg07_3 %tmp.191 51 92 98 ];
+        %tmp.191 = getv %tmp.190 :Lg07_3;
+        %tmp.192 = dup %tmp.187;
+        %tmp.193 = aputv %tmp.192 31 %tmp.191;
+        symbol [ Rez %tmp.195 52 12 15 ];
+        %tmp.195 = getv ? :Rez;
+        symbol [ Drawables %tmp.196 52 16 25 ];
+        %tmp.196 = getv %tmp.195 :Drawables;
+        symbol [ Lg08_0 %tmp.197 52 26 32 ];
+        %tmp.197 = getv %tmp.196 :Lg08_0;
+        %tmp.198 = dup %tmp.193;
+        %tmp.199 = aputv %tmp.198 32 %tmp.197;
+        symbol [ Rez %tmp.201 52 34 37 ];
+        %tmp.201 = getv ? :Rez;
+        symbol [ Drawables %tmp.202 52 38 47 ];
+        %tmp.202 = getv %tmp.201 :Drawables;
+        symbol [ Lg08_1 %tmp.203 52 48 54 ];
+        %tmp.203 = getv %tmp.202 :Lg08_1;
+        %tmp.204 = dup %tmp.199;
+        %tmp.205 = aputv %tmp.204 33 %tmp.203;
+        symbol [ Rez %tmp.207 52 56 59 ];
+        %tmp.207 = getv ? :Rez;
+        symbol [ Drawables %tmp.208 52 60 69 ];
+        %tmp.208 = getv %tmp.207 :Drawables;
+        symbol [ Lg08_2 %tmp.209 52 70 76 ];
+        %tmp.209 = getv %tmp.208 :Lg08_2;
+        %tmp.210 = dup %tmp.205;
+        %tmp.211 = aputv %tmp.210 34 %tmp.209;
+        symbol [ Rez %tmp.213 52 78 81 ];
+        %tmp.213 = getv ? :Rez;
+        symbol [ Drawables %tmp.214 52 82 91 ];
+        %tmp.214 = getv %tmp.213 :Drawables;
+        symbol [ Lg08_3 %tmp.215 52 92 98 ];
+        %tmp.215 = getv %tmp.214 :Lg08_3;
+        %tmp.216 = dup %tmp.211;
+        %tmp.217 = aputv %tmp.216 35 %tmp.215;
+        symbol [ Rez %tmp.219 53 12 15 ];
+        %tmp.219 = getv ? :Rez;
+        symbol [ Drawables %tmp.220 53 16 25 ];
+        %tmp.220 = getv %tmp.219 :Drawables;
+        symbol [ Lg09_0 %tmp.221 53 26 32 ];
+        %tmp.221 = getv %tmp.220 :Lg09_0;
+        %tmp.222 = dup %tmp.217;
+        %tmp.223 = aputv %tmp.222 36 %tmp.221;
+        symbol [ Rez %tmp.225 53 34 37 ];
+        %tmp.225 = getv ? :Rez;
+        symbol [ Drawables %tmp.226 53 38 47 ];
+        %tmp.226 = getv %tmp.225 :Drawables;
+        symbol [ Lg09_1 %tmp.227 53 48 54 ];
+        %tmp.227 = getv %tmp.226 :Lg09_1;
+        %tmp.228 = dup %tmp.223;
+        %tmp.229 = aputv %tmp.228 37 %tmp.227;
+        symbol [ Rez %tmp.231 53 56 59 ];
+        %tmp.231 = getv ? :Rez;
+        symbol [ Drawables %tmp.232 53 60 69 ];
+        %tmp.232 = getv %tmp.231 :Drawables;
+        symbol [ Lg09_2 %tmp.233 53 70 76 ];
+        %tmp.233 = getv %tmp.232 :Lg09_2;
+        %tmp.234 = dup %tmp.229;
+        %tmp.235 = aputv %tmp.234 38 %tmp.233;
+        symbol [ Rez %tmp.237 53 78 81 ];
+        %tmp.237 = getv ? :Rez;
+        symbol [ Drawables %tmp.238 53 82 91 ];
+        %tmp.238 = getv %tmp.237 :Drawables;
+        symbol [ Lg09_3 %tmp.239 53 92 98 ];
+        %tmp.239 = getv %tmp.238 :Lg09_3;
+        %tmp.240 = dup %tmp.235;
+        %tmp.241 = aputv %tmp.240 39 %tmp.239;
+        symbol [ Rez %tmp.243 54 12 15 ];
+        %tmp.243 = getv ? :Rez;
+        symbol [ Drawables %tmp.244 54 16 25 ];
+        %tmp.244 = getv %tmp.243 :Drawables;
+        symbol [ Lg10_0 %tmp.245 54 26 32 ];
+        %tmp.245 = getv %tmp.244 :Lg10_0;
+        %tmp.246 = dup %tmp.241;
+        %tmp.247 = aputv %tmp.246 40 %tmp.245;
+        symbol [ Rez %tmp.249 54 34 37 ];
+        %tmp.249 = getv ? :Rez;
+        symbol [ Drawables %tmp.250 54 38 47 ];
+        %tmp.250 = getv %tmp.249 :Drawables;
+        symbol [ Lg10_1 %tmp.251 54 48 54 ];
+        %tmp.251 = getv %tmp.250 :Lg10_1;
+        %tmp.252 = dup %tmp.247;
+        %tmp.253 = aputv %tmp.252 41 %tmp.251;
+        symbol [ Rez %tmp.255 54 56 59 ];
+        %tmp.255 = getv ? :Rez;
+        symbol [ Drawables %tmp.256 54 60 69 ];
+        %tmp.256 = getv %tmp.255 :Drawables;
+        symbol [ Lg10_2 %tmp.257 54 70 76 ];
+        %tmp.257 = getv %tmp.256 :Lg10_2;
+        %tmp.258 = dup %tmp.253;
+        %tmp.259 = aputv %tmp.258 42 %tmp.257;
+        symbol [ Rez %tmp.261 54 78 81 ];
+        %tmp.261 = getv ? :Rez;
+        symbol [ Drawables %tmp.262 54 82 91 ];
+        %tmp.262 = getv %tmp.261 :Drawables;
+        symbol [ Lg10_3 %tmp.263 54 92 98 ];
+        %tmp.263 = getv %tmp.262 :Lg10_3;
+        %tmp.264 = dup %tmp.259;
+        %tmp.265 = aputv %tmp.264 43 %tmp.263;
+        symbol [ Rez %tmp.267 55 12 15 ];
+        %tmp.267 = getv ? :Rez;
+        symbol [ Drawables %tmp.268 55 16 25 ];
+        %tmp.268 = getv %tmp.267 :Drawables;
+        symbol [ Lg11_0 %tmp.269 55 26 32 ];
+        %tmp.269 = getv %tmp.268 :Lg11_0;
+        %tmp.270 = dup %tmp.265;
+        %tmp.271 = aputv %tmp.270 44 %tmp.269;
+        symbol [ Rez %tmp.273 55 34 37 ];
+        %tmp.273 = getv ? :Rez;
+        symbol [ Drawables %tmp.274 55 38 47 ];
+        %tmp.274 = getv %tmp.273 :Drawables;
+        symbol [ Lg11_1 %tmp.275 55 48 54 ];
+        %tmp.275 = getv %tmp.274 :Lg11_1;
+        %tmp.276 = dup %tmp.271;
+        %tmp.277 = aputv %tmp.276 45 %tmp.275;
+        symbol [ Rez %tmp.279 55 56 59 ];
+        %tmp.279 = getv ? :Rez;
+        symbol [ Drawables %tmp.280 55 60 69 ];
+        %tmp.280 = getv %tmp.279 :Drawables;
+        symbol [ Lg11_2 %tmp.281 55 70 76 ];
+        %tmp.281 = getv %tmp.280 :Lg11_2;
+        %tmp.282 = dup %tmp.277;
+        %tmp.283 = aputv %tmp.282 46 %tmp.281;
+        symbol [ Rez %tmp.285 55 78 81 ];
+        %tmp.285 = getv ? :Rez;
+        symbol [ Drawables %tmp.286 55 82 91 ];
+        %tmp.286 = getv %tmp.285 :Drawables;
+        symbol [ Lg11_3 %tmp.287 55 92 98 ];
+        %tmp.287 = getv %tmp.286 :Lg11_3;
+        %tmp.288 = dup %tmp.283;
+        %tmp.289 = aputv %tmp.288 47 %tmp.287;
+        symbol [ Rez %tmp.291 56 12 15 ];
+        %tmp.291 = getv ? :Rez;
+        symbol [ Drawables %tmp.292 56 16 25 ];
+        %tmp.292 = getv %tmp.291 :Drawables;
+        symbol [ Lg12_0 %tmp.293 56 26 32 ];
+        %tmp.293 = getv %tmp.292 :Lg12_0;
+        %tmp.294 = dup %tmp.289;
+        %tmp.295 = aputv %tmp.294 48 %tmp.293;
+        symbol [ Rez %tmp.297 56 34 37 ];
+        %tmp.297 = getv ? :Rez;
+        symbol [ Drawables %tmp.298 56 38 47 ];
+        %tmp.298 = getv %tmp.297 :Drawables;
+        symbol [ Lg12_1 %tmp.299 56 48 54 ];
+        %tmp.299 = getv %tmp.298 :Lg12_1;
+        %tmp.300 = dup %tmp.295;
+        %tmp.301 = aputv %tmp.300 49 %tmp.299;
+        symbol [ Rez %tmp.303 56 56 59 ];
+        %tmp.303 = getv ? :Rez;
+        symbol [ Drawables %tmp.304 56 60 69 ];
+        %tmp.304 = getv %tmp.303 :Drawables;
+        symbol [ Lg12_2 %tmp.305 56 70 76 ];
+        %tmp.305 = getv %tmp.304 :Lg12_2;
+        %tmp.306 = dup %tmp.301;
+        %tmp.307 = aputv %tmp.306 50 %tmp.305;
+        symbol [ Rez %tmp.309 56 78 81 ];
+        %tmp.309 = getv ? :Rez;
+        symbol [ Drawables %tmp.310 56 82 91 ];
+        %tmp.310 = getv %tmp.309 :Drawables;
+        symbol [ Lg12_3 %tmp.311 56 92 98 ];
+        %tmp.311 = getv %tmp.310 :Lg12_3;
+        %tmp.312 = dup %tmp.307;
+        %tmp.313 = aputv %tmp.312 51 %tmp.311;
+        symbol [ Rez %tmp.315 57 12 15 ];
+        %tmp.315 = getv ? :Rez;
+        symbol [ Drawables %tmp.316 57 16 25 ];
+        %tmp.316 = getv %tmp.315 :Drawables;
+        symbol [ Lg13_0 %tmp.317 57 26 32 ];
+        %tmp.317 = getv %tmp.316 :Lg13_0;
+        %tmp.318 = dup %tmp.313;
+        %tmp.319 = aputv %tmp.318 52 %tmp.317;
+        symbol [ Rez %tmp.321 57 34 37 ];
+        %tmp.321 = getv ? :Rez;
+        symbol [ Drawables %tmp.322 57 38 47 ];
+        %tmp.322 = getv %tmp.321 :Drawables;
+        symbol [ Lg13_1 %tmp.323 57 48 54 ];
+        %tmp.323 = getv %tmp.322 :Lg13_1;
+        %tmp.324 = dup %tmp.319;
+        %tmp.325 = aputv %tmp.324 53 %tmp.323;
+        symbol [ Rez %tmp.327 57 56 59 ];
+        %tmp.327 = getv ? :Rez;
+        symbol [ Drawables %tmp.328 57 60 69 ];
+        %tmp.328 = getv %tmp.327 :Drawables;
+        symbol [ Lg13_2 %tmp.329 57 70 76 ];
+        %tmp.329 = getv %tmp.328 :Lg13_2;
+        %tmp.330 = dup %tmp.325;
+        %tmp.331 = aputv %tmp.330 54 %tmp.329;
+        symbol [ Rez %tmp.333 57 78 81 ];
+        %tmp.333 = getv ? :Rez;
+        symbol [ Drawables %tmp.334 57 82 91 ];
+        %tmp.334 = getv %tmp.333 :Drawables;
+        symbol [ Lg13_3 %tmp.335 57 92 98 ];
+        %tmp.335 = getv %tmp.334 :Lg13_3;
+        %tmp.336 = dup %tmp.331;
+        %tmp.337 = aputv %tmp.336 55 %tmp.335;
+        symbol [ Rez %tmp.339 58 12 15 ];
+        %tmp.339 = getv ? :Rez;
+        symbol [ Drawables %tmp.340 58 16 25 ];
+        %tmp.340 = getv %tmp.339 :Drawables;
+        symbol [ Lg14_0 %tmp.341 58 26 32 ];
+        %tmp.341 = getv %tmp.340 :Lg14_0;
+        %tmp.342 = dup %tmp.337;
+        %tmp.343 = aputv %tmp.342 56 %tmp.341;
+        symbol [ Rez %tmp.345 58 34 37 ];
+        %tmp.345 = getv ? :Rez;
+        symbol [ Drawables %tmp.346 58 38 47 ];
+        %tmp.346 = getv %tmp.345 :Drawables;
+        symbol [ Lg14_1 %tmp.347 58 48 54 ];
+        %tmp.347 = getv %tmp.346 :Lg14_1;
+        %tmp.348 = dup %tmp.343;
+        %tmp.349 = aputv %tmp.348 57 %tmp.347;
+        symbol [ Rez %tmp.351 58 56 59 ];
+        %tmp.351 = getv ? :Rez;
+        symbol [ Drawables %tmp.352 58 60 69 ];
+        %tmp.352 = getv %tmp.351 :Drawables;
+        symbol [ Lg14_2 %tmp.353 58 70 76 ];
+        %tmp.353 = getv %tmp.352 :Lg14_2;
+        %tmp.354 = dup %tmp.349;
+        %tmp.355 = aputv %tmp.354 58 %tmp.353;
+        symbol [ Rez %tmp.357 58 78 81 ];
+        %tmp.357 = getv ? :Rez;
+        symbol [ Drawables %tmp.358 58 82 91 ];
+        %tmp.358 = getv %tmp.357 :Drawables;
+        symbol [ Lg14_3 %tmp.359 58 92 98 ];
+        %tmp.359 = getv %tmp.358 :Lg14_3;
+        %tmp.360 = dup %tmp.355;
+        %tmp.361 = aputv %tmp.360 59 %tmp.359;
+        ret %tmp.361;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_42_25_60_4_stop:
+    }
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc"; @line = 62; @symbol_functiondef = [animalTables,62,13,25]; ]
+    function animalTables() {
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_62_28_80_4_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 63 8 ]
+        %tmp.1 = newa 60;
+        symbol [ Rez %tmp.3 64 12 15 ];
+        %tmp.3 = getv ? :Rez;
+        symbol [ Strings %tmp.4 64 16 23 ];
+        %tmp.4 = getv %tmp.3 :Strings;
+        symbol [ LgT00_0 %tmp.5 64 24 31 ];
+        %tmp.5 = getv %tmp.4 :LgT00_0;
+        %tmp.6 = dup %tmp.1;
+        %tmp.7 = aputv %tmp.6 0 %tmp.5;
+        symbol [ Rez %tmp.9 64 33 36 ];
+        %tmp.9 = getv ? :Rez;
+        symbol [ Strings %tmp.10 64 37 44 ];
+        %tmp.10 = getv %tmp.9 :Strings;
+        symbol [ LgT00_1 %tmp.11 64 45 52 ];
+        %tmp.11 = getv %tmp.10 :LgT00_1;
+        %tmp.12 = dup %tmp.7;
+        %tmp.13 = aputv %tmp.12 1 %tmp.11;
+        symbol [ Rez %tmp.15 64 54 57 ];
+        %tmp.15 = getv ? :Rez;
+        symbol [ Strings %tmp.16 64 58 65 ];
+        %tmp.16 = getv %tmp.15 :Strings;
+        symbol [ LgT00_2 %tmp.17 64 66 73 ];
+        %tmp.17 = getv %tmp.16 :LgT00_2;
+        %tmp.18 = dup %tmp.13;
+        %tmp.19 = aputv %tmp.18 2 %tmp.17;
+        symbol [ Rez %tmp.21 64 75 78 ];
+        %tmp.21 = getv ? :Rez;
+        symbol [ Strings %tmp.22 64 79 86 ];
+        %tmp.22 = getv %tmp.21 :Strings;
+        symbol [ LgT00_3 %tmp.23 64 87 94 ];
+        %tmp.23 = getv %tmp.22 :LgT00_3;
+        %tmp.24 = dup %tmp.19;
+        %tmp.25 = aputv %tmp.24 3 %tmp.23;
+        symbol [ Rez %tmp.27 65 12 15 ];
+        %tmp.27 = getv ? :Rez;
+        symbol [ Strings %tmp.28 65 16 23 ];
+        %tmp.28 = getv %tmp.27 :Strings;
+        symbol [ LgT01_0 %tmp.29 65 24 31 ];
+        %tmp.29 = getv %tmp.28 :LgT01_0;
+        %tmp.30 = dup %tmp.25;
+        %tmp.31 = aputv %tmp.30 4 %tmp.29;
+        symbol [ Rez %tmp.33 65 33 36 ];
+        %tmp.33 = getv ? :Rez;
+        symbol [ Strings %tmp.34 65 37 44 ];
+        %tmp.34 = getv %tmp.33 :Strings;
+        symbol [ LgT01_1 %tmp.35 65 45 52 ];
+        %tmp.35 = getv %tmp.34 :LgT01_1;
+        %tmp.36 = dup %tmp.31;
+        %tmp.37 = aputv %tmp.36 5 %tmp.35;
+        symbol [ Rez %tmp.39 65 54 57 ];
+        %tmp.39 = getv ? :Rez;
+        symbol [ Strings %tmp.40 65 58 65 ];
+        %tmp.40 = getv %tmp.39 :Strings;
+        symbol [ LgT01_2 %tmp.41 65 66 73 ];
+        %tmp.41 = getv %tmp.40 :LgT01_2;
+        %tmp.42 = dup %tmp.37;
+        %tmp.43 = aputv %tmp.42 6 %tmp.41;
+        symbol [ Rez %tmp.45 65 75 78 ];
+        %tmp.45 = getv ? :Rez;
+        symbol [ Strings %tmp.46 65 79 86 ];
+        %tmp.46 = getv %tmp.45 :Strings;
+        symbol [ LgT01_3 %tmp.47 65 87 94 ];
+        %tmp.47 = getv %tmp.46 :LgT01_3;
+        %tmp.48 = dup %tmp.43;
+        %tmp.49 = aputv %tmp.48 7 %tmp.47;
+        symbol [ Rez %tmp.51 66 12 15 ];
+        %tmp.51 = getv ? :Rez;
+        symbol [ Strings %tmp.52 66 16 23 ];
+        %tmp.52 = getv %tmp.51 :Strings;
+        symbol [ LgT02_0 %tmp.53 66 24 31 ];
+        %tmp.53 = getv %tmp.52 :LgT02_0;
+        %tmp.54 = dup %tmp.49;
+        %tmp.55 = aputv %tmp.54 8 %tmp.53;
+        symbol [ Rez %tmp.57 66 33 36 ];
+        %tmp.57 = getv ? :Rez;
+        symbol [ Strings %tmp.58 66 37 44 ];
+        %tmp.58 = getv %tmp.57 :Strings;
+        symbol [ LgT02_1 %tmp.59 66 45 52 ];
+        %tmp.59 = getv %tmp.58 :LgT02_1;
+        %tmp.60 = dup %tmp.55;
+        %tmp.61 = aputv %tmp.60 9 %tmp.59;
+        symbol [ Rez %tmp.63 66 54 57 ];
+        %tmp.63 = getv ? :Rez;
+        symbol [ Strings %tmp.64 66 58 65 ];
+        %tmp.64 = getv %tmp.63 :Strings;
+        symbol [ LgT02_2 %tmp.65 66 66 73 ];
+        %tmp.65 = getv %tmp.64 :LgT02_2;
+        %tmp.66 = dup %tmp.61;
+        %tmp.67 = aputv %tmp.66 10 %tmp.65;
+        symbol [ Rez %tmp.69 66 75 78 ];
+        %tmp.69 = getv ? :Rez;
+        symbol [ Strings %tmp.70 66 79 86 ];
+        %tmp.70 = getv %tmp.69 :Strings;
+        symbol [ LgT02_3 %tmp.71 66 87 94 ];
+        %tmp.71 = getv %tmp.70 :LgT02_3;
+        %tmp.72 = dup %tmp.67;
+        %tmp.73 = aputv %tmp.72 11 %tmp.71;
+        symbol [ Rez %tmp.75 67 12 15 ];
+        %tmp.75 = getv ? :Rez;
+        symbol [ Strings %tmp.76 67 16 23 ];
+        %tmp.76 = getv %tmp.75 :Strings;
+        symbol [ LgT03_0 %tmp.77 67 24 31 ];
+        %tmp.77 = getv %tmp.76 :LgT03_0;
+        %tmp.78 = dup %tmp.73;
+        %tmp.79 = aputv %tmp.78 12 %tmp.77;
+        symbol [ Rez %tmp.81 67 33 36 ];
+        %tmp.81 = getv ? :Rez;
+        symbol [ Strings %tmp.82 67 37 44 ];
+        %tmp.82 = getv %tmp.81 :Strings;
+        symbol [ LgT03_1 %tmp.83 67 45 52 ];
+        %tmp.83 = getv %tmp.82 :LgT03_1;
+        %tmp.84 = dup %tmp.79;
+        %tmp.85 = aputv %tmp.84 13 %tmp.83;
+        symbol [ Rez %tmp.87 67 54 57 ];
+        %tmp.87 = getv ? :Rez;
+        symbol [ Strings %tmp.88 67 58 65 ];
+        %tmp.88 = getv %tmp.87 :Strings;
+        symbol [ LgT03_2 %tmp.89 67 66 73 ];
+        %tmp.89 = getv %tmp.88 :LgT03_2;
+        %tmp.90 = dup %tmp.85;
+        %tmp.91 = aputv %tmp.90 14 %tmp.89;
+        symbol [ Rez %tmp.93 67 75 78 ];
+        %tmp.93 = getv ? :Rez;
+        symbol [ Strings %tmp.94 67 79 86 ];
+        %tmp.94 = getv %tmp.93 :Strings;
+        symbol [ LgT03_3 %tmp.95 67 87 94 ];
+        %tmp.95 = getv %tmp.94 :LgT03_3;
+        %tmp.96 = dup %tmp.91;
+        %tmp.97 = aputv %tmp.96 15 %tmp.95;
+        symbol [ Rez %tmp.99 68 12 15 ];
+        %tmp.99 = getv ? :Rez;
+        symbol [ Strings %tmp.100 68 16 23 ];
+        %tmp.100 = getv %tmp.99 :Strings;
+        symbol [ LgT04_0 %tmp.101 68 24 31 ];
+        %tmp.101 = getv %tmp.100 :LgT04_0;
+        %tmp.102 = dup %tmp.97;
+        %tmp.103 = aputv %tmp.102 16 %tmp.101;
+        symbol [ Rez %tmp.105 68 33 36 ];
+        %tmp.105 = getv ? :Rez;
+        symbol [ Strings %tmp.106 68 37 44 ];
+        %tmp.106 = getv %tmp.105 :Strings;
+        symbol [ LgT04_1 %tmp.107 68 45 52 ];
+        %tmp.107 = getv %tmp.106 :LgT04_1;
+        %tmp.108 = dup %tmp.103;
+        %tmp.109 = aputv %tmp.108 17 %tmp.107;
+        symbol [ Rez %tmp.111 68 54 57 ];
+        %tmp.111 = getv ? :Rez;
+        symbol [ Strings %tmp.112 68 58 65 ];
+        %tmp.112 = getv %tmp.111 :Strings;
+        symbol [ LgT04_2 %tmp.113 68 66 73 ];
+        %tmp.113 = getv %tmp.112 :LgT04_2;
+        %tmp.114 = dup %tmp.109;
+        %tmp.115 = aputv %tmp.114 18 %tmp.113;
+        symbol [ Rez %tmp.117 68 75 78 ];
+        %tmp.117 = getv ? :Rez;
+        symbol [ Strings %tmp.118 68 79 86 ];
+        %tmp.118 = getv %tmp.117 :Strings;
+        symbol [ LgT04_3 %tmp.119 68 87 94 ];
+        %tmp.119 = getv %tmp.118 :LgT04_3;
+        %tmp.120 = dup %tmp.115;
+        %tmp.121 = aputv %tmp.120 19 %tmp.119;
+        symbol [ Rez %tmp.123 69 12 15 ];
+        %tmp.123 = getv ? :Rez;
+        symbol [ Strings %tmp.124 69 16 23 ];
+        %tmp.124 = getv %tmp.123 :Strings;
+        symbol [ LgT05_0 %tmp.125 69 24 31 ];
+        %tmp.125 = getv %tmp.124 :LgT05_0;
+        %tmp.126 = dup %tmp.121;
+        %tmp.127 = aputv %tmp.126 20 %tmp.125;
+        symbol [ Rez %tmp.129 69 33 36 ];
+        %tmp.129 = getv ? :Rez;
+        symbol [ Strings %tmp.130 69 37 44 ];
+        %tmp.130 = getv %tmp.129 :Strings;
+        symbol [ LgT05_1 %tmp.131 69 45 52 ];
+        %tmp.131 = getv %tmp.130 :LgT05_1;
+        %tmp.132 = dup %tmp.127;
+        %tmp.133 = aputv %tmp.132 21 %tmp.131;
+        symbol [ Rez %tmp.135 69 54 57 ];
+        %tmp.135 = getv ? :Rez;
+        symbol [ Strings %tmp.136 69 58 65 ];
+        %tmp.136 = getv %tmp.135 :Strings;
+        symbol [ LgT05_2 %tmp.137 69 66 73 ];
+        %tmp.137 = getv %tmp.136 :LgT05_2;
+        %tmp.138 = dup %tmp.133;
+        %tmp.139 = aputv %tmp.138 22 %tmp.137;
+        symbol [ Rez %tmp.141 69 75 78 ];
+        %tmp.141 = getv ? :Rez;
+        symbol [ Strings %tmp.142 69 79 86 ];
+        %tmp.142 = getv %tmp.141 :Strings;
+        symbol [ LgT05_3 %tmp.143 69 87 94 ];
+        %tmp.143 = getv %tmp.142 :LgT05_3;
+        %tmp.144 = dup %tmp.139;
+        %tmp.145 = aputv %tmp.144 23 %tmp.143;
+        symbol [ Rez %tmp.147 70 12 15 ];
+        %tmp.147 = getv ? :Rez;
+        symbol [ Strings %tmp.148 70 16 23 ];
+        %tmp.148 = getv %tmp.147 :Strings;
+        symbol [ LgT06_0 %tmp.149 70 24 31 ];
+        %tmp.149 = getv %tmp.148 :LgT06_0;
+        %tmp.150 = dup %tmp.145;
+        %tmp.151 = aputv %tmp.150 24 %tmp.149;
+        symbol [ Rez %tmp.153 70 33 36 ];
+        %tmp.153 = getv ? :Rez;
+        symbol [ Strings %tmp.154 70 37 44 ];
+        %tmp.154 = getv %tmp.153 :Strings;
+        symbol [ LgT06_1 %tmp.155 70 45 52 ];
+        %tmp.155 = getv %tmp.154 :LgT06_1;
+        %tmp.156 = dup %tmp.151;
+        %tmp.157 = aputv %tmp.156 25 %tmp.155;
+        symbol [ Rez %tmp.159 70 54 57 ];
+        %tmp.159 = getv ? :Rez;
+        symbol [ Strings %tmp.160 70 58 65 ];
+        %tmp.160 = getv %tmp.159 :Strings;
+        symbol [ LgT06_2 %tmp.161 70 66 73 ];
+        %tmp.161 = getv %tmp.160 :LgT06_2;
+        %tmp.162 = dup %tmp.157;
+        %tmp.163 = aputv %tmp.162 26 %tmp.161;
+        symbol [ Rez %tmp.165 70 75 78 ];
+        %tmp.165 = getv ? :Rez;
+        symbol [ Strings %tmp.166 70 79 86 ];
+        %tmp.166 = getv %tmp.165 :Strings;
+        symbol [ LgT06_3 %tmp.167 70 87 94 ];
+        %tmp.167 = getv %tmp.166 :LgT06_3;
+        %tmp.168 = dup %tmp.163;
+        %tmp.169 = aputv %tmp.168 27 %tmp.167;
+        symbol [ Rez %tmp.171 71 12 15 ];
+        %tmp.171 = getv ? :Rez;
+        symbol [ Strings %tmp.172 71 16 23 ];
+        %tmp.172 = getv %tmp.171 :Strings;
+        symbol [ LgT07_0 %tmp.173 71 24 31 ];
+        %tmp.173 = getv %tmp.172 :LgT07_0;
+        %tmp.174 = dup %tmp.169;
+        %tmp.175 = aputv %tmp.174 28 %tmp.173;
+        symbol [ Rez %tmp.177 71 33 36 ];
+        %tmp.177 = getv ? :Rez;
+        symbol [ Strings %tmp.178 71 37 44 ];
+        %tmp.178 = getv %tmp.177 :Strings;
+        symbol [ LgT07_1 %tmp.179 71 45 52 ];
+        %tmp.179 = getv %tmp.178 :LgT07_1;
+        %tmp.180 = dup %tmp.175;
+        %tmp.181 = aputv %tmp.180 29 %tmp.179;
+        symbol [ Rez %tmp.183 71 54 57 ];
+        %tmp.183 = getv ? :Rez;
+        symbol [ Strings %tmp.184 71 58 65 ];
+        %tmp.184 = getv %tmp.183 :Strings;
+        symbol [ LgT07_2 %tmp.185 71 66 73 ];
+        %tmp.185 = getv %tmp.184 :LgT07_2;
+        %tmp.186 = dup %tmp.181;
+        %tmp.187 = aputv %tmp.186 30 %tmp.185;
+        symbol [ Rez %tmp.189 71 75 78 ];
+        %tmp.189 = getv ? :Rez;
+        symbol [ Strings %tmp.190 71 79 86 ];
+        %tmp.190 = getv %tmp.189 :Strings;
+        symbol [ LgT07_3 %tmp.191 71 87 94 ];
+        %tmp.191 = getv %tmp.190 :LgT07_3;
+        %tmp.192 = dup %tmp.187;
+        %tmp.193 = aputv %tmp.192 31 %tmp.191;
+        symbol [ Rez %tmp.195 72 12 15 ];
+        %tmp.195 = getv ? :Rez;
+        symbol [ Strings %tmp.196 72 16 23 ];
+        %tmp.196 = getv %tmp.195 :Strings;
+        symbol [ LgT08_0 %tmp.197 72 24 31 ];
+        %tmp.197 = getv %tmp.196 :LgT08_0;
+        %tmp.198 = dup %tmp.193;
+        %tmp.199 = aputv %tmp.198 32 %tmp.197;
+        symbol [ Rez %tmp.201 72 33 36 ];
+        %tmp.201 = getv ? :Rez;
+        symbol [ Strings %tmp.202 72 37 44 ];
+        %tmp.202 = getv %tmp.201 :Strings;
+        symbol [ LgT08_1 %tmp.203 72 45 52 ];
+        %tmp.203 = getv %tmp.202 :LgT08_1;
+        %tmp.204 = dup %tmp.199;
+        %tmp.205 = aputv %tmp.204 33 %tmp.203;
+        symbol [ Rez %tmp.207 72 54 57 ];
+        %tmp.207 = getv ? :Rez;
+        symbol [ Strings %tmp.208 72 58 65 ];
+        %tmp.208 = getv %tmp.207 :Strings;
+        symbol [ LgT08_2 %tmp.209 72 66 73 ];
+        %tmp.209 = getv %tmp.208 :LgT08_2;
+        %tmp.210 = dup %tmp.205;
+        %tmp.211 = aputv %tmp.210 34 %tmp.209;
+        symbol [ Rez %tmp.213 72 75 78 ];
+        %tmp.213 = getv ? :Rez;
+        symbol [ Strings %tmp.214 72 79 86 ];
+        %tmp.214 = getv %tmp.213 :Strings;
+        symbol [ LgT08_3 %tmp.215 72 87 94 ];
+        %tmp.215 = getv %tmp.214 :LgT08_3;
+        %tmp.216 = dup %tmp.211;
+        %tmp.217 = aputv %tmp.216 35 %tmp.215;
+        symbol [ Rez %tmp.219 73 12 15 ];
+        %tmp.219 = getv ? :Rez;
+        symbol [ Strings %tmp.220 73 16 23 ];
+        %tmp.220 = getv %tmp.219 :Strings;
+        symbol [ LgT09_0 %tmp.221 73 24 31 ];
+        %tmp.221 = getv %tmp.220 :LgT09_0;
+        %tmp.222 = dup %tmp.217;
+        %tmp.223 = aputv %tmp.222 36 %tmp.221;
+        symbol [ Rez %tmp.225 73 33 36 ];
+        %tmp.225 = getv ? :Rez;
+        symbol [ Strings %tmp.226 73 37 44 ];
+        %tmp.226 = getv %tmp.225 :Strings;
+        symbol [ LgT09_1 %tmp.227 73 45 52 ];
+        %tmp.227 = getv %tmp.226 :LgT09_1;
+        %tmp.228 = dup %tmp.223;
+        %tmp.229 = aputv %tmp.228 37 %tmp.227;
+        symbol [ Rez %tmp.231 73 54 57 ];
+        %tmp.231 = getv ? :Rez;
+        symbol [ Strings %tmp.232 73 58 65 ];
+        %tmp.232 = getv %tmp.231 :Strings;
+        symbol [ LgT09_2 %tmp.233 73 66 73 ];
+        %tmp.233 = getv %tmp.232 :LgT09_2;
+        %tmp.234 = dup %tmp.229;
+        %tmp.235 = aputv %tmp.234 38 %tmp.233;
+        symbol [ Rez %tmp.237 73 75 78 ];
+        %tmp.237 = getv ? :Rez;
+        symbol [ Strings %tmp.238 73 79 86 ];
+        %tmp.238 = getv %tmp.237 :Strings;
+        symbol [ LgT09_3 %tmp.239 73 87 94 ];
+        %tmp.239 = getv %tmp.238 :LgT09_3;
+        %tmp.240 = dup %tmp.235;
+        %tmp.241 = aputv %tmp.240 39 %tmp.239;
+        symbol [ Rez %tmp.243 74 12 15 ];
+        %tmp.243 = getv ? :Rez;
+        symbol [ Strings %tmp.244 74 16 23 ];
+        %tmp.244 = getv %tmp.243 :Strings;
+        symbol [ LgT10_0 %tmp.245 74 24 31 ];
+        %tmp.245 = getv %tmp.244 :LgT10_0;
+        %tmp.246 = dup %tmp.241;
+        %tmp.247 = aputv %tmp.246 40 %tmp.245;
+        symbol [ Rez %tmp.249 74 33 36 ];
+        %tmp.249 = getv ? :Rez;
+        symbol [ Strings %tmp.250 74 37 44 ];
+        %tmp.250 = getv %tmp.249 :Strings;
+        symbol [ LgT10_1 %tmp.251 74 45 52 ];
+        %tmp.251 = getv %tmp.250 :LgT10_1;
+        %tmp.252 = dup %tmp.247;
+        %tmp.253 = aputv %tmp.252 41 %tmp.251;
+        symbol [ Rez %tmp.255 74 54 57 ];
+        %tmp.255 = getv ? :Rez;
+        symbol [ Strings %tmp.256 74 58 65 ];
+        %tmp.256 = getv %tmp.255 :Strings;
+        symbol [ LgT10_2 %tmp.257 74 66 73 ];
+        %tmp.257 = getv %tmp.256 :LgT10_2;
+        %tmp.258 = dup %tmp.253;
+        %tmp.259 = aputv %tmp.258 42 %tmp.257;
+        symbol [ Rez %tmp.261 74 75 78 ];
+        %tmp.261 = getv ? :Rez;
+        symbol [ Strings %tmp.262 74 79 86 ];
+        %tmp.262 = getv %tmp.261 :Strings;
+        symbol [ LgT10_3 %tmp.263 74 87 94 ];
+        %tmp.263 = getv %tmp.262 :LgT10_3;
+        %tmp.264 = dup %tmp.259;
+        %tmp.265 = aputv %tmp.264 43 %tmp.263;
+        symbol [ Rez %tmp.267 75 12 15 ];
+        %tmp.267 = getv ? :Rez;
+        symbol [ Strings %tmp.268 75 16 23 ];
+        %tmp.268 = getv %tmp.267 :Strings;
+        symbol [ LgT11_0 %tmp.269 75 24 31 ];
+        %tmp.269 = getv %tmp.268 :LgT11_0;
+        %tmp.270 = dup %tmp.265;
+        %tmp.271 = aputv %tmp.270 44 %tmp.269;
+        symbol [ Rez %tmp.273 75 33 36 ];
+        %tmp.273 = getv ? :Rez;
+        symbol [ Strings %tmp.274 75 37 44 ];
+        %tmp.274 = getv %tmp.273 :Strings;
+        symbol [ LgT11_1 %tmp.275 75 45 52 ];
+        %tmp.275 = getv %tmp.274 :LgT11_1;
+        %tmp.276 = dup %tmp.271;
+        %tmp.277 = aputv %tmp.276 45 %tmp.275;
+        symbol [ Rez %tmp.279 75 54 57 ];
+        %tmp.279 = getv ? :Rez;
+        symbol [ Strings %tmp.280 75 58 65 ];
+        %tmp.280 = getv %tmp.279 :Strings;
+        symbol [ LgT11_2 %tmp.281 75 66 73 ];
+        %tmp.281 = getv %tmp.280 :LgT11_2;
+        %tmp.282 = dup %tmp.277;
+        %tmp.283 = aputv %tmp.282 46 %tmp.281;
+        symbol [ Rez %tmp.285 75 75 78 ];
+        %tmp.285 = getv ? :Rez;
+        symbol [ Strings %tmp.286 75 79 86 ];
+        %tmp.286 = getv %tmp.285 :Strings;
+        symbol [ LgT11_3 %tmp.287 75 87 94 ];
+        %tmp.287 = getv %tmp.286 :LgT11_3;
+        %tmp.288 = dup %tmp.283;
+        %tmp.289 = aputv %tmp.288 47 %tmp.287;
+        symbol [ Rez %tmp.291 76 12 15 ];
+        %tmp.291 = getv ? :Rez;
+        symbol [ Strings %tmp.292 76 16 23 ];
+        %tmp.292 = getv %tmp.291 :Strings;
+        symbol [ LgT12_0 %tmp.293 76 24 31 ];
+        %tmp.293 = getv %tmp.292 :LgT12_0;
+        %tmp.294 = dup %tmp.289;
+        %tmp.295 = aputv %tmp.294 48 %tmp.293;
+        symbol [ Rez %tmp.297 76 33 36 ];
+        %tmp.297 = getv ? :Rez;
+        symbol [ Strings %tmp.298 76 37 44 ];
+        %tmp.298 = getv %tmp.297 :Strings;
+        symbol [ LgT12_1 %tmp.299 76 45 52 ];
+        %tmp.299 = getv %tmp.298 :LgT12_1;
+        %tmp.300 = dup %tmp.295;
+        %tmp.301 = aputv %tmp.300 49 %tmp.299;
+        symbol [ Rez %tmp.303 76 54 57 ];
+        %tmp.303 = getv ? :Rez;
+        symbol [ Strings %tmp.304 76 58 65 ];
+        %tmp.304 = getv %tmp.303 :Strings;
+        symbol [ LgT12_2 %tmp.305 76 66 73 ];
+        %tmp.305 = getv %tmp.304 :LgT12_2;
+        %tmp.306 = dup %tmp.301;
+        %tmp.307 = aputv %tmp.306 50 %tmp.305;
+        symbol [ Rez %tmp.309 76 75 78 ];
+        %tmp.309 = getv ? :Rez;
+        symbol [ Strings %tmp.310 76 79 86 ];
+        %tmp.310 = getv %tmp.309 :Strings;
+        symbol [ LgT12_3 %tmp.311 76 87 94 ];
+        %tmp.311 = getv %tmp.310 :LgT12_3;
+        %tmp.312 = dup %tmp.307;
+        %tmp.313 = aputv %tmp.312 51 %tmp.311;
+        symbol [ Rez %tmp.315 77 12 15 ];
+        %tmp.315 = getv ? :Rez;
+        symbol [ Strings %tmp.316 77 16 23 ];
+        %tmp.316 = getv %tmp.315 :Strings;
+        symbol [ LgT13_0 %tmp.317 77 24 31 ];
+        %tmp.317 = getv %tmp.316 :LgT13_0;
+        %tmp.318 = dup %tmp.313;
+        %tmp.319 = aputv %tmp.318 52 %tmp.317;
+        symbol [ Rez %tmp.321 77 33 36 ];
+        %tmp.321 = getv ? :Rez;
+        symbol [ Strings %tmp.322 77 37 44 ];
+        %tmp.322 = getv %tmp.321 :Strings;
+        symbol [ LgT13_1 %tmp.323 77 45 52 ];
+        %tmp.323 = getv %tmp.322 :LgT13_1;
+        %tmp.324 = dup %tmp.319;
+        %tmp.325 = aputv %tmp.324 53 %tmp.323;
+        symbol [ Rez %tmp.327 77 54 57 ];
+        %tmp.327 = getv ? :Rez;
+        symbol [ Strings %tmp.328 77 58 65 ];
+        %tmp.328 = getv %tmp.327 :Strings;
+        symbol [ LgT13_2 %tmp.329 77 66 73 ];
+        %tmp.329 = getv %tmp.328 :LgT13_2;
+        %tmp.330 = dup %tmp.325;
+        %tmp.331 = aputv %tmp.330 54 %tmp.329;
+        symbol [ Rez %tmp.333 77 75 78 ];
+        %tmp.333 = getv ? :Rez;
+        symbol [ Strings %tmp.334 77 79 86 ];
+        %tmp.334 = getv %tmp.333 :Strings;
+        symbol [ LgT13_3 %tmp.335 77 87 94 ];
+        %tmp.335 = getv %tmp.334 :LgT13_3;
+        %tmp.336 = dup %tmp.331;
+        %tmp.337 = aputv %tmp.336 55 %tmp.335;
+        symbol [ Rez %tmp.339 78 12 15 ];
+        %tmp.339 = getv ? :Rez;
+        symbol [ Strings %tmp.340 78 16 23 ];
+        %tmp.340 = getv %tmp.339 :Strings;
+        symbol [ LgT14_0 %tmp.341 78 24 31 ];
+        %tmp.341 = getv %tmp.340 :LgT14_0;
+        %tmp.342 = dup %tmp.337;
+        %tmp.343 = aputv %tmp.342 56 %tmp.341;
+        symbol [ Rez %tmp.345 78 33 36 ];
+        %tmp.345 = getv ? :Rez;
+        symbol [ Strings %tmp.346 78 37 44 ];
+        %tmp.346 = getv %tmp.345 :Strings;
+        symbol [ LgT14_1 %tmp.347 78 45 52 ];
+        %tmp.347 = getv %tmp.346 :LgT14_1;
+        %tmp.348 = dup %tmp.343;
+        %tmp.349 = aputv %tmp.348 57 %tmp.347;
+        symbol [ Rez %tmp.351 78 54 57 ];
+        %tmp.351 = getv ? :Rez;
+        symbol [ Strings %tmp.352 78 58 65 ];
+        %tmp.352 = getv %tmp.351 :Strings;
+        symbol [ LgT14_2 %tmp.353 78 66 73 ];
+        %tmp.353 = getv %tmp.352 :LgT14_2;
+        %tmp.354 = dup %tmp.349;
+        %tmp.355 = aputv %tmp.354 58 %tmp.353;
+        symbol [ Rez %tmp.357 78 75 78 ];
+        %tmp.357 = getv ? :Rez;
+        symbol [ Strings %tmp.358 78 79 86 ];
+        %tmp.358 = getv %tmp.357 :Strings;
+        symbol [ LgT14_3 %tmp.359 78 87 94 ];
+        %tmp.359 = getv %tmp.358 :LgT14_3;
+        %tmp.360 = dup %tmp.355;
+        %tmp.361 = aputv %tmp.360 59 %tmp.359;
+        ret %tmp.361;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_62_28_80_4_stop:
+    }
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc"; @line = 83; @symbol_functiondef = [from565,83,13,20]; @symbol_param<0> = [v,83,21,22]; ]
+    function from565(v) {
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_83_24_88_4_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 84 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_83_24_88_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_83_24_88_4_stop" ]
+        %r.1 = local;
+        symbol [ r %r.1 84 12 13 ];
+        %tmp.1 = lgetv %v;
+        symbol [ v %tmp.1 84 18 19 ];
+        %tmp.2 = 11;
+        %tmp.3 = shr %tmp.1 %tmp.2;
+        %tmp.4 = 31;
+        %tmp.5 = bitand %tmp.3 %tmp.4;
+        %tmp.6 = 255;
+        %tmp.7 = mul %tmp.5 %tmp.6;
+        %tmp.8 = 31;
+        %tmp.9 = div %tmp.7 %tmp.8;
+        lputv %r.1 %tmp.9;
+        symbol [ r %r.1 84 12 13 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 85 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_83_24_88_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_83_24_88_4_stop" ]
+        %g.2 = local;
+        symbol [ g %g.2 85 12 13 ];
+        %tmp.10 = lgetv %v;
+        symbol [ v %tmp.10 85 18 19 ];
+        %tmp.11 = 5;
+        %tmp.12 = shr %tmp.10 %tmp.11;
+        %tmp.13 = 63;
+        %tmp.14 = bitand %tmp.12 %tmp.13;
+        %tmp.15 = 255;
+        %tmp.16 = mul %tmp.14 %tmp.15;
+        %tmp.17 = 63;
+        %tmp.18 = div %tmp.16 %tmp.17;
+        lputv %g.2 %tmp.18;
+        symbol [ g %g.2 85 12 13 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 86 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_83_24_88_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_83_24_88_4_stop" ]
+        %b.3 = local;
+        symbol [ b %b.3 86 12 13 ];
+        %tmp.19 = lgetv %v;
+        symbol [ v %tmp.19 86 17 18 ];
+        %tmp.20 = 31;
+        %tmp.21 = bitand %tmp.19 %tmp.20;
+        %tmp.22 = 255;
+        %tmp.23 = mul %tmp.21 %tmp.22;
+        %tmp.24 = 31;
+        %tmp.25 = div %tmp.23 %tmp.24;
+        lputv %b.3 %tmp.25;
+        symbol [ b %b.3 86 12 13 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 87 8 ]
+        %tmp.26 = lgetv %r.1;
+        symbol [ r %tmp.26 87 16 17 ];
+        %tmp.27 = 16;
+        %tmp.28 = shl %tmp.26 %tmp.27;
+        %tmp.29 = lgetv %g.2;
+        symbol [ g %tmp.29 87 28 29 ];
+        %tmp.30 = 8;
+        %tmp.31 = shl %tmp.29 %tmp.30;
+        %tmp.32 = bitor %tmp.28 %tmp.31;
+        %tmp.33 = lgetv %b.3;
+        symbol [ b %tmp.33 87 38 39 ];
+        %tmp.34 = bitor %tmp.32 %tmp.33;
+        ret %tmp.34;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_83_24_88_4_stop:
+    }
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc"; @line = 91; @symbol_functiondef = [readTable,91,13,22]; @symbol_param<0> = [id,91,23,25]; @symbol_param<1> = [n,91,27,28]; ]
+    function readTable(id, n) {
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_91_30_104_4_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 92 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_91_30_104_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_91_30_104_4_stop" ]
+        %s.1 = local;
+        symbol [ s %s.1 92 12 13 ];
+        symbol [ WatchUi %tmp.1 92 16 23 ];
+        %tmp.1 = getm $.Toybox.WatchUi;
+        symbol [ loadResource %tmp.2 92 24 36 ];
+        %tmp.2 = getv function %tmp.1 :loadResource;
+        %tmp.3 = lgetv %id;
+        symbol [ id %tmp.3 92 37 39 ];
+        %tmp.4 = invoke %tmp.1 %tmp.2(%tmp.3);
+        lputv %s.1 %tmp.4;
+        symbol [ s %s.1 92 12 13 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 93 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_91_30_104_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_91_30_104_4_stop" ]
+        %out.2 = local;
+        symbol [ out %out.2 93 12 15 ];
+        %tmp.5 = newa 0;
+        lputv %out.2 %tmp.5;
+        symbol [ out %out.2 93 12 15 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 94 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_91_30_104_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_91_30_104_4_stop" ]
+        %groups.3 = local;
+        symbol [ groups %groups.3 94 12 18 ];
+        %tmp.6 = lgetv %s.1;
+        symbol [ s %tmp.6 94 21 22 ];
+        symbol [ length %tmp.7 94 23 29 ];
+        %tmp.7 = getv function %tmp.6 :length;
+        %tmp.8 = invoke %tmp.6 %tmp.7();
+        %tmp.9 = 2;
+        %tmp.10 = lgetv %n;
+        symbol [ n %tmp.10 94 39 40 ];
+        %tmp.11 = mul %tmp.9 %tmp.10;
+        %tmp.12 = div %tmp.8 %tmp.11;
+        lputv %groups.3 %tmp.12;
+        symbol [ groups %groups.3 94 12 18 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 95 8 ]
+        for @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_95_8_102_8_for_test @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_95_8_102_8_for_incr @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_95_8_102_8_for_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_95_8_102_8_for_init:
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_95_8_102_8_for_begin" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_95_8_102_8_for_end" ]
+        %i.4 = local;
+        symbol [ i %i.4 95 17 18 ];
+        %tmp.13 = 0;
+        lputv %i.4 %tmp.13;
+        symbol [ i %i.4 95 17 18 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_95_8_102_8_for_test:
+        %tmp.14 = lgetv %i.4;
+        symbol [ i %tmp.14 95 24 25 ];
+        %tmp.15 = lgetv %groups.3;
+        symbol [ groups %tmp.15 95 28 34 ];
+        %tmp.16 = lt %tmp.14 %tmp.15;
+        bf %tmp.16 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_95_8_102_8_for_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_95_8_102_8_for_begin:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_95_41_102_8_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 96 12 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_95_41_102_8_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_95_41_102_8_stop" ]
+        %g.5 = local;
+        symbol [ g %g.5 96 16 17 ];
+        %tmp.17 = newa 0;
+        lputv %g.5 %tmp.17;
+        symbol [ g %g.5 96 16 17 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 97 12 ]
+        for @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_97_12_100_12_for_test @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_97_12_100_12_for_incr @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_97_12_100_12_for_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_97_12_100_12_for_init:
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_97_12_100_12_for_begin" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_97_12_100_12_for_end" ]
+        %j.6 = local;
+        symbol [ j %j.6 97 21 22 ];
+        %tmp.18 = 0;
+        lputv %j.6 %tmp.18;
+        symbol [ j %j.6 97 21 22 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_97_12_100_12_for_test:
+        %tmp.19 = lgetv %j.6;
+        symbol [ j %tmp.19 97 28 29 ];
+        %tmp.20 = lgetv %n;
+        symbol [ n %tmp.20 97 32 33 ];
+        %tmp.21 = lt %tmp.19 %tmp.20;
+        bf %tmp.21 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_97_12_100_12_for_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_97_12_100_12_for_begin:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_97_40_100_12_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 98 16 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_97_40_100_12_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_97_40_100_12_stop" ]
+        %o.7 = local;
+        symbol [ o %o.7 98 20 21 ];
+        %tmp.22 = lgetv %i.4;
+        symbol [ i %tmp.22 98 25 26 ];
+        %tmp.23 = lgetv %n;
+        symbol [ n %tmp.23 98 29 30 ];
+        %tmp.24 = mul %tmp.22 %tmp.23;
+        %tmp.25 = lgetv %j.6;
+        symbol [ j %tmp.25 98 33 34 ];
+        %tmp.26 = add %tmp.24 %tmp.25;
+        %tmp.27 = 2;
+        %tmp.28 = mul %tmp.26 %tmp.27;
+        lputv %o.7 %tmp.28;
+        symbol [ o %o.7 98 20 21 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 99 16 ]
+        %tmp.29 = lgetv %g.5;
+        symbol [ g %tmp.29 99 16 17 ];
+        symbol [ add %tmp.30 99 18 21 ];
+        %tmp.30 = getv function %tmp.29 :add;
+        %tmp.31 = lgetv %s.1;
+        symbol [ s %tmp.31 99 22 23 ];
+        symbol [ substring %tmp.32 99 24 33 ];
+        %tmp.32 = getv function %tmp.31 :substring;
+        %tmp.33 = lgetv %o.7;
+        symbol [ o %tmp.33 99 34 35 ];
+        %tmp.34 = lgetv %o.7;
+        symbol [ o %tmp.34 99 37 38 ];
+        %tmp.35 = 2;
+        %tmp.36 = add %tmp.34 %tmp.35;
+        %tmp.37 = invoke %tmp.31 %tmp.32(%tmp.33, %tmp.36);
+        symbol [ toNumberWithBase %tmp.38 99 44 60 ];
+        %tmp.38 = getv function %tmp.37 :toNumberWithBase;
+        %tmp.39 = 16;
+        %tmp.40 = invoke %tmp.37 %tmp.38(%tmp.39);
+        invoke %tmp.29 %tmp.30(%tmp.40);
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_97_40_100_12_stop:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_97_12_100_12_for_incr:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 97 ]
+        %tmp.43 = lgetv %j.6;
+        symbol [ j %tmp.43 97 35 36 ];
+        %tmp.44 = add %tmp.43 1;
+        lputv %j.6 %tmp.44;
+        symbol [ j %j.6 97 35 36 ];
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_97_12_100_12_for_test;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_97_12_100_12_for_end:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 101 12 ]
+        %tmp.45 = lgetv %out.2;
+        symbol [ out %tmp.45 101 12 15 ];
+        symbol [ add %tmp.46 101 16 19 ];
+        %tmp.46 = getv function %tmp.45 :add;
+        %tmp.47 = lgetv %g.5;
+        symbol [ g %tmp.47 101 20 21 ];
+        invoke %tmp.45 %tmp.46(%tmp.47);
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_95_41_102_8_stop:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_95_8_102_8_for_incr:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 95 ]
+        %tmp.50 = lgetv %i.4;
+        symbol [ i %tmp.50 95 36 37 ];
+        %tmp.51 = add %tmp.50 1;
+        lputv %i.4 %tmp.51;
+        symbol [ i %i.4 95 36 37 ];
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_95_8_102_8_for_test;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_95_8_102_8_for_end:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 103 8 ]
+        %tmp.52 = lgetv %out.2;
+        symbol [ out %tmp.52 103 15 18 ];
+        ret %tmp.52;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_91_30_104_4_stop:
+    }
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc"; @line = 108; @symbol_functiondef = [palette,108,13,20]; @symbol_param<0> = [table,108,21,26]; @symbol_param<1> = [cols,108,28,32]; @symbol_param<2> = [first,108,34,39]; ]
+    function palette(table, cols, first) {
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_108_41_131_4_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 109 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_108_41_131_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_108_41_131_4_stop" ]
+        %pal.1 = local;
+        symbol [ pal %pal.1 109 12 15 ];
+        %tmp.1 = newa 0;
+        lputv %pal.1 %tmp.1;
+        symbol [ pal %pal.1 109 12 15 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 110 8 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_110_8_112_8_if_stmt:
+        %tmp.2 = lgetv %first;
+        symbol [ first %tmp.2 110 12 17 ];
+        %tmp.3 = null;
+        %tmp.4 = ne %tmp.2 %tmp.3;
+        bf %tmp.4 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_110_8_112_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_110_8_112_8_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_110_27_112_8_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 111 12 ]
+        %tmp.5 = lgetv %pal.1;
+        symbol [ pal %tmp.5 111 12 15 ];
+        symbol [ add %tmp.6 111 16 19 ];
+        %tmp.6 = getv function %tmp.5 :add;
+        %tmp.7 = lgetv %first;
+        symbol [ first %tmp.7 111 20 25 ];
+        %tmp.8 = as %tmp.7 { (!Null) };
+        invoke %tmp.5 %tmp.6(%tmp.8);
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_110_27_112_8_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_110_8_112_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_110_8_112_8_if_end:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 113 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_108_41_131_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_108_41_131_4_stop" ]
+        %nc.2 = local;
+        symbol [ nc %nc.2 113 12 14 ];
+        %tmp.9 = lgetv %cols;
+        symbol [ cols %tmp.9 113 17 21 ];
+        symbol [ size %tmp.10 113 22 26 ];
+        %tmp.10 = getv function %tmp.9 :size;
+        %tmp.11 = invoke %tmp.9 %tmp.10();
+        lputv %nc.2 %tmp.11;
+        symbol [ nc %nc.2 113 12 14 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 114 8 ]
+        for @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_114_8_129_8_for_test @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_114_8_129_8_for_incr @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_114_8_129_8_for_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_114_8_129_8_for_init:
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_114_8_129_8_for_begin" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_114_8_129_8_for_end" ]
+        %k.3 = local;
+        symbol [ k %k.3 114 17 18 ];
+        %tmp.12 = 0;
+        lputv %k.3 %tmp.12;
+        symbol [ k %k.3 114 17 18 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_114_8_129_8_for_test:
+        %tmp.13 = lgetv %k.3;
+        symbol [ k %tmp.13 114 24 25 ];
+        %tmp.14 = lgetv %table;
+        symbol [ table %tmp.14 114 28 33 ];
+        symbol [ size %tmp.15 114 34 38 ];
+        %tmp.15 = getv function %tmp.14 :size;
+        %tmp.16 = invoke %tmp.14 %tmp.15();
+        %tmp.17 = lt %tmp.13 %tmp.16;
+        bf %tmp.17 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_114_8_129_8_for_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_114_8_129_8_for_begin:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_114_47_129_8_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 115 12 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_114_47_129_8_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_114_47_129_8_stop" ]
+        %g.4 = local;
+        symbol [ g %g.4 115 16 17 ];
+        %tmp.18 = lgetv %table;
+        symbol [ table %tmp.18 115 20 25 ];
+        %tmp.19 = lgetv %k.3;
+        symbol [ k %tmp.19 115 26 27 ];
+        %tmp.20 = agetv %tmp.18 %tmp.19;
+        lputv %g.4 %tmp.20;
+        symbol [ g %g.4 115 16 17 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 116 12 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_114_47_129_8_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_114_47_129_8_stop" ]
+        %c.5 = local;
+        symbol [ c %c.5 116 16 17 ];
+        %tmp.21 = 0;
+        lputv %c.5 %tmp.21;
+        symbol [ c %c.5 116 16 17 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 117 12 ]
+        for @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_117_12_127_12_for_test @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_117_12_127_12_for_incr @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_117_12_127_12_for_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_117_12_127_12_for_init:
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_117_12_127_12_for_begin" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_117_12_127_12_for_end" ]
+        %ch.6 = local;
+        symbol [ ch %ch.6 117 21 23 ];
+        %tmp.22 = 0;
+        lputv %ch.6 %tmp.22;
+        symbol [ ch %ch.6 117 21 23 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_117_12_127_12_for_test:
+        %tmp.23 = lgetv %ch.6;
+        symbol [ ch %tmp.23 117 29 31 ];
+        %tmp.24 = 3;
+        %tmp.25 = lt %tmp.23 %tmp.24;
+        bf %tmp.25 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_117_12_127_12_for_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_117_12_127_12_for_begin:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_117_43_127_12_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 118 16 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_117_43_127_12_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_117_43_127_12_stop" ]
+        %sh.7 = local;
+        symbol [ sh %sh.7 118 20 22 ];
+        %tmp.26 = 16;
+        %tmp.27 = 8;
+        %tmp.28 = lgetv %ch.6;
+        symbol [ ch %tmp.28 118 34 36 ];
+        %tmp.29 = mul %tmp.27 %tmp.28;
+        %tmp.30 = sub %tmp.26 %tmp.29;
+        lputv %sh.7 %tmp.30;
+        symbol [ sh %sh.7 118 20 22 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 119 16 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_117_43_127_12_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_117_43_127_12_stop" ]
+        %v.8 = local;
+        symbol [ v %v.8 119 20 21 ];
+        %tmp.31 = lgetv %g.4;
+        symbol [ g %tmp.31 119 24 25 ];
+        %tmp.32 = lgetv %ch.6;
+        symbol [ ch %tmp.32 119 26 28 ];
+        %tmp.33 = agetv %tmp.31 %tmp.32;
+        %tmp.34 = 255;
+        %tmp.35 = mul %tmp.33 %tmp.34;
+        lputv %v.8 %tmp.35;
+        symbol [ v %v.8 119 20 21 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 120 16 ]
+        for @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_120_16_122_16_for_test @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_120_16_122_16_for_incr @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_120_16_122_16_for_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_120_16_122_16_for_init:
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_120_16_122_16_for_begin" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_120_16_122_16_for_end" ]
+        %j.9 = local;
+        symbol [ j %j.9 120 25 26 ];
+        %tmp.36 = 0;
+        lputv %j.9 %tmp.36;
+        symbol [ j %j.9 120 25 26 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_120_16_122_16_for_test:
+        %tmp.37 = lgetv %j.9;
+        symbol [ j %tmp.37 120 32 33 ];
+        %tmp.38 = lgetv %nc.2;
+        symbol [ nc %tmp.38 120 36 38 ];
+        %tmp.39 = lt %tmp.37 %tmp.38;
+        bf %tmp.39 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_120_16_122_16_for_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_120_16_122_16_for_begin:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_120_45_122_16_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 121 20 ]
+        %tmp.40 = lgetv %v.8;
+        symbol [ v %tmp.40 121 20 21 ];
+        %tmp.41 = lgetv %g.4;
+        symbol [ g %tmp.41 121 25 26 ];
+        %tmp.42 = 3;
+        %tmp.43 = lgetv %j.9;
+        symbol [ j %tmp.43 121 31 32 ];
+        %tmp.44 = add %tmp.42 %tmp.43;
+        %tmp.45 = agetv %tmp.41 %tmp.44;
+        %tmp.46 = lgetv %cols;
+        symbol [ cols %tmp.46 121 38 42 ];
+        %tmp.47 = lgetv %j.9;
+        symbol [ j %tmp.47 121 43 44 ];
+        %tmp.48 = agetv %tmp.46 %tmp.47;
+        %tmp.49 = lgetv %sh.7;
+        symbol [ sh %tmp.49 121 49 51 ];
+        %tmp.50 = shr %tmp.48 %tmp.49;
+        %tmp.51 = 0xFF;
+        %tmp.52 = bitand %tmp.50 %tmp.51;
+        %tmp.53 = mul %tmp.45 %tmp.52;
+        %tmp.54 = add %tmp.40 %tmp.53;
+        lputv %v.8 %tmp.54;
+        symbol [ v %v.8 121 20 21 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_120_45_122_16_stop:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_120_16_122_16_for_incr:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 120 ]
+        %tmp.57 = lgetv %j.9;
+        symbol [ j %tmp.57 120 40 41 ];
+        %tmp.58 = add %tmp.57 1;
+        lputv %j.9 %tmp.58;
+        symbol [ j %j.9 120 40 41 ];
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_120_16_122_16_for_test;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_120_16_122_16_for_end:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 123 16 ]
+        %tmp.59 = lgetv %v.8;
+        symbol [ v %tmp.59 123 20 21 ];
+        %tmp.60 = 255;
+        %tmp.61 = div %tmp.59 %tmp.60;
+        lputv %v.8 %tmp.61;
+        symbol [ v %v.8 123 16 17 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 124 16 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_124_16_124_40_if_stmt:
+        %tmp.62 = lgetv %v.8;
+        symbol [ v %tmp.62 124 20 21 ];
+        %tmp.63 = 255;
+        %tmp.64 = gt %tmp.62 %tmp.63;
+        bf %tmp.64 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_124_16_124_40_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_124_16_124_40_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_124_29_124_40_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 124 31 ]
+        %tmp.65 = 255;
+        lputv %v.8 %tmp.65;
+        symbol [ v %v.8 124 31 32 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_124_29_124_40_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_124_16_124_40_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_124_16_124_40_if_end:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 125 16 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_125_16_125_36_if_stmt:
+        %tmp.66 = lgetv %v.8;
+        symbol [ v %tmp.66 125 20 21 ];
+        %tmp.67 = 0;
+        %tmp.68 = lt %tmp.66 %tmp.67;
+        bf %tmp.68 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_125_16_125_36_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_125_16_125_36_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_125_27_125_36_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 125 29 ]
+        %tmp.69 = 0;
+        lputv %v.8 %tmp.69;
+        symbol [ v %v.8 125 29 30 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_125_27_125_36_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_125_16_125_36_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_125_16_125_36_if_end:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 126 16 ]
+        %tmp.70 = lgetv %c.5;
+        symbol [ c %tmp.70 126 20 21 ];
+        %tmp.71 = lgetv %v.8;
+        symbol [ v %tmp.71 126 25 26 ];
+        %tmp.72 = lgetv %sh.7;
+        symbol [ sh %tmp.72 126 30 32 ];
+        %tmp.73 = shl %tmp.71 %tmp.72;
+        %tmp.74 = bitor %tmp.70 %tmp.73;
+        lputv %c.5 %tmp.74;
+        symbol [ c %c.5 126 16 17 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_117_43_127_12_stop:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_117_12_127_12_for_incr:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 117 ]
+        %tmp.77 = lgetv %ch.6;
+        symbol [ ch %tmp.77 117 37 39 ];
+        %tmp.78 = add %tmp.77 1;
+        lputv %ch.6 %tmp.78;
+        symbol [ ch %ch.6 117 37 39 ];
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_117_12_127_12_for_test;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_117_12_127_12_for_end:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 128 12 ]
+        %tmp.79 = lgetv %pal.1;
+        symbol [ pal %tmp.79 128 12 15 ];
+        symbol [ add %tmp.80 128 16 19 ];
+        %tmp.80 = getv function %tmp.79 :add;
+        %tmp.81 = lgetv %c.5;
+        symbol [ c %tmp.81 128 20 21 ];
+        invoke %tmp.79 %tmp.80(%tmp.81);
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_114_47_129_8_stop:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_114_8_129_8_for_incr:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 114 ]
+        %tmp.84 = lgetv %k.3;
+        symbol [ k %tmp.84 114 42 43 ];
+        %tmp.85 = add %tmp.84 1;
+        lputv %k.3 %tmp.85;
+        symbol [ k %k.3 114 42 43 ];
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_114_8_129_8_for_test;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_114_8_129_8_for_end:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 130 8 ]
+        %tmp.86 = lgetv %pal.1;
+        symbol [ pal %tmp.86 130 15 18 ];
+        ret %tmp.86;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_108_41_131_4_stop:
+    }
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc"; @line = 134; @symbol_functiondef = [strip,134,13,18]; @symbol_param<0> = [key,134,19,22]; @symbol_param<1> = [bitmapId,134,24,32]; @symbol_param<2> = [tableId,134,34,41]; @symbol_param<3> = [nAmounts,134,43,51]; @symbol_param<4> = [cols,134,53,57]; @symbol_param<5> = [seeThrough,134,59,69]; ]
+    function strip(key, bitmapId, tableId, nAmounts, cols, seeThrough) {
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_134_71_169_4_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 135 8 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_135_8_141_8_if_stmt:
+        symbol [ _cache %tmp.2 135 12 18 ];
+        %tmp.2 = getv ? :_cache;
+        symbol [ hasKey %tmp.3 135 19 25 ];
+        %tmp.3 = getv function %tmp.2 :hasKey;
+        %tmp.4 = lgetv %key;
+        symbol [ key %tmp.4 135 26 29 ];
+        %tmp.5 = invoke %tmp.2 %tmp.3(%tmp.4);
+        bf %tmp.5 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_135_8_141_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_135_8_141_8_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_135_32_141_8_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 136 12 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_135_32_141_8_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_135_32_141_8_stop" ]
+        %old.1 = local;
+        symbol [ old %old.1 136 16 19 ];
+        symbol [ _cache %tmp.7 136 22 28 ];
+        %tmp.7 = getv ? :_cache;
+        symbol [ get %tmp.8 136 29 32 ];
+        %tmp.8 = getv function %tmp.7 :get;
+        %tmp.9 = lgetv %key;
+        symbol [ key %tmp.9 136 33 36 ];
+        %tmp.10 = invoke %tmp.7 %tmp.8(%tmp.9);
+        lputv %old.1 %tmp.10;
+        symbol [ old %old.1 136 16 19 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 137 12 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_137_12_139_12_if_stmt:
+        %tmp.11 = lgetv %old.1;
+        symbol [ old %tmp.11 137 16 19 ];
+        symbol [ get %tmp.12 137 20 23 ];
+        %tmp.12 = getv function %tmp.11 :get;
+        %tmp.14 = const :ref;
+        symbol [ ref %tmp.14 137 25 28 const ];
+        %tmp.15 = invoke %tmp.11 %tmp.12(%tmp.14);
+        symbol [ get %tmp.16 137 30 33 ];
+        %tmp.16 = getv function %tmp.15 :get;
+        %tmp.17 = invoke %tmp.15 %tmp.16();
+        %tmp.18 = null;
+        %tmp.19 = ne %tmp.17 %tmp.18;
+        bf %tmp.19 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_137_12_139_12_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_137_12_139_12_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_137_45_139_12_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 138 16 ]
+        %tmp.20 = lgetv %old.1;
+        symbol [ old %tmp.20 138 23 26 ];
+        ret %tmp.20;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_137_45_139_12_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_137_12_139_12_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_137_12_139_12_if_end:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 140 12 ]
+        symbol [ _cache %tmp.22 140 12 18 ];
+        %tmp.22 = getv ? :_cache;
+        symbol [ remove %tmp.23 140 19 25 ];
+        %tmp.23 = getv function %tmp.22 :remove;
+        %tmp.24 = lgetv %key;
+        symbol [ key %tmp.24 140 26 29 ];
+        invoke %tmp.22 %tmp.23(%tmp.24);
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_135_32_141_8_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_135_8_141_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_135_8_141_8_if_end:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 142 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_134_71_169_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_134_71_169_4_stop" ]
+        %raw.2 = local;
+        symbol [ raw %raw.2 142 12 15 ];
+        symbol [ WatchUi %tmp.25 142 18 25 ];
+        %tmp.25 = getm $.Toybox.WatchUi;
+        symbol [ loadResource %tmp.26 142 26 38 ];
+        %tmp.26 = getv function %tmp.25 :loadResource;
+        %tmp.27 = lgetv %bitmapId;
+        symbol [ bitmapId %tmp.27 142 39 47 ];
+        %tmp.28 = invoke %tmp.25 %tmp.26(%tmp.27);
+        lputv %raw.2 %tmp.28;
+        symbol [ raw %raw.2 142 12 15 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 143 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_134_71_169_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_134_71_169_4_stop" ]
+        %first.3 = local;
+        symbol [ first %first.3 143 12 17 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_143_20_143_62_begin:
+        %tmp.29 = lgetv %seeThrough;
+        symbol [ seeThrough %tmp.29 143 20 30 ];
+        bf %tmp.29 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_143_20_143_62_else_false;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_143_20_143_62_true:
+        symbol [ Graphics %tmp.30 143 33 41 ];
+        %tmp.30 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.31 143 42 59 ];
+        %tmp.31 = getv %tmp.30 :COLOR_TRANSPARENT;
+        push %tmp.31;
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_143_20_143_62_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_143_20_143_62_else_false:
+        %tmp.32 = null;
+        push %tmp.32;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_143_20_143_62_end:
+        %tmp.33 = phi [%tmp.29 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_143_20_143_62_begin] [%tmp.31 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_143_20_143_62_true] [%tmp.32 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_143_20_143_62_else_false] [%tmp.33 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_143_20_143_62_end];
+        lputv %first.3 %tmp.33;
+        symbol [ first %first.3 143 12 17 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 144 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_134_71_169_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_134_71_169_4_stop" ]
+        %pal.4 = local;
+        symbol [ pal %pal.4 144 12 15 ];
+        %tmp.34 = newa 0;
+        lputv %pal.4 %tmp.34;
+        symbol [ pal %pal.4 144 12 15 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 145 8 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_145_8_147_8_if_stmt:
+        %tmp.35 = lgetv %seeThrough;
+        symbol [ seeThrough %tmp.35 145 12 22 ];
+        bf %tmp.35 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_145_8_147_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_145_8_147_8_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_145_24_147_8_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 146 12 ]
+        %tmp.36 = lgetv %pal.4;
+        symbol [ pal %tmp.36 146 12 15 ];
+        symbol [ add %tmp.37 146 16 19 ];
+        %tmp.37 = getv function %tmp.36 :add;
+        symbol [ Graphics %tmp.38 146 20 28 ];
+        %tmp.38 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.39 146 29 46 ];
+        %tmp.39 = getv %tmp.38 :COLOR_TRANSPARENT;
+        invoke %tmp.36 %tmp.37(%tmp.39);
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_145_24_147_8_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_145_8_147_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_145_8_147_8_if_end:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 148 8 ]
+        %tmp.40 = lgetv %pal.4;
+        symbol [ pal %tmp.40 148 8 11 ];
+        symbol [ addAll %tmp.41 148 12 18 ];
+        %tmp.41 = getv function %tmp.40 :addAll;
+        symbol [ _placeholders %tmp.43 148 19 32 ];
+        %tmp.43 = getv ? :_placeholders;
+        invoke %tmp.40 %tmp.41(%tmp.43);
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 149 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_134_71_169_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_134_71_169_4_stop" ]
+        %ref.5 = local;
+        symbol [ ref %ref.5 149 12 15 ];
+        symbol [ Graphics %tmp.44 149 18 26 ];
+        %tmp.44 = getm $.Toybox.Graphics;
+        symbol [ createBufferedBitmap %tmp.45 149 27 47 ];
+        %tmp.45 = getv function %tmp.44 :createBufferedBitmap;
+        %tmp.46 = newd 3;
+        %tmp.48 = const :width;
+        symbol [ width %tmp.48 149 50 55 const ];
+        %tmp.49 = lgetv %raw.2;
+        symbol [ raw %tmp.49 149 59 62 ];
+        symbol [ getWidth %tmp.50 149 63 71 ];
+        %tmp.50 = getv function %tmp.49 :getWidth;
+        %tmp.51 = invoke %tmp.49 %tmp.50();
+        %tmp.52 = dup %tmp.46;
+        %tmp.53 = aputv %tmp.52 %tmp.48 %tmp.51;
+        %tmp.55 = const :height;
+        symbol [ height %tmp.55 149 76 82 const ];
+        %tmp.56 = lgetv %raw.2;
+        symbol [ raw %tmp.56 149 86 89 ];
+        symbol [ getHeight %tmp.57 149 90 99 ];
+        %tmp.57 = getv function %tmp.56 :getHeight;
+        %tmp.58 = invoke %tmp.56 %tmp.57();
+        %tmp.59 = dup %tmp.53;
+        %tmp.60 = aputv %tmp.59 %tmp.55 %tmp.58;
+        %tmp.62 = const :palette;
+        symbol [ palette %tmp.62 149 104 111 const ];
+        %tmp.63 = lgetv %pal.4;
+        symbol [ pal %tmp.63 149 115 118 ];
+        %tmp.64 = dup %tmp.60;
+        %tmp.65 = aputv %tmp.64 %tmp.62 %tmp.63;
+        %tmp.66 = invoke %tmp.44 %tmp.45(%tmp.65);
+        lputv %ref.5 %tmp.66;
+        symbol [ ref %ref.5 149 12 15 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 150 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_134_71_169_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_134_71_169_4_stop" ]
+        %bb.6 = local;
+        symbol [ bb %bb.6 150 12 14 ];
+        %tmp.67 = lgetv %ref.5;
+        symbol [ ref %tmp.67 150 17 20 ];
+        symbol [ get %tmp.68 150 21 24 ];
+        %tmp.68 = getv function %tmp.67 :get;
+        %tmp.69 = invoke %tmp.67 %tmp.68();
+        lputv %bb.6 %tmp.69;
+        symbol [ bb %bb.6 150 12 14 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 151 8 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_151_8_153_8_if_stmt:
+        %tmp.70 = lgetv %bb.6;
+        symbol [ bb %tmp.70 151 12 14 ];
+        %tmp.71 = null;
+        %tmp.72 = eq %tmp.70 %tmp.71;
+        bf %tmp.72 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_151_8_153_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_151_8_153_8_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_151_24_153_8_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 152 12 ]
+        %tmp.73 = null;
+        ret %tmp.73;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_151_24_153_8_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_151_8_153_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_151_8_153_8_if_end:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 154 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_134_71_169_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_134_71_169_4_stop" ]
+        %bdc.7 = local;
+        symbol [ bdc %bdc.7 154 12 15 ];
+        %tmp.74 = lgetv %bb.6;
+        symbol [ bb %tmp.74 154 18 20 ];
+        symbol [ getDc %tmp.75 154 21 26 ];
+        %tmp.75 = getv function %tmp.74 :getDc;
+        %tmp.76 = invoke %tmp.74 %tmp.75();
+        lputv %bdc.7 %tmp.76;
+        symbol [ bdc %bdc.7 154 12 15 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 155 8 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_155_8_158_8_if_stmt:
+        %tmp.77 = lgetv %seeThrough;
+        symbol [ seeThrough %tmp.77 155 12 22 ];
+        bf %tmp.77 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_155_8_158_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_155_8_158_8_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_155_24_158_8_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 156 12 ]
+        %tmp.78 = lgetv %bdc.7;
+        symbol [ bdc %tmp.78 156 12 15 ];
+        symbol [ setColor %tmp.79 156 16 24 ];
+        %tmp.79 = getv function %tmp.78 :setColor;
+        symbol [ Graphics %tmp.80 156 25 33 ];
+        %tmp.80 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.81 156 34 51 ];
+        %tmp.81 = getv %tmp.80 :COLOR_TRANSPARENT;
+        symbol [ Graphics %tmp.82 156 53 61 ];
+        %tmp.82 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.83 156 62 79 ];
+        %tmp.83 = getv %tmp.82 :COLOR_TRANSPARENT;
+        invoke %tmp.78 %tmp.79(%tmp.81, %tmp.83);
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 157 12 ]
+        %tmp.84 = lgetv %bdc.7;
+        symbol [ bdc %tmp.84 157 12 15 ];
+        symbol [ clear %tmp.85 157 16 21 ];
+        %tmp.85 = getv function %tmp.84 :clear;
+        invoke %tmp.84 %tmp.85();
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_155_24_158_8_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_155_8_158_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_155_8_158_8_if_end:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 159 8 ]
+        %tmp.86 = lgetv %bdc.7;
+        symbol [ bdc %tmp.86 159 8 11 ];
+        symbol [ drawBitmap %tmp.87 159 12 22 ];
+        %tmp.87 = getv function %tmp.86 :drawBitmap;
+        %tmp.88 = 0;
+        %tmp.89 = 0;
+        %tmp.90 = lgetv %raw.2;
+        symbol [ raw %tmp.90 159 29 32 ];
+        invoke %tmp.86 %tmp.87(%tmp.88, %tmp.89, %tmp.90);
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 160 8 ]
+        %tmp.91 = lgetv %bb.6;
+        symbol [ bb %tmp.91 160 8 10 ];
+        symbol [ setPalette %tmp.92 160 11 21 ];
+        %tmp.92 = getv function %tmp.91 :setPalette;
+        %tmp.93 = self;
+        symbol [ palette %tmp.94 160 22 29 ];
+        %tmp.94 = getv function %tmp.93 :palette;
+        %tmp.95 = self;
+        symbol [ readTable %tmp.96 160 30 39 ];
+        %tmp.96 = getv function %tmp.95 :readTable;
+        %tmp.97 = lgetv %tableId;
+        symbol [ tableId %tmp.97 160 40 47 ];
+        %tmp.98 = 3;
+        %tmp.99 = lgetv %nAmounts;
+        symbol [ nAmounts %tmp.99 160 53 61 ];
+        %tmp.100 = add %tmp.98 %tmp.99;
+        %tmp.101 = invoke %tmp.95 %tmp.96(%tmp.97, %tmp.100);
+        %tmp.102 = lgetv %cols;
+        symbol [ cols %tmp.102 160 64 68 ];
+        %tmp.103 = lgetv %first.3;
+        symbol [ first %tmp.103 160 70 75 ];
+        %tmp.104 = invoke %tmp.93 %tmp.94(%tmp.101, %tmp.102, %tmp.103);
+        invoke %tmp.91 %tmp.92(%tmp.104);
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 161 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_134_71_169_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_134_71_169_4_stop" ]
+        %e.8 = local;
+        symbol [ e %e.8 161 12 13 ];
+        %tmp.105 = newd 3;
+        %tmp.107 = const :ref;
+        symbol [ ref %tmp.107 161 18 21 const ];
+        %tmp.108 = lgetv %ref.5;
+        symbol [ ref %tmp.108 161 25 28 ];
+        %tmp.109 = dup %tmp.105;
+        %tmp.110 = aputv %tmp.109 %tmp.107 %tmp.108;
+        %tmp.112 = const :w;
+        symbol [ w %tmp.112 161 31 32 const ];
+        %tmp.113 = lgetv %raw.2;
+        symbol [ raw %tmp.113 161 36 39 ];
+        symbol [ getWidth %tmp.114 161 40 48 ];
+        %tmp.114 = getv function %tmp.113 :getWidth;
+        %tmp.115 = invoke %tmp.113 %tmp.114();
+        %tmp.116 = dup %tmp.110;
+        %tmp.117 = aputv %tmp.116 %tmp.112 %tmp.115;
+        %tmp.119 = const :h;
+        symbol [ h %tmp.119 161 53 54 const ];
+        %tmp.120 = lgetv %raw.2;
+        symbol [ raw %tmp.120 161 58 61 ];
+        symbol [ getHeight %tmp.121 161 62 71 ];
+        %tmp.121 = getv function %tmp.120 :getHeight;
+        %tmp.122 = invoke %tmp.120 %tmp.121();
+        %tmp.123 = dup %tmp.117;
+        %tmp.124 = aputv %tmp.123 %tmp.119 %tmp.122;
+        lputv %e.8 %tmp.124;
+        symbol [ e %e.8 161 12 13 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 162 8 ]
+        symbol [ _cache %tmp.126 162 8 14 ];
+        %tmp.126 = getv ? :_cache;
+        symbol [ put %tmp.127 162 15 18 ];
+        %tmp.127 = getv function %tmp.126 :put;
+        %tmp.128 = lgetv %key;
+        symbol [ key %tmp.128 162 19 22 ];
+        %tmp.129 = lgetv %e.8;
+        symbol [ e %tmp.129 162 24 25 ];
+        invoke %tmp.126 %tmp.127(%tmp.128, %tmp.129);
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 163 8 ]
+        symbol [ _order %tmp.131 163 8 14 ];
+        %tmp.131 = getv ? :_order;
+        symbol [ add %tmp.132 163 15 18 ];
+        %tmp.132 = getv function %tmp.131 :add;
+        %tmp.133 = lgetv %key;
+        symbol [ key %tmp.133 163 19 22 ];
+        invoke %tmp.131 %tmp.132(%tmp.133);
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 164 8 ]
+        while @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_164_8_167_8_while_test @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_164_8_167_8_while_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_164_8_167_8_while_test:
+        symbol [ _order %tmp.135 164 15 21 ];
+        %tmp.135 = getv ? :_order;
+        symbol [ size %tmp.136 164 22 26 ];
+        %tmp.136 = getv function %tmp.135 :size;
+        %tmp.137 = invoke %tmp.135 %tmp.136();
+        %tmp.138 = 4;
+        %tmp.139 = gt %tmp.137 %tmp.138;
+        bf %tmp.139 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_164_8_167_8_while_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_164_8_167_8_while_begin:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_164_34_167_8_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 165 12 ]
+        symbol [ _cache %tmp.141 165 12 18 ];
+        %tmp.141 = getv ? :_cache;
+        symbol [ remove %tmp.142 165 19 25 ];
+        %tmp.142 = getv function %tmp.141 :remove;
+        symbol [ _order %tmp.144 165 26 32 ];
+        %tmp.144 = getv ? :_order;
+        %tmp.145 = 0;
+        %tmp.146 = agetv %tmp.144 %tmp.145;
+        invoke %tmp.141 %tmp.142(%tmp.146);
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 166 12 ]
+        symbol [ _order %tmp.148 166 21 27 ];
+        %tmp.148 = getv ? :_order;
+        symbol [ slice %tmp.149 166 28 33 ];
+        %tmp.149 = getv function %tmp.148 :slice;
+        %tmp.150 = 1;
+        symbol [ _order %tmp.152 166 37 43 ];
+        %tmp.152 = getv ? :_order;
+        symbol [ size %tmp.153 166 44 48 ];
+        %tmp.153 = getv function %tmp.152 :size;
+        %tmp.154 = invoke %tmp.152 %tmp.153();
+        %tmp.155 = invoke %tmp.148 %tmp.149(%tmp.150, %tmp.154);
+        symbol [ _order ? 166 12 18 ];
+        putv self :_order %tmp.155;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_164_34_167_8_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_164_8_167_8_while_test;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_164_8_167_8_while_end:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 168 8 ]
+        %tmp.156 = lgetv %e.8;
+        symbol [ e %tmp.156 168 15 16 ];
+        ret %tmp.156;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_134_71_169_4_stop:
+    }
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc"; @line = 173; @symbol_functiondef = [cell,173,13,17]; @symbol_param<0> = [dc,173,18,20]; @symbol_param<1> = [e,173,22,23]; @symbol_param<2> = [col,173,25,28]; @symbol_param<3> = [row,173,30,33]; @symbol_param<4> = [w,173,35,36]; @symbol_param<5> = [h,173,38,39]; @symbol_param<6> = [x,173,41,42]; @symbol_param<7> = [y,173,44,45]; ]
+    function cell(dc, e, col, row, w, h, x, y) {
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_173_47_181_4_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 174 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_173_47_181_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_173_47_181_4_stop" ]
+        %bb.1 = local;
+        symbol [ bb %bb.1 174 12 14 ];
+        %tmp.1 = lgetv %e;
+        symbol [ e %tmp.1 174 17 18 ];
+        symbol [ get %tmp.2 174 19 22 ];
+        %tmp.2 = getv function %tmp.1 :get;
+        %tmp.4 = const :ref;
+        symbol [ ref %tmp.4 174 24 27 const ];
+        %tmp.5 = invoke %tmp.1 %tmp.2(%tmp.4);
+        symbol [ get %tmp.6 174 29 32 ];
+        %tmp.6 = getv function %tmp.5 :get;
+        %tmp.7 = invoke %tmp.5 %tmp.6();
+        lputv %bb.1 %tmp.7;
+        symbol [ bb %bb.1 174 12 14 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 175 8 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_175_8_177_8_if_stmt:
+        %tmp.8 = lgetv %bb.1;
+        symbol [ bb %tmp.8 175 12 14 ];
+        %tmp.9 = null;
+        %tmp.10 = eq %tmp.8 %tmp.9;
+        bf %tmp.10 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_175_8_177_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_175_8_177_8_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_175_24_177_8_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 176 12 ]
+        ret ?;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_175_24_177_8_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_175_8_177_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_175_8_177_8_if_end:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 178 8 ]
+        %tmp.11 = lgetv %dc;
+        symbol [ dc %tmp.11 178 8 10 ];
+        symbol [ setClip %tmp.12 178 11 18 ];
+        %tmp.12 = getv function %tmp.11 :setClip;
+        %tmp.13 = lgetv %x;
+        symbol [ x %tmp.13 178 19 20 ];
+        %tmp.14 = lgetv %y;
+        symbol [ y %tmp.14 178 22 23 ];
+        %tmp.15 = lgetv %w;
+        symbol [ w %tmp.15 178 25 26 ];
+        %tmp.16 = lgetv %h;
+        symbol [ h %tmp.16 178 28 29 ];
+        invoke %tmp.11 %tmp.12(%tmp.13, %tmp.14, %tmp.15, %tmp.16);
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 179 8 ]
+        %tmp.17 = lgetv %dc;
+        symbol [ dc %tmp.17 179 8 10 ];
+        symbol [ drawBitmap %tmp.18 179 11 21 ];
+        %tmp.18 = getv function %tmp.17 :drawBitmap;
+        %tmp.19 = lgetv %x;
+        symbol [ x %tmp.19 179 22 23 ];
+        %tmp.20 = lgetv %col;
+        symbol [ col %tmp.20 179 26 29 ];
+        %tmp.21 = lgetv %w;
+        symbol [ w %tmp.21 179 32 33 ];
+        %tmp.22 = mul %tmp.20 %tmp.21;
+        %tmp.23 = sub %tmp.19 %tmp.22;
+        %tmp.24 = lgetv %y;
+        symbol [ y %tmp.24 179 35 36 ];
+        %tmp.25 = lgetv %row;
+        symbol [ row %tmp.25 179 39 42 ];
+        %tmp.26 = lgetv %h;
+        symbol [ h %tmp.26 179 45 46 ];
+        %tmp.27 = mul %tmp.25 %tmp.26;
+        %tmp.28 = sub %tmp.24 %tmp.27;
+        %tmp.29 = lgetv %bb.1;
+        symbol [ bb %tmp.29 179 48 50 ];
+        invoke %tmp.17 %tmp.18(%tmp.23, %tmp.28, %tmp.29);
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 180 8 ]
+        %tmp.30 = lgetv %dc;
+        symbol [ dc %tmp.30 180 8 10 ];
+        symbol [ clearClip %tmp.31 180 11 20 ];
+        %tmp.31 = getv function %tmp.30 :clearClip;
+        invoke %tmp.30 %tmp.31();
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_173_47_181_4_stop:
+    }
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc"; @line = 184; @symbol_functiondef = [drawAnimal,184,13,23]; @symbol_param<0> = [dc,184,24,26]; @symbol_param<1> = [species,184,28,35]; @symbol_param<2> = [stage,184,37,42]; @symbol_param<3> = [right,184,44,49]; @symbol_param<4> = [body,184,51,55]; @symbol_param<5> = [fins,184,57,61]; @symbol_param<6> = [eyes,184,63,67]; @symbol_param<7> = [cx,184,69,71]; @symbol_param<8> = [cy,184,73,75]; @symbol_param<9> = [timeMs,184,77,83]; ]
+    function drawAnimal(dc, species, stage, right, body, fins, eyes, cx, cy, timeMs) {
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_184_85_199_4_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 185 8 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_185_8_185_56_if_stmt:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_185_12_185_37_begin:
+        %tmp.1 = lgetv %species;
+        symbol [ species %tmp.1 185 12 19 ];
+        %tmp.2 = 0;
+        %tmp.3 = lt %tmp.1 %tmp.2;
+        bt %tmp.3 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_185_8_185_56_if_true;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_185_27_185_37_false:
+        %tmp.4 = lgetv %species;
+        symbol [ species %tmp.4 185 27 34 ];
+        %tmp.5 = 14;
+        %tmp.6 = gt %tmp.4 %tmp.5;
+        push %tmp.6;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_185_27_185_37_end:
+        %tmp.7 = phi [%tmp.3 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_185_12_185_37_begin] [%tmp.6 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_185_27_185_37_false] [%tmp.7 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_185_27_185_37_end];
+        bf %tmp.7 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_185_8_185_56_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_185_8_185_56_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_185_41_185_56_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 185 43 ]
+        %tmp.8 = 0;
+        lputv %species %tmp.8;
+        symbol [ species %species 185 43 50 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_185_41_185_56_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_185_8_185_56_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_185_8_185_56_if_end:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 186 8 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_186_8_186_36_if_stmt:
+        %tmp.9 = lgetv %stage;
+        symbol [ stage %tmp.9 186 12 17 ];
+        %tmp.10 = 0;
+        %tmp.11 = lt %tmp.9 %tmp.10;
+        bf %tmp.11 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_186_8_186_36_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_186_8_186_36_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_186_23_186_36_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 186 25 ]
+        %tmp.12 = 0;
+        lputv %stage %tmp.12;
+        symbol [ stage %stage 186 25 30 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_186_23_186_36_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_186_8_186_36_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_186_8_186_36_if_end:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 187 8 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_187_8_187_36_if_stmt:
+        %tmp.13 = lgetv %stage;
+        symbol [ stage %tmp.13 187 12 17 ];
+        %tmp.14 = 3;
+        %tmp.15 = gt %tmp.13 %tmp.14;
+        bf %tmp.15 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_187_8_187_36_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_187_8_187_36_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_187_23_187_36_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 187 25 ]
+        %tmp.16 = 3;
+        lputv %stage %tmp.16;
+        symbol [ stage %stage 187 25 30 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_187_23_187_36_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_187_8_187_36_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_187_8_187_36_if_end:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 188 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_184_85_199_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_184_85_199_4_stop" ]
+        %i.1 = local;
+        symbol [ i %i.1 188 12 13 ];
+        %tmp.17 = lgetv %species;
+        symbol [ species %tmp.17 188 16 23 ];
+        %tmp.18 = 4;
+        %tmp.19 = mul %tmp.17 %tmp.18;
+        %tmp.20 = lgetv %stage;
+        symbol [ stage %tmp.20 188 30 35 ];
+        %tmp.21 = add %tmp.19 %tmp.20;
+        lputv %i.1 %tmp.21;
+        symbol [ i %i.1 188 12 13 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 189 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_184_85_199_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_184_85_199_4_stop" ]
+        %key.2 = local;
+        symbol [ key %key.2 189 12 15 ];
+        %tmp.22 = "a";
+        %tmp.23 = lgetv %i.1;
+        symbol [ i %tmp.23 189 24 25 ];
+        %tmp.24 = add %tmp.22 %tmp.23;
+        %tmp.25 = "_";
+        %tmp.26 = add %tmp.24 %tmp.25;
+        %tmp.27 = lgetv %body;
+        symbol [ body %tmp.27 189 34 38 ];
+        %tmp.28 = add %tmp.26 %tmp.27;
+        %tmp.29 = "_";
+        %tmp.30 = add %tmp.28 %tmp.29;
+        %tmp.31 = lgetv %fins;
+        symbol [ fins %tmp.31 189 47 51 ];
+        %tmp.32 = add %tmp.30 %tmp.31;
+        %tmp.33 = "_";
+        %tmp.34 = add %tmp.32 %tmp.33;
+        %tmp.35 = lgetv %eyes;
+        symbol [ eyes %tmp.35 189 60 64 ];
+        %tmp.36 = add %tmp.34 %tmp.35;
+        lputv %key.2 %tmp.36;
+        symbol [ key %key.2 189 12 15 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 190 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_184_85_199_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_184_85_199_4_stop" ]
+        %e.3 = local;
+        symbol [ e %e.3 190 12 13 ];
+        %tmp.37 = self;
+        symbol [ strip %tmp.38 190 16 21 ];
+        %tmp.38 = getv function %tmp.37 :strip;
+        %tmp.39 = lgetv %key.2;
+        symbol [ key %tmp.39 190 22 25 ];
+        %tmp.40 = self;
+        symbol [ animalIds %tmp.41 190 27 36 ];
+        %tmp.41 = getv function %tmp.40 :animalIds;
+        %tmp.42 = invoke %tmp.40 %tmp.41();
+        %tmp.43 = lgetv %i.1;
+        symbol [ i %tmp.43 190 39 40 ];
+        %tmp.44 = agetv %tmp.42 %tmp.43;
+        %tmp.45 = self;
+        symbol [ animalTables %tmp.46 190 43 55 ];
+        %tmp.46 = getv function %tmp.45 :animalTables;
+        %tmp.47 = invoke %tmp.45 %tmp.46();
+        %tmp.48 = lgetv %i.1;
+        symbol [ i %tmp.48 190 58 59 ];
+        %tmp.49 = agetv %tmp.47 %tmp.48;
+        %tmp.50 = 3;
+        %tmp.51 = newa 3;
+        %tmp.52 = self;
+        symbol [ from565 %tmp.53 191 23 30 ];
+        %tmp.53 = getv function %tmp.52 :from565;
+        %tmp.54 = lgetv %body;
+        symbol [ body %tmp.54 191 31 35 ];
+        %tmp.55 = invoke %tmp.52 %tmp.53(%tmp.54);
+        %tmp.56 = dup %tmp.51;
+        %tmp.57 = aputv %tmp.56 0 %tmp.55;
+        %tmp.58 = self;
+        symbol [ from565 %tmp.59 191 38 45 ];
+        %tmp.59 = getv function %tmp.58 :from565;
+        %tmp.60 = lgetv %fins;
+        symbol [ fins %tmp.60 191 46 50 ];
+        %tmp.61 = invoke %tmp.58 %tmp.59(%tmp.60);
+        %tmp.62 = dup %tmp.57;
+        %tmp.63 = aputv %tmp.62 1 %tmp.61;
+        %tmp.64 = self;
+        symbol [ from565 %tmp.65 191 53 60 ];
+        %tmp.65 = getv function %tmp.64 :from565;
+        %tmp.66 = lgetv %eyes;
+        symbol [ eyes %tmp.66 191 61 65 ];
+        %tmp.67 = invoke %tmp.64 %tmp.65(%tmp.66);
+        %tmp.68 = dup %tmp.63;
+        %tmp.69 = aputv %tmp.68 2 %tmp.67;
+        %tmp.70 = true;
+        %tmp.71 = invoke %tmp.37 %tmp.38(%tmp.39, %tmp.44, %tmp.49, %tmp.50, %tmp.69, %tmp.70);
+        lputv %e.3 %tmp.71;
+        symbol [ e %e.3 190 12 13 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 192 8 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_192_8_194_8_if_stmt:
+        %tmp.72 = lgetv %e.3;
+        symbol [ e %tmp.72 192 12 13 ];
+        %tmp.73 = null;
+        %tmp.74 = eq %tmp.72 %tmp.73;
+        bf %tmp.74 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_192_8_194_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_192_8_194_8_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_192_23_194_8_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 193 12 ]
+        ret ?;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_192_23_194_8_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_192_8_194_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_192_8_194_8_if_end:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 195 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_184_85_199_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_184_85_199_4_stop" ]
+        %w.4 = local;
+        symbol [ w %w.4 195 12 13 ];
+        symbol [ LgMeta %tmp.76 195 16 22 ];
+        %tmp.76 = getv ? :LgMeta;
+        symbol [ FRAME %tmp.77 195 23 28 ];
+        %tmp.77 = getv %tmp.76 :FRAME;
+        %tmp.78 = lgetv %i.1;
+        symbol [ i %tmp.78 195 29 30 ];
+        %tmp.79 = 4;
+        %tmp.80 = mul %tmp.78 %tmp.79;
+        %tmp.81 = agetv %tmp.77 %tmp.80;
+        lputv %w.4 %tmp.81;
+        symbol [ w %w.4 195 12 13 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 196 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_184_85_199_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_184_85_199_4_stop" ]
+        %h.5 = local;
+        symbol [ h %h.5 196 12 13 ];
+        symbol [ LgMeta %tmp.83 196 16 22 ];
+        %tmp.83 = getv ? :LgMeta;
+        symbol [ FRAME %tmp.84 196 23 28 ];
+        %tmp.84 = getv %tmp.83 :FRAME;
+        %tmp.85 = lgetv %i.1;
+        symbol [ i %tmp.85 196 29 30 ];
+        %tmp.86 = 4;
+        %tmp.87 = mul %tmp.85 %tmp.86;
+        %tmp.88 = 1;
+        %tmp.89 = add %tmp.87 %tmp.88;
+        %tmp.90 = agetv %tmp.84 %tmp.89;
+        lputv %h.5 %tmp.90;
+        symbol [ h %h.5 196 12 13 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 197 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_184_85_199_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_184_85_199_4_stop" ]
+        %f.6 = local;
+        symbol [ f %f.6 197 12 13 ];
+        %tmp.91 = lgetv %timeMs;
+        symbol [ timeMs %tmp.91 197 17 23 ];
+        symbol [ PERIOD_MS %tmp.93 197 26 35 ];
+        %tmp.93 = getv ? :PERIOD_MS;
+        %tmp.94 = mod %tmp.91 %tmp.93;
+        symbol [ FRAMES %tmp.96 197 39 45 ];
+        %tmp.96 = getv ? :FRAMES;
+        %tmp.97 = mul %tmp.94 %tmp.96;
+        symbol [ PERIOD_MS %tmp.99 197 48 57 ];
+        %tmp.99 = getv ? :PERIOD_MS;
+        %tmp.100 = div %tmp.97 %tmp.99;
+        lputv %f.6 %tmp.100;
+        symbol [ f %f.6 197 12 13 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 198 8 ]
+        %tmp.101 = self;
+        symbol [ cell %tmp.102 198 8 12 ];
+        %tmp.102 = getv function %tmp.101 :cell;
+        %tmp.103 = lgetv %dc;
+        symbol [ dc %tmp.103 198 13 15 ];
+        %tmp.104 = lgetv %e.3;
+        symbol [ e %tmp.104 198 17 18 ];
+        %tmp.105 = lgetv %f.6;
+        symbol [ f %tmp.105 198 20 21 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_198_23_198_35_begin:
+        %tmp.106 = lgetv %right;
+        symbol [ right %tmp.106 198 23 28 ];
+        bf %tmp.106 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_198_23_198_35_else_false;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_198_23_198_35_true:
+        %tmp.107 = 0;
+        push %tmp.107;
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_198_23_198_35_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_198_23_198_35_else_false:
+        %tmp.108 = 1;
+        push %tmp.108;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_198_23_198_35_end:
+        %tmp.109 = phi [%tmp.106 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_198_23_198_35_begin] [%tmp.107 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_198_23_198_35_true] [%tmp.108 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_198_23_198_35_else_false] [%tmp.109 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_198_23_198_35_end];
+        %tmp.110 = lgetv %w.4;
+        symbol [ w %tmp.110 198 38 39 ];
+        %tmp.111 = lgetv %h.5;
+        symbol [ h %tmp.111 198 41 42 ];
+        %tmp.112 = lgetv %cx;
+        symbol [ cx %tmp.112 198 44 46 ];
+        symbol [ LgMeta %tmp.114 198 49 55 ];
+        %tmp.114 = getv ? :LgMeta;
+        symbol [ FRAME %tmp.115 198 56 61 ];
+        %tmp.115 = getv %tmp.114 :FRAME;
+        %tmp.116 = lgetv %i.1;
+        symbol [ i %tmp.116 198 62 63 ];
+        %tmp.117 = 4;
+        %tmp.118 = mul %tmp.116 %tmp.117;
+        %tmp.119 = 2;
+        %tmp.120 = add %tmp.118 %tmp.119;
+        %tmp.121 = agetv %tmp.115 %tmp.120;
+        %tmp.122 = sub %tmp.112 %tmp.121;
+        %tmp.123 = lgetv %cy;
+        symbol [ cy %tmp.123 198 74 76 ];
+        symbol [ LgMeta %tmp.125 198 79 85 ];
+        %tmp.125 = getv ? :LgMeta;
+        symbol [ FRAME %tmp.126 198 86 91 ];
+        %tmp.126 = getv %tmp.125 :FRAME;
+        %tmp.127 = lgetv %i.1;
+        symbol [ i %tmp.127 198 92 93 ];
+        %tmp.128 = 4;
+        %tmp.129 = mul %tmp.127 %tmp.128;
+        %tmp.130 = 3;
+        %tmp.131 = add %tmp.129 %tmp.130;
+        %tmp.132 = agetv %tmp.126 %tmp.131;
+        %tmp.133 = sub %tmp.123 %tmp.132;
+        invoke %tmp.101 %tmp.102(%tmp.103, %tmp.104, %tmp.105, %tmp.109, %tmp.110, %tmp.111, %tmp.122, %tmp.133);
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_184_85_199_4_stop:
+    }
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc"; @line = 203; @symbol_functiondef = [drawEgg,203,13,20]; @symbol_param<0> = [dc,203,21,23]; @symbol_param<1> = [tint,203,25,29]; @symbol_param<2> = [progress,203,31,39]; @symbol_param<3> = [hatch,203,41,46]; @symbol_param<4> = [mystery,203,48,55]; ]
+    function drawEgg(dc, tint, progress, hatch, mystery) {
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_203_57_220_4_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 204 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_203_57_220_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_203_57_220_4_stop" ]
+        %e.1 = local;
+        symbol [ e %e.1 204 12 13 ];
+        %tmp.1 = self;
+        symbol [ strip %tmp.2 204 16 21 ];
+        %tmp.2 = getv function %tmp.1 :strip;
+        %tmp.3 = "egg";
+        %tmp.4 = lgetv %tint;
+        symbol [ tint %tmp.4 204 30 34 ];
+        %tmp.5 = add %tmp.3 %tmp.4;
+        symbol [ Rez %tmp.7 204 36 39 ];
+        %tmp.7 = getv ? :Rez;
+        symbol [ Drawables %tmp.8 204 40 49 ];
+        %tmp.8 = getv %tmp.7 :Drawables;
+        symbol [ LgEgg %tmp.9 204 50 55 ];
+        %tmp.9 = getv %tmp.8 :LgEgg;
+        symbol [ Rez %tmp.11 204 57 60 ];
+        %tmp.11 = getv ? :Rez;
+        symbol [ Strings %tmp.12 204 61 68 ];
+        %tmp.12 = getv %tmp.11 :Strings;
+        symbol [ LgTEgg %tmp.13 204 69 75 ];
+        %tmp.13 = getv %tmp.12 :LgTEgg;
+        %tmp.14 = 1;
+        %tmp.15 = newa 1;
+        %tmp.16 = self;
+        symbol [ from565 %tmp.17 204 81 88 ];
+        %tmp.17 = getv function %tmp.16 :from565;
+        %tmp.18 = lgetv %tint;
+        symbol [ tint %tmp.18 204 89 93 ];
+        %tmp.19 = invoke %tmp.16 %tmp.17(%tmp.18);
+        %tmp.20 = dup %tmp.15;
+        %tmp.21 = aputv %tmp.20 0 %tmp.19;
+        %tmp.22 = false;
+        %tmp.23 = invoke %tmp.1 %tmp.2(%tmp.5, %tmp.9, %tmp.13, %tmp.14, %tmp.21, %tmp.22);
+        lputv %e.1 %tmp.23;
+        symbol [ e %e.1 204 12 13 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 205 8 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_205_8_207_8_if_stmt:
+        %tmp.24 = lgetv %e.1;
+        symbol [ e %tmp.24 205 12 13 ];
+        %tmp.25 = null;
+        %tmp.26 = eq %tmp.24 %tmp.25;
+        bf %tmp.26 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_205_8_207_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_205_8_207_8_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_205_23_207_8_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 206 12 ]
+        ret ?;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_205_23_207_8_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_205_8_207_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_205_8_207_8_if_end:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 208 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_203_57_220_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_203_57_220_4_stop" ]
+        %f.2 = local;
+        symbol [ f %f.2 208 12 13 ];
+        %tmp.27 = 0;
+        lputv %f.2 %tmp.27;
+        symbol [ f %f.2 208 12 13 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 209 8 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_209_8_217_8_if_stmt:
+        %tmp.28 = lgetv %hatch;
+        symbol [ hatch %tmp.28 209 12 17 ];
+        %tmp.29 = 0;
+        %tmp.30 = gte %tmp.28 %tmp.29;
+        bf %tmp.30 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_209_8_217_8_if_false;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_209_8_217_8_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_209_24_211_8_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 210 12 ]
+        %tmp.31 = 7;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_210_21_210_39_begin:
+        %tmp.32 = lgetv %hatch;
+        symbol [ hatch %tmp.32 210 22 27 ];
+        %tmp.33 = 4;
+        %tmp.34 = gt %tmp.32 %tmp.33;
+        bf %tmp.34 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_210_21_210_39_else_false;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_210_21_210_39_true:
+        %tmp.35 = 4;
+        push %tmp.35;
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_210_21_210_39_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_210_21_210_39_else_false:
+        %tmp.36 = lgetv %hatch;
+        symbol [ hatch %tmp.36 210 39 44 ];
+        push %tmp.36;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_210_21_210_39_end:
+        %tmp.37 = phi [%tmp.34 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_210_21_210_39_begin] [%tmp.35 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_210_21_210_39_true] [%tmp.36 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_210_21_210_39_else_false] [%tmp.37 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_210_21_210_39_end];
+        %tmp.38 = add %tmp.31 %tmp.37;
+        lputv %f.2 %tmp.38;
+        symbol [ f %f.2 210 12 13 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_209_24_211_8_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_209_8_217_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_209_8_217_8_if_false:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 211 15 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_211_15_217_8_if_stmt:
+        %tmp.39 = lgetv %mystery;
+        symbol [ mystery %tmp.39 211 19 26 ];
+        bf %tmp.39 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_211_15_217_8_if_else_false;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_211_15_217_8_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_211_28_213_8_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 212 12 ]
+        %tmp.40 = 12;
+        lputv %f.2 %tmp.40;
+        symbol [ f %f.2 212 12 13 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_211_28_213_8_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_211_15_217_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_211_15_217_8_if_else_false:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_213_15_217_8_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 214 12 ]
+        for @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_214_12_216_12_for_test @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_214_12_216_12_for_incr @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_214_12_216_12_for_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_214_12_216_12_for_init:
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_214_12_216_12_for_begin" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_214_12_216_12_for_end" ]
+        %k.3 = local;
+        symbol [ k %k.3 214 21 22 ];
+        %tmp.41 = 0;
+        lputv %k.3 %tmp.41;
+        symbol [ k %k.3 214 21 22 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_214_12_216_12_for_test:
+        %tmp.42 = lgetv %k.3;
+        symbol [ k %tmp.42 214 28 29 ];
+        symbol [ EGG_PROGRESS %tmp.44 214 32 44 ];
+        %tmp.44 = getv ? :EGG_PROGRESS;
+        symbol [ size %tmp.45 214 45 49 ];
+        %tmp.45 = getv function %tmp.44 :size;
+        %tmp.46 = invoke %tmp.44 %tmp.45();
+        %tmp.47 = lt %tmp.42 %tmp.46;
+        bf %tmp.47 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_214_12_216_12_for_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_214_12_216_12_for_begin:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_214_58_216_12_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 215 16 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_215_16_215_58_if_stmt:
+        %tmp.48 = lgetv %progress;
+        symbol [ progress %tmp.48 215 20 28 ];
+        symbol [ EGG_PROGRESS %tmp.50 215 32 44 ];
+        %tmp.50 = getv ? :EGG_PROGRESS;
+        %tmp.51 = lgetv %k.3;
+        symbol [ k %tmp.51 215 45 46 ];
+        %tmp.52 = agetv %tmp.50 %tmp.51;
+        %tmp.53 = gte %tmp.48 %tmp.52;
+        bf %tmp.53 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_215_16_215_58_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_215_16_215_58_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_215_49_215_58_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 215 51 ]
+        %tmp.54 = lgetv %k.3;
+        symbol [ k %tmp.54 215 55 56 ];
+        lputv %f.2 %tmp.54;
+        symbol [ f %f.2 215 51 52 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_215_49_215_58_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_215_16_215_58_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_215_16_215_58_if_end:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_214_58_216_12_stop:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_214_12_216_12_for_incr:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 214 ]
+        %tmp.57 = lgetv %k.3;
+        symbol [ k %tmp.57 214 53 54 ];
+        %tmp.58 = add %tmp.57 1;
+        lputv %k.3 %tmp.58;
+        symbol [ k %k.3 214 53 54 ];
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_214_12_216_12_for_test;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_214_12_216_12_for_end:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_213_15_217_8_stop:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_211_15_217_8_if_end:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_209_8_217_8_if_end:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 218 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_203_57_220_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_203_57_220_4_stop" ]
+        %m.4 = local;
+        symbol [ m %m.4 218 12 13 ];
+        symbol [ LgMeta %tmp.60 218 16 22 ];
+        %tmp.60 = getv ? :LgMeta;
+        symbol [ EGG %tmp.61 218 23 26 ];
+        %tmp.61 = getv %tmp.60 :EGG;
+        lputv %m.4 %tmp.61;
+        symbol [ m %m.4 218 12 13 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 219 8 ]
+        %tmp.62 = self;
+        symbol [ cell %tmp.63 219 8 12 ];
+        %tmp.63 = getv function %tmp.62 :cell;
+        %tmp.64 = lgetv %dc;
+        symbol [ dc %tmp.64 219 13 15 ];
+        %tmp.65 = lgetv %e.1;
+        symbol [ e %tmp.65 219 17 18 ];
+        %tmp.66 = lgetv %f.2;
+        symbol [ f %tmp.66 219 20 21 ];
+        %tmp.67 = 0;
+        %tmp.68 = lgetv %m.4;
+        symbol [ m %tmp.68 219 26 27 ];
+        %tmp.69 = 2;
+        %tmp.70 = agetv %tmp.68 %tmp.69;
+        %tmp.71 = lgetv %m.4;
+        symbol [ m %tmp.71 219 32 33 ];
+        %tmp.72 = 3;
+        %tmp.73 = agetv %tmp.71 %tmp.72;
+        %tmp.74 = lgetv %m.4;
+        symbol [ m %tmp.74 219 38 39 ];
+        %tmp.75 = 0;
+        %tmp.76 = agetv %tmp.74 %tmp.75;
+        %tmp.77 = lgetv %m.4;
+        symbol [ m %tmp.77 219 44 45 ];
+        %tmp.78 = 1;
+        %tmp.79 = agetv %tmp.77 %tmp.78;
+        invoke %tmp.62 %tmp.63(%tmp.64, %tmp.65, %tmp.66, %tmp.67, %tmp.70, %tmp.73, %tmp.76, %tmp.79);
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_203_57_220_4_stop:
+    }
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc"; @line = 224; @symbol_functiondef = [drawMemorial,224,13,25]; @symbol_param<0> = [dc,224,26,28]; @symbol_param<1> = [variant,224,30,37]; @symbol_param<2> = [ornament,224,39,47]; @symbol_param<3> = [left,224,49,53]; @symbol_param<4> = [eggTint,224,55,62]; ]
+    function drawMemorial(dc, variant, ornament, left, eggTint) {
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_224_64_244_4_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 225 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_224_64_244_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_224_64_244_4_stop" ]
+        %m.1 = local;
+        symbol [ m %m.1 225 12 13 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_225_16_225_45_begin:
+        %tmp.1 = lgetv %left;
+        symbol [ left %tmp.1 225 16 20 ];
+        bf %tmp.1 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_225_16_225_45_else_false;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_225_16_225_45_true:
+        symbol [ LgMeta %tmp.3 225 23 29 ];
+        %tmp.3 = getv ? :LgMeta;
+        symbol [ MEM_L %tmp.4 225 30 35 ];
+        %tmp.4 = getv %tmp.3 :MEM_L;
+        push %tmp.4;
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_225_16_225_45_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_225_16_225_45_else_false:
+        symbol [ LgMeta %tmp.6 225 38 44 ];
+        %tmp.6 = getv ? :LgMeta;
+        symbol [ MEM_R %tmp.7 225 45 50 ];
+        %tmp.7 = getv %tmp.6 :MEM_R;
+        push %tmp.7;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_225_16_225_45_end:
+        %tmp.8 = phi [%tmp.1 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_225_16_225_45_begin] [%tmp.4 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_225_16_225_45_true] [%tmp.7 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_225_16_225_45_else_false] [%tmp.8 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_225_16_225_45_end];
+        lputv %m.1 %tmp.8;
+        symbol [ m %m.1 225 12 13 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 226 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_224_64_244_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_224_64_244_4_stop" ]
+        %e.2 = local;
+        symbol [ e %e.2 226 12 13 ];
+        %tmp.9 = self;
+        symbol [ strip %tmp.10 226 16 21 ];
+        %tmp.10 = getv function %tmp.9 :strip;
+        %tmp.11 = "mem";
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_226_31_226_44_begin:
+        %tmp.12 = lgetv %left;
+        symbol [ left %tmp.12 226 31 35 ];
+        bf %tmp.12 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_226_31_226_44_else_false;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_226_31_226_44_true:
+        %tmp.13 = "L";
+        push %tmp.13;
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_226_31_226_44_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_226_31_226_44_else_false:
+        %tmp.14 = "R";
+        push %tmp.14;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_226_31_226_44_end:
+        %tmp.15 = phi [%tmp.12 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_226_31_226_44_begin] [%tmp.13 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_226_31_226_44_true] [%tmp.14 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_226_31_226_44_else_false] [%tmp.15 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_226_31_226_44_end];
+        %tmp.16 = add %tmp.11 %tmp.15;
+        %tmp.17 = lgetv %ornament;
+        symbol [ ornament %tmp.17 226 51 59 ];
+        %tmp.18 = add %tmp.16 %tmp.17;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_227_22_227_66_begin:
+        %tmp.19 = lgetv %left;
+        symbol [ left %tmp.19 227 22 26 ];
+        bf %tmp.19 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_227_22_227_66_else_false;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_227_22_227_66_true:
+        symbol [ Rez %tmp.21 227 29 32 ];
+        %tmp.21 = getv ? :Rez;
+        symbol [ Drawables %tmp.22 227 33 42 ];
+        %tmp.22 = getv %tmp.21 :Drawables;
+        symbol [ LgMemL %tmp.23 227 43 49 ];
+        %tmp.23 = getv %tmp.22 :LgMemL;
+        push %tmp.23;
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_227_22_227_66_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_227_22_227_66_else_false:
+        symbol [ Rez %tmp.25 227 52 55 ];
+        %tmp.25 = getv ? :Rez;
+        symbol [ Drawables %tmp.26 227 56 65 ];
+        %tmp.26 = getv %tmp.25 :Drawables;
+        symbol [ LgMemR %tmp.27 227 66 72 ];
+        %tmp.27 = getv %tmp.26 :LgMemR;
+        push %tmp.27;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_227_22_227_66_end:
+        %tmp.28 = phi [%tmp.19 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_227_22_227_66_begin] [%tmp.23 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_227_22_227_66_true] [%tmp.27 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_227_22_227_66_else_false] [%tmp.28 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_227_22_227_66_end];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_228_22_228_63_begin:
+        %tmp.29 = lgetv %left;
+        symbol [ left %tmp.29 228 22 26 ];
+        bf %tmp.29 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_228_22_228_63_else_false;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_228_22_228_63_true:
+        symbol [ Rez %tmp.31 228 29 32 ];
+        %tmp.31 = getv ? :Rez;
+        symbol [ Strings %tmp.32 228 33 40 ];
+        %tmp.32 = getv %tmp.31 :Strings;
+        symbol [ LgTMemL %tmp.33 228 41 48 ];
+        %tmp.33 = getv %tmp.32 :LgTMemL;
+        push %tmp.33;
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_228_22_228_63_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_228_22_228_63_else_false:
+        symbol [ Rez %tmp.35 228 51 54 ];
+        %tmp.35 = getv ? :Rez;
+        symbol [ Strings %tmp.36 228 55 62 ];
+        %tmp.36 = getv %tmp.35 :Strings;
+        symbol [ LgTMemR %tmp.37 228 63 70 ];
+        %tmp.37 = getv %tmp.36 :LgTMemR;
+        push %tmp.37;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_228_22_228_63_end:
+        %tmp.38 = phi [%tmp.29 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_228_22_228_63_begin] [%tmp.33 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_228_22_228_63_true] [%tmp.37 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_228_22_228_63_else_false] [%tmp.38 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_228_22_228_63_end];
+        %tmp.39 = 1;
+        %tmp.40 = newa 1;
+        %tmp.41 = self;
+        symbol [ from565 %tmp.42 228 76 83 ];
+        %tmp.42 = getv function %tmp.41 :from565;
+        %tmp.43 = lgetv %ornament;
+        symbol [ ornament %tmp.43 228 84 92 ];
+        %tmp.44 = invoke %tmp.41 %tmp.42(%tmp.43);
+        %tmp.45 = dup %tmp.40;
+        %tmp.46 = aputv %tmp.45 0 %tmp.44;
+        %tmp.47 = false;
+        %tmp.48 = invoke %tmp.9 %tmp.10(%tmp.18, %tmp.28, %tmp.38, %tmp.39, %tmp.46, %tmp.47);
+        lputv %e.2 %tmp.48;
+        symbol [ e %e.2 226 12 13 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 229 8 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_229_8_234_8_if_stmt:
+        %tmp.49 = lgetv %e.2;
+        symbol [ e %tmp.49 229 12 13 ];
+        %tmp.50 = null;
+        %tmp.51 = ne %tmp.49 %tmp.50;
+        bf %tmp.51 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_229_8_234_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_229_8_234_8_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_229_23_234_8_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 230 12 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_229_23_234_8_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_229_23_234_8_stop" ]
+        %v.3 = local;
+        symbol [ v %v.3 230 16 17 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_230_20_230_55_begin:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_230_21_230_46_begin:
+        %tmp.52 = lgetv %variant;
+        symbol [ variant %tmp.52 230 21 28 ];
+        %tmp.53 = 0;
+        %tmp.54 = lt %tmp.52 %tmp.53;
+        bt %tmp.54 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_230_20_230_55_true;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_230_36_230_46_false:
+        %tmp.55 = lgetv %variant;
+        symbol [ variant %tmp.55 230 36 43 ];
+        %tmp.56 = 2;
+        %tmp.57 = gt %tmp.55 %tmp.56;
+        push %tmp.57;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_230_36_230_46_end:
+        %tmp.58 = phi [%tmp.54 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_230_21_230_46_begin] [%tmp.57 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_230_36_230_46_false] [%tmp.58 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_230_36_230_46_end];
+        bf %tmp.58 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_230_20_230_55_else_false;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_230_20_230_55_true:
+        %tmp.59 = 0;
+        push %tmp.59;
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_230_20_230_55_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_230_20_230_55_else_false:
+        %tmp.60 = lgetv %variant;
+        symbol [ variant %tmp.60 230 55 62 ];
+        push %tmp.60;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_230_20_230_55_end:
+        %tmp.61 = phi [%tmp.58 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_230_20_230_55_begin] [%tmp.59 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_230_20_230_55_true] [%tmp.60 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_230_20_230_55_else_false] [%tmp.61 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_230_20_230_55_end];
+        lputv %v.3 %tmp.61;
+        symbol [ v %v.3 230 16 17 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 231 12 ]
+        %tmp.62 = self;
+        symbol [ cell %tmp.63 231 12 16 ];
+        %tmp.63 = getv function %tmp.62 :cell;
+        %tmp.64 = lgetv %dc;
+        symbol [ dc %tmp.64 231 17 19 ];
+        %tmp.65 = lgetv %e.2;
+        symbol [ e %tmp.65 231 21 22 ];
+        %tmp.66 = as %tmp.65 { (!Null) };
+        %tmp.67 = lgetv %v.3;
+        symbol [ v %tmp.67 231 24 25 ];
+        %tmp.68 = 0;
+        %tmp.69 = lgetv %m.1;
+        symbol [ m %tmp.69 231 30 31 ];
+        %tmp.70 = 2;
+        %tmp.71 = agetv %tmp.69 %tmp.70;
+        %tmp.72 = lgetv %m.1;
+        symbol [ m %tmp.72 231 36 37 ];
+        %tmp.73 = 3;
+        %tmp.74 = agetv %tmp.72 %tmp.73;
+        %tmp.75 = lgetv %m.1;
+        symbol [ m %tmp.75 231 42 43 ];
+        %tmp.76 = 0;
+        %tmp.77 = agetv %tmp.75 %tmp.76;
+        %tmp.78 = lgetv %m.1;
+        symbol [ m %tmp.78 231 48 49 ];
+        %tmp.79 = 1;
+        %tmp.80 = agetv %tmp.78 %tmp.79;
+        invoke %tmp.62 %tmp.63(%tmp.64, %tmp.66, %tmp.67, %tmp.68, %tmp.71, %tmp.74, %tmp.77, %tmp.80);
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 232 12 ]
+        %tmp.81 = lgetv %dc;
+        symbol [ dc %tmp.81 232 12 14 ];
+        symbol [ setColor %tmp.82 232 15 23 ];
+        %tmp.82 = getv function %tmp.81 :setColor;
+        %tmp.83 = 0x212121;
+        symbol [ Graphics %tmp.84 232 34 42 ];
+        %tmp.84 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.85 232 43 60 ];
+        %tmp.85 = getv %tmp.84 :COLOR_TRANSPARENT;
+        invoke %tmp.81 %tmp.82(%tmp.83, %tmp.85);
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 233 12 ]
+        %tmp.86 = lgetv %dc;
+        symbol [ dc %tmp.86 233 12 14 ];
+        symbol [ drawText %tmp.87 233 15 23 ];
+        %tmp.87 = getv function %tmp.86 :drawText;
+        %tmp.88 = lgetv %m.1;
+        symbol [ m %tmp.88 233 24 25 ];
+        %tmp.89 = 0;
+        %tmp.90 = agetv %tmp.88 %tmp.89;
+        %tmp.91 = lgetv %m.1;
+        symbol [ m %tmp.91 233 31 32 ];
+        %tmp.92 = 2;
+        %tmp.93 = agetv %tmp.91 %tmp.92;
+        %tmp.94 = 2;
+        %tmp.95 = div %tmp.93 %tmp.94;
+        %tmp.96 = add %tmp.90 %tmp.95;
+        symbol [ LgMeta %tmp.98 233 41 47 ];
+        %tmp.98 = getv ? :LgMeta;
+        symbol [ MEM_FACE_Y %tmp.99 233 48 58 ];
+        %tmp.99 = getv %tmp.98 :MEM_FACE_Y;
+        %tmp.100 = lgetv %v.3;
+        symbol [ v %tmp.100 233 59 60 ];
+        %tmp.101 = agetv %tmp.99 %tmp.100;
+        %tmp.102 = 9;
+        %tmp.103 = sub %tmp.101 %tmp.102;
+        symbol [ Graphics %tmp.104 233 67 75 ];
+        %tmp.104 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.105 233 76 86 ];
+        %tmp.105 = getv %tmp.104 :FONT_XTINY;
+        %tmp.106 = "RIP";
+        symbol [ Graphics %tmp.107 233 95 103 ];
+        %tmp.107 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.108 233 104 123 ];
+        %tmp.108 = getv %tmp.107 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.86 %tmp.87(%tmp.96, %tmp.103, %tmp.105, %tmp.106, %tmp.108);
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_229_23_234_8_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_229_8_234_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_229_8_234_8_if_end:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 235 8 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_235_8_243_8_if_stmt:
+        %tmp.109 = lgetv %eggTint;
+        symbol [ eggTint %tmp.109 235 12 19 ];
+        %tmp.110 = null;
+        %tmp.111 = ne %tmp.109 %tmp.110;
+        bf %tmp.111 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_235_8_243_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_235_8_243_8_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_235_29_243_8_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 236 12 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_235_29_243_8_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_235_29_243_8_stop" ]
+        %g.4 = local;
+        symbol [ g %g.4 236 16 17 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_236_20_236_49_begin:
+        %tmp.112 = lgetv %left;
+        symbol [ left %tmp.112 236 20 24 ];
+        bf %tmp.112 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_236_20_236_49_else_false;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_236_20_236_49_true:
+        symbol [ LgMeta %tmp.114 236 27 33 ];
+        %tmp.114 = getv ? :LgMeta;
+        symbol [ EGG_R %tmp.115 236 34 39 ];
+        %tmp.115 = getv %tmp.114 :EGG_R;
+        push %tmp.115;
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_236_20_236_49_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_236_20_236_49_else_false:
+        symbol [ LgMeta %tmp.117 236 42 48 ];
+        %tmp.117 = getv ? :LgMeta;
+        symbol [ EGG_L %tmp.118 236 49 54 ];
+        %tmp.118 = getv %tmp.117 :EGG_L;
+        push %tmp.118;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_236_20_236_49_end:
+        %tmp.119 = phi [%tmp.112 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_236_20_236_49_begin] [%tmp.115 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_236_20_236_49_true] [%tmp.118 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_236_20_236_49_else_false] [%tmp.119 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_236_20_236_49_end];
+        lputv %g.4 %tmp.119;
+        symbol [ g %g.4 236 16 17 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 237 12 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_235_29_243_8_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_235_29_243_8_stop" ]
+        %ee.5 = local;
+        symbol [ ee %ee.5 237 16 18 ];
+        %tmp.120 = self;
+        symbol [ strip %tmp.121 237 21 26 ];
+        %tmp.121 = getv function %tmp.120 :strip;
+        %tmp.122 = "egg";
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_237_36_237_49_begin:
+        %tmp.123 = lgetv %left;
+        symbol [ left %tmp.123 237 36 40 ];
+        bf %tmp.123 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_237_36_237_49_else_false;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_237_36_237_49_true:
+        %tmp.124 = "R";
+        push %tmp.124;
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_237_36_237_49_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_237_36_237_49_else_false:
+        %tmp.125 = "L";
+        push %tmp.125;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_237_36_237_49_end:
+        %tmp.126 = phi [%tmp.123 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_237_36_237_49_begin] [%tmp.124 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_237_36_237_49_true] [%tmp.125 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_237_36_237_49_else_false] [%tmp.126 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_237_36_237_49_end];
+        %tmp.127 = add %tmp.122 %tmp.126;
+        %tmp.128 = lgetv %eggTint;
+        symbol [ eggTint %tmp.128 237 56 63 ];
+        %tmp.129 = as %tmp.128 { (!Null) };
+        %tmp.130 = add %tmp.127 %tmp.129;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_238_27_238_71_begin:
+        %tmp.131 = lgetv %left;
+        symbol [ left %tmp.131 238 27 31 ];
+        bf %tmp.131 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_238_27_238_71_else_false;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_238_27_238_71_true:
+        symbol [ Rez %tmp.133 238 34 37 ];
+        %tmp.133 = getv ? :Rez;
+        symbol [ Drawables %tmp.134 238 38 47 ];
+        %tmp.134 = getv %tmp.133 :Drawables;
+        symbol [ LgEggR %tmp.135 238 48 54 ];
+        %tmp.135 = getv %tmp.134 :LgEggR;
+        push %tmp.135;
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_238_27_238_71_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_238_27_238_71_else_false:
+        symbol [ Rez %tmp.137 238 57 60 ];
+        %tmp.137 = getv ? :Rez;
+        symbol [ Drawables %tmp.138 238 61 70 ];
+        %tmp.138 = getv %tmp.137 :Drawables;
+        symbol [ LgEggL %tmp.139 238 71 77 ];
+        %tmp.139 = getv %tmp.138 :LgEggL;
+        push %tmp.139;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_238_27_238_71_end:
+        %tmp.140 = phi [%tmp.131 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_238_27_238_71_begin] [%tmp.135 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_238_27_238_71_true] [%tmp.139 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_238_27_238_71_else_false] [%tmp.140 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_238_27_238_71_end];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_239_27_239_68_begin:
+        %tmp.141 = lgetv %left;
+        symbol [ left %tmp.141 239 27 31 ];
+        bf %tmp.141 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_239_27_239_68_else_false;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_239_27_239_68_true:
+        symbol [ Rez %tmp.143 239 34 37 ];
+        %tmp.143 = getv ? :Rez;
+        symbol [ Strings %tmp.144 239 38 45 ];
+        %tmp.144 = getv %tmp.143 :Strings;
+        symbol [ LgTEggR %tmp.145 239 46 53 ];
+        %tmp.145 = getv %tmp.144 :LgTEggR;
+        push %tmp.145;
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_239_27_239_68_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_239_27_239_68_else_false:
+        symbol [ Rez %tmp.147 239 56 59 ];
+        %tmp.147 = getv ? :Rez;
+        symbol [ Strings %tmp.148 239 60 67 ];
+        %tmp.148 = getv %tmp.147 :Strings;
+        symbol [ LgTEggL %tmp.149 239 68 75 ];
+        %tmp.149 = getv %tmp.148 :LgTEggL;
+        push %tmp.149;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_239_27_239_68_end:
+        %tmp.150 = phi [%tmp.141 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_239_27_239_68_begin] [%tmp.145 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_239_27_239_68_true] [%tmp.149 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_239_27_239_68_else_false] [%tmp.150 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_239_27_239_68_end];
+        %tmp.151 = 1;
+        %tmp.152 = newa 1;
+        %tmp.153 = self;
+        symbol [ from565 %tmp.154 239 81 88 ];
+        %tmp.154 = getv function %tmp.153 :from565;
+        %tmp.155 = lgetv %eggTint;
+        symbol [ eggTint %tmp.155 239 89 96 ];
+        %tmp.156 = as %tmp.155 { (!Null) };
+        %tmp.157 = invoke %tmp.153 %tmp.154(%tmp.156);
+        %tmp.158 = dup %tmp.152;
+        %tmp.159 = aputv %tmp.158 0 %tmp.157;
+        %tmp.160 = false;
+        %tmp.161 = invoke %tmp.120 %tmp.121(%tmp.130, %tmp.140, %tmp.150, %tmp.151, %tmp.159, %tmp.160);
+        lputv %ee.5 %tmp.161;
+        symbol [ ee %ee.5 237 16 18 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 240 12 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_240_12_242_12_if_stmt:
+        %tmp.162 = lgetv %ee.5;
+        symbol [ ee %tmp.162 240 16 18 ];
+        %tmp.163 = null;
+        %tmp.164 = ne %tmp.162 %tmp.163;
+        bf %tmp.164 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_240_12_242_12_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_240_12_242_12_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_240_28_242_12_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc" 241 16 ]
+        %tmp.165 = self;
+        symbol [ cell %tmp.166 241 16 20 ];
+        %tmp.166 = getv function %tmp.165 :cell;
+        %tmp.167 = lgetv %dc;
+        symbol [ dc %tmp.167 241 21 23 ];
+        %tmp.168 = lgetv %ee.5;
+        symbol [ ee %tmp.168 241 25 27 ];
+        %tmp.169 = as %tmp.168 { (!Null) };
+        %tmp.170 = 0;
+        %tmp.171 = 0;
+        %tmp.172 = lgetv %g.4;
+        symbol [ g %tmp.172 241 35 36 ];
+        %tmp.173 = 2;
+        %tmp.174 = agetv %tmp.172 %tmp.173;
+        %tmp.175 = lgetv %g.4;
+        symbol [ g %tmp.175 241 41 42 ];
+        %tmp.176 = 3;
+        %tmp.177 = agetv %tmp.175 %tmp.176;
+        %tmp.178 = lgetv %g.4;
+        symbol [ g %tmp.178 241 47 48 ];
+        %tmp.179 = 0;
+        %tmp.180 = agetv %tmp.178 %tmp.179;
+        %tmp.181 = lgetv %g.4;
+        symbol [ g %tmp.181 241 53 54 ];
+        %tmp.182 = 1;
+        %tmp.183 = agetv %tmp.181 %tmp.182;
+        invoke %tmp.165 %tmp.166(%tmp.167, %tmp.169, %tmp.170, %tmp.171, %tmp.174, %tmp.177, %tmp.180, %tmp.183);
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_240_28_242_12_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_240_12_242_12_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_240_12_242_12_if_end:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_235_29_243_8_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_235_8_243_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_235_8_243_8_if_end:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_LgArt_mc_224_64_244_4_stop:
+    }
+}
+[ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc"; @line = 1; ]
+<init> {
+}

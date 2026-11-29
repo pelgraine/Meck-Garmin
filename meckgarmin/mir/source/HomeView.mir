@@ -44,8 +44,8 @@ class HomeView extends WatchUi.View {
     }
     [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 16; @position = 10; @symbol_constdef = [RING_R,16,10,16]; ]
     const RING_R = 112;
-    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 17; @position = 10; @symbol_constdef = [RING_SPAN,17,10,19]; ]
-    const RING_SPAN = 60;
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 17; @position = 10; @symbol_constdef = [RING_GAP,17,10,18]; ]
+    const RING_GAP = 12;
     [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 18; @position = 10; @symbol_constdef = [SEL_PEN,18,10,17]; ]
     const SEL_PEN = 8;
     [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 19; @position = 10; @symbol_constdef = [IDLE_PEN,19,10,18]; ]
@@ -154,1305 +154,1486 @@ _Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_34_26_45_4_s
         putv self :_tiles %tmp.69;
 _Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_34_26_45_4_stop:
     }
-    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 47; @symbol_functiondef = [onShow,47,13,19]; ]
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 49; @symbol_functiondef = [tiles,49,13,18]; ]
+    function tiles() {
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_49_21_56_4_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 50 8 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_50_8_52_8_if_stmt:
+        symbol [ gModel %tmp.2 50 13 19 ];
+        %tmp.2 = getv ? :gModel;
+        symbol [ lgAvailable %tmp.3 50 20 31 ];
+        %tmp.3 = getv %tmp.2 :lgAvailable;
+        %tmp.4 = not %tmp.3;
+        bf %tmp.4 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_50_8_52_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_50_8_52_8_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_50_33_52_8_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 51 12 ]
+        symbol [ _tiles %tmp.6 51 19 25 ];
+        %tmp.6 = getv ? :_tiles;
+        ret %tmp.6;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_50_33_52_8_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_50_8_52_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_50_8_52_8_if_end:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 53 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_49_21_56_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_49_21_56_4_stop" ]
+        %t.1 = local;
+        symbol [ t %t.1 53 12 13 ];
+        symbol [ _tiles %tmp.8 53 16 22 ];
+        %tmp.8 = getv ? :_tiles;
+        symbol [ slice %tmp.9 53 23 28 ];
+        %tmp.9 = getv function %tmp.8 :slice;
+        %tmp.10 = 0;
+        symbol [ _tiles %tmp.12 53 32 38 ];
+        %tmp.12 = getv ? :_tiles;
+        symbol [ size %tmp.13 53 39 43 ];
+        %tmp.13 = getv function %tmp.12 :size;
+        %tmp.14 = invoke %tmp.12 %tmp.13();
+        %tmp.15 = invoke %tmp.8 %tmp.9(%tmp.10, %tmp.14);
+        lputv %t.1 %tmp.15;
+        symbol [ t %t.1 53 12 13 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 54 8 ]
+        %tmp.16 = lgetv %t.1;
+        symbol [ t %tmp.16 54 8 9 ];
+        symbol [ add %tmp.17 54 10 13 ];
+        %tmp.17 = getv function %tmp.16 :add;
+        %tmp.18 = newd 2;
+        %tmp.20 = const :label;
+        symbol [ label %tmp.20 54 16 21 const ];
+        %tmp.21 = "LoRaGotchi";
+        %tmp.22 = dup %tmp.18;
+        %tmp.23 = aputv %tmp.22 %tmp.20 %tmp.21;
+        %tmp.25 = const :color;
+        symbol [ color %tmp.25 54 40 45 const ];
+        %tmp.26 = 0x00BCD4;
+        %tmp.27 = dup %tmp.23;
+        %tmp.28 = aputv %tmp.27 %tmp.25 %tmp.26;
+        invoke %tmp.16 %tmp.17(%tmp.28);
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 55 8 ]
+        %tmp.29 = lgetv %t.1;
+        symbol [ t %tmp.29 55 15 16 ];
+        ret %tmp.29;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_49_21_56_4_stop:
+    }
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 58; @symbol_functiondef = [onShow,58,13,19]; ]
     function onShow() {
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_47_22_49_4_start:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 48 8 ]
-        symbol [ gSched %tmp.2 48 8 14 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_58_22_60_4_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 59 8 ]
+        symbol [ gSched %tmp.2 59 8 14 ];
         %tmp.2 = getv ? :gSched;
-        symbol [ every %tmp.3 48 15 20 ];
+        symbol [ every %tmp.3 59 15 20 ];
         %tmp.3 = getv function %tmp.2 :every;
         %tmp.4 = 60000;
         %tmp.5 = "home";
         %tmp.6 = self;
-        symbol [ method %tmp.7 48 36 42 ];
+        symbol [ method %tmp.7 59 36 42 ];
         %tmp.7 = getv function %tmp.6 :method;
         %tmp.9 = const :tick;
-        symbol [ tick %tmp.9 48 44 48 const ];
+        symbol [ tick %tmp.9 59 44 48 const ];
         %tmp.10 = invoke %tmp.6 %tmp.7(%tmp.9);
         invoke %tmp.2 %tmp.3(%tmp.4, %tmp.5, %tmp.10);
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_47_22_49_4_stop:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_58_22_60_4_stop:
     }
-    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 51; @symbol_functiondef = [onHide,51,13,19]; ]
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 62; @symbol_functiondef = [onHide,62,13,19]; ]
     function onHide() {
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_51_22_53_4_start:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 52 8 ]
-        symbol [ gSched %tmp.2 52 8 14 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_62_22_64_4_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 63 8 ]
+        symbol [ gSched %tmp.2 63 8 14 ];
         %tmp.2 = getv ? :gSched;
-        symbol [ cancel %tmp.3 52 15 21 ];
+        symbol [ cancel %tmp.3 63 15 21 ];
         %tmp.3 = getv function %tmp.2 :cancel;
         %tmp.4 = "home";
         invoke %tmp.2 %tmp.3(%tmp.4);
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_51_22_53_4_stop:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_62_22_64_4_stop:
     }
-    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 57; @symbol_functiondef = [onEnterSleep,57,13,25]; ]
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 68; @symbol_functiondef = [onEnterSleep,68,13,25]; ]
     function onEnterSleep() {
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_57_28_59_4_start:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 58 8 ]
-        symbol [ gSched %tmp.2 58 8 14 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_68_28_70_4_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 69 8 ]
+        symbol [ gSched %tmp.2 69 8 14 ];
         %tmp.2 = getv ? :gSched;
-        symbol [ cancel %tmp.3 58 15 21 ];
+        symbol [ cancel %tmp.3 69 15 21 ];
         %tmp.3 = getv function %tmp.2 :cancel;
         %tmp.4 = "home";
         invoke %tmp.2 %tmp.3(%tmp.4);
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_57_28_59_4_stop:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_68_28_70_4_stop:
     }
-    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 63; @symbol_functiondef = [onExitSleep,63,13,24]; ]
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 74; @symbol_functiondef = [onExitSleep,74,13,24]; ]
     function onExitSleep() {
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_63_27_68_4_start:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 64 8 ]
-        symbol [ gSched %tmp.2 64 8 14 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_74_27_79_4_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 75 8 ]
+        symbol [ gSched %tmp.2 75 8 14 ];
         %tmp.2 = getv ? :gSched;
-        symbol [ every %tmp.3 64 15 20 ];
+        symbol [ every %tmp.3 75 15 20 ];
         %tmp.3 = getv function %tmp.2 :every;
         %tmp.4 = 60000;
         %tmp.5 = "home";
         %tmp.6 = self;
-        symbol [ method %tmp.7 64 36 42 ];
+        symbol [ method %tmp.7 75 36 42 ];
         %tmp.7 = getv function %tmp.6 :method;
         %tmp.9 = const :tick;
-        symbol [ tick %tmp.9 64 44 48 const ];
+        symbol [ tick %tmp.9 75 44 48 const ];
         %tmp.10 = invoke %tmp.6 %tmp.7(%tmp.9);
         invoke %tmp.2 %tmp.3(%tmp.4, %tmp.5, %tmp.10);
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 65 8 ]
-        symbol [ gLink %tmp.12 65 8 13 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 76 8 ]
+        symbol [ gLink %tmp.12 76 8 13 ];
         %tmp.12 = getv ? :gLink;
-        symbol [ requestBattery %tmp.13 65 14 28 ];
+        symbol [ requestBattery %tmp.13 76 14 28 ];
         %tmp.13 = getv function %tmp.12 :requestBattery;
         invoke %tmp.12 %tmp.13();
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 66 8 ]
-        symbol [ gLink %tmp.15 66 8 13 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 77 8 ]
+        symbol [ gLink %tmp.15 77 8 13 ];
         %tmp.15 = getv ? :gLink;
-        symbol [ syncNow %tmp.16 66 14 21 ];
+        symbol [ syncNow %tmp.16 77 14 21 ];
         %tmp.16 = getv function %tmp.15 :syncNow;
         invoke %tmp.15 %tmp.16();
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 67 8 ]
-        symbol [ WatchUi %tmp.17 67 8 15 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 78 8 ]
+        symbol [ WatchUi %tmp.17 78 8 15 ];
         %tmp.17 = getm $.Toybox.WatchUi;
-        symbol [ requestUpdate %tmp.18 67 16 29 ];
+        symbol [ requestUpdate %tmp.18 78 16 29 ];
         %tmp.18 = getv function %tmp.17 :requestUpdate;
         invoke %tmp.17 %tmp.18();
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_63_27_68_4_stop:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_74_27_79_4_stop:
     }
-    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 70; @position = 8; @symbol_vardef = [_ticks,70,8,14]; ]
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 81; @position = 8; @symbol_vardef = [_ticks,81,8,14]; ]
     var _ticks = 0;
-    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 72; @symbol_functiondef = [tick,72,13,17]; ]
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 83; @symbol_functiondef = [tick,83,13,17]; ]
     function tick() {
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_72_20_78_4_start:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 73 8 ]
-        symbol [ _ticks %tmp.3 73 8 14 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_83_20_89_4_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 84 8 ]
+        symbol [ _ticks %tmp.3 84 8 14 ];
         %tmp.3 = getv ? :_ticks;
         %tmp.4 = add %tmp.3 1;
-        symbol [ _ticks ? 73 8 14 ];
+        symbol [ _ticks ? 84 8 14 ];
         putv self :_ticks dup %tmp.4;
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 74 8 ]
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_74_8_76_8_if_stmt:
-        symbol [ _ticks %tmp.6 74 12 18 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 85 8 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_85_8_87_8_if_stmt:
+        symbol [ _ticks %tmp.6 85 12 18 ];
         %tmp.6 = getv ? :_ticks;
         %tmp.7 = 20;
         %tmp.8 = mod %tmp.6 %tmp.7;
         %tmp.9 = 0;
         %tmp.10 = eq %tmp.8 %tmp.9;
-        bf %tmp.10 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_74_8_76_8_if_end;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_74_8_76_8_if_true:
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_74_30_76_8_start:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 75 12 ]
-        symbol [ gLink %tmp.12 75 12 17 ];
+        bf %tmp.10 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_85_8_87_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_85_8_87_8_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_85_30_87_8_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 86 12 ]
+        symbol [ gLink %tmp.12 86 12 17 ];
         %tmp.12 = getv ? :gLink;
-        symbol [ requestBattery %tmp.13 75 18 32 ];
+        symbol [ requestBattery %tmp.13 86 18 32 ];
         %tmp.13 = getv function %tmp.12 :requestBattery;
         invoke %tmp.12 %tmp.13();
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_74_30_76_8_stop:
-        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_74_8_76_8_if_end;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_74_8_76_8_if_end:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 77 8 ]
-        symbol [ WatchUi %tmp.14 77 8 15 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_85_30_87_8_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_85_8_87_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_85_8_87_8_if_end:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 88 8 ]
+        symbol [ WatchUi %tmp.14 88 8 15 ];
         %tmp.14 = getm $.Toybox.WatchUi;
-        symbol [ requestUpdate %tmp.15 77 16 29 ];
+        symbol [ requestUpdate %tmp.15 88 16 29 ];
         %tmp.15 = getv function %tmp.14 :requestUpdate;
         invoke %tmp.14 %tmp.15();
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_72_20_78_4_stop:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_83_20_89_4_stop:
     }
-    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 80; @symbol_functiondef = [onUpdate,80,13,21]; @symbol_param<0> = [dc,80,22,24]; ]
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 91; @symbol_functiondef = [onUpdate,91,13,21]; @symbol_param<0> = [dc,91,22,24]; ]
     function onUpdate(dc) {
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_80_26_151_4_start:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 81 8 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_91_26_166_4_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 92 8 ]
         %tmp.1 = lgetv %dc;
-        symbol [ dc %tmp.1 81 8 10 ];
-        symbol [ setColor %tmp.2 81 11 19 ];
+        symbol [ dc %tmp.1 92 8 10 ];
+        symbol [ setColor %tmp.2 92 11 19 ];
         %tmp.2 = getv function %tmp.1 :setColor;
-        symbol [ Graphics %tmp.3 81 20 28 ];
+        symbol [ Graphics %tmp.3 92 20 28 ];
         %tmp.3 = getm $.Toybox.Graphics;
-        symbol [ COLOR_WHITE %tmp.4 81 29 40 ];
+        symbol [ COLOR_WHITE %tmp.4 92 29 40 ];
         %tmp.4 = getv %tmp.3 :COLOR_WHITE;
-        symbol [ Graphics %tmp.5 81 42 50 ];
+        symbol [ Graphics %tmp.5 92 42 50 ];
         %tmp.5 = getm $.Toybox.Graphics;
-        symbol [ COLOR_BLACK %tmp.6 81 51 62 ];
+        symbol [ COLOR_BLACK %tmp.6 92 51 62 ];
         %tmp.6 = getv %tmp.5 :COLOR_BLACK;
         invoke %tmp.1 %tmp.2(%tmp.4, %tmp.6);
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 82 8 ]
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 93 8 ]
         %tmp.7 = lgetv %dc;
-        symbol [ dc %tmp.7 82 8 10 ];
-        symbol [ clear %tmp.8 82 11 16 ];
+        symbol [ dc %tmp.7 93 8 10 ];
+        symbol [ clear %tmp.8 93 11 16 ];
         %tmp.8 = getv function %tmp.7 :clear;
         invoke %tmp.7 %tmp.8();
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 83 8 ]
-        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_80_26_151_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_80_26_151_4_stop" ]
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 94 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_91_26_166_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_91_26_166_4_stop" ]
         %fh.1 = local;
-        symbol [ fh %fh.1 83 12 14 ];
+        symbol [ fh %fh.1 94 12 14 ];
         %tmp.9 = lgetv %dc;
-        symbol [ dc %tmp.9 83 17 19 ];
-        symbol [ getFontHeight %tmp.10 83 20 33 ];
+        symbol [ dc %tmp.9 94 17 19 ];
+        symbol [ getFontHeight %tmp.10 94 20 33 ];
         %tmp.10 = getv function %tmp.9 :getFontHeight;
-        symbol [ Draw %tmp.12 83 34 38 ];
+        symbol [ Draw %tmp.12 94 34 38 ];
         %tmp.12 = getv ? :Draw;
-        symbol [ FONT %tmp.13 83 39 43 ];
+        symbol [ FONT %tmp.13 94 39 43 ];
         %tmp.13 = getv %tmp.12 :FONT;
         %tmp.14 = invoke %tmp.9 %tmp.10(%tmp.13);
         lputv %fh.1 %tmp.14;
-        symbol [ fh %fh.1 83 12 14 ];
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 88 8 ]
-        for @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_88_8_102_8_for_test @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_88_8_102_8_for_incr @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_88_8_102_8_for_end;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_88_8_102_8_for_init:
-        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_88_8_102_8_for_begin" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_88_8_102_8_for_end" ]
-        %i.2 = local;
-        symbol [ i %i.2 88 17 18 ];
-        %tmp.15 = 0;
-        lputv %i.2 %tmp.15;
-        symbol [ i %i.2 88 17 18 ];
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_88_8_102_8_for_test:
-        %tmp.16 = lgetv %i.2;
-        symbol [ i %tmp.16 88 24 25 ];
-        symbol [ _tiles %tmp.18 88 28 34 ];
-        %tmp.18 = getv ? :_tiles;
-        symbol [ size %tmp.19 88 35 39 ];
-        %tmp.19 = getv function %tmp.18 :size;
-        %tmp.20 = invoke %tmp.18 %tmp.19();
-        %tmp.21 = lt %tmp.16 %tmp.20;
-        bf %tmp.21 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_88_8_102_8_for_end;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_88_8_102_8_for_begin:
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_88_48_102_8_start:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 89 12 ]
-        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_88_48_102_8_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_88_48_102_8_stop" ]
-        %c.3 = local;
-        symbol [ c %c.3 89 16 17 ];
-        %tmp.22 = 90;
-        %tmp.23 = 72;
-        %tmp.24 = lgetv %i.2;
-        symbol [ i %tmp.24 89 30 31 ];
-        %tmp.25 = mul %tmp.23 %tmp.24;
-        %tmp.26 = sub %tmp.22 %tmp.25;
-        lputv %c.3 %tmp.26;
-        symbol [ c %c.3 89 16 17 ];
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 90 12 ]
-        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_88_48_102_8_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_88_48_102_8_stop" ]
-        %a0.4 = local;
-        symbol [ a0 %a0.4 90 16 18 ];
-        %tmp.27 = lgetv %c.3;
-        symbol [ c %tmp.27 90 21 22 ];
-        symbol [ RING_SPAN %tmp.29 90 25 34 ];
-        %tmp.29 = getv ? :RING_SPAN;
-        %tmp.30 = 2;
-        %tmp.31 = div %tmp.29 %tmp.30;
-        %tmp.32 = add %tmp.27 %tmp.31;
-        lputv %a0.4 %tmp.32;
-        symbol [ a0 %a0.4 90 16 18 ];
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 91 12 ]
-        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_88_48_102_8_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_88_48_102_8_stop" ]
-        %a1.5 = local;
-        symbol [ a1 %a1.5 91 16 18 ];
-        %tmp.33 = lgetv %c.3;
-        symbol [ c %tmp.33 91 21 22 ];
-        symbol [ RING_SPAN %tmp.35 91 25 34 ];
-        %tmp.35 = getv ? :RING_SPAN;
-        %tmp.36 = 2;
-        %tmp.37 = div %tmp.35 %tmp.36;
-        %tmp.38 = sub %tmp.33 %tmp.37;
-        lputv %a1.5 %tmp.38;
-        symbol [ a1 %a1.5 91 16 18 ];
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 92 12 ]
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_92_12_92_37_if_stmt:
-        %tmp.39 = lgetv %a0.4;
-        symbol [ a0 %tmp.39 92 16 18 ];
-        %tmp.40 = 0;
-        %tmp.41 = lt %tmp.39 %tmp.40;
-        bf %tmp.41 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_92_12_92_37_if_end;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_92_12_92_37_if_true:
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_92_24_92_37_start:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 92 26 ]
-        %tmp.42 = lgetv %a0.4;
-        symbol [ a0 %tmp.42 92 26 28 ];
-        %tmp.43 = 360;
-        %tmp.44 = add %tmp.42 %tmp.43;
-        lputv %a0.4 %tmp.44;
-        symbol [ a0 %a0.4 92 26 28 ];
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_92_24_92_37_stop:
-        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_92_12_92_37_if_end;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_92_12_92_37_if_end:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 93 12 ]
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_93_12_93_37_if_stmt:
-        %tmp.45 = lgetv %a1.5;
-        symbol [ a1 %tmp.45 93 16 18 ];
-        %tmp.46 = 0;
-        %tmp.47 = lt %tmp.45 %tmp.46;
-        bf %tmp.47 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_93_12_93_37_if_end;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_93_12_93_37_if_true:
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_93_24_93_37_start:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 93 26 ]
-        %tmp.48 = lgetv %a1.5;
-        symbol [ a1 %tmp.48 93 26 28 ];
-        %tmp.49 = 360;
-        %tmp.50 = add %tmp.48 %tmp.49;
-        lputv %a1.5 %tmp.50;
-        symbol [ a1 %a1.5 93 26 28 ];
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_93_24_93_37_stop:
-        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_93_12_93_37_if_end;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_93_12_93_37_if_end:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 94 12 ]
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_94_12_100_12_if_stmt:
-        %tmp.51 = lgetv %i.2;
-        symbol [ i %tmp.51 94 16 17 ];
-        symbol [ _sel %tmp.53 94 21 25 ];
-        %tmp.53 = getv ? :_sel;
-        %tmp.54 = eq %tmp.51 %tmp.53;
-        bf %tmp.54 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_94_12_100_12_if_else_false;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_94_12_100_12_if_true:
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_94_27_97_12_start:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 95 16 ]
-        %tmp.55 = lgetv %dc;
-        symbol [ dc %tmp.55 95 16 18 ];
-        symbol [ setColor %tmp.56 95 19 27 ];
-        %tmp.56 = getv function %tmp.55 :setColor;
-        symbol [ _tiles %tmp.58 95 28 34 ];
-        %tmp.58 = getv ? :_tiles;
-        %tmp.59 = lgetv %i.2;
-        symbol [ i %tmp.59 95 35 36 ];
-        %tmp.60 = agetv %tmp.58 %tmp.59;
-        symbol [ get %tmp.61 95 38 41 ];
-        %tmp.61 = getv function %tmp.60 :get;
-        %tmp.63 = const :color;
-        symbol [ color %tmp.63 95 43 48 const ];
-        %tmp.64 = invoke %tmp.60 %tmp.61(%tmp.63);
-        symbol [ Graphics %tmp.65 95 51 59 ];
-        %tmp.65 = getm $.Toybox.Graphics;
-        symbol [ COLOR_TRANSPARENT %tmp.66 95 60 77 ];
-        %tmp.66 = getv %tmp.65 :COLOR_TRANSPARENT;
-        invoke %tmp.55 %tmp.56(%tmp.64, %tmp.66);
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 96 16 ]
-        %tmp.67 = lgetv %dc;
-        symbol [ dc %tmp.67 96 16 18 ];
-        symbol [ setPenWidth %tmp.68 96 19 30 ];
-        %tmp.68 = getv function %tmp.67 :setPenWidth;
-        symbol [ SEL_PEN %tmp.70 96 31 38 ];
-        %tmp.70 = getv ? :SEL_PEN;
-        invoke %tmp.67 %tmp.68(%tmp.70);
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_94_27_97_12_stop:
-        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_94_12_100_12_if_end;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_94_12_100_12_if_else_false:
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_97_19_100_12_start:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 98 16 ]
-        %tmp.71 = lgetv %dc;
-        symbol [ dc %tmp.71 98 16 18 ];
-        symbol [ setColor %tmp.72 98 19 27 ];
-        %tmp.72 = getv function %tmp.71 :setColor;
-        symbol [ Graphics %tmp.73 98 28 36 ];
-        %tmp.73 = getm $.Toybox.Graphics;
-        symbol [ COLOR_DK_GRAY %tmp.74 98 37 50 ];
-        %tmp.74 = getv %tmp.73 :COLOR_DK_GRAY;
-        symbol [ Graphics %tmp.75 98 52 60 ];
-        %tmp.75 = getm $.Toybox.Graphics;
-        symbol [ COLOR_TRANSPARENT %tmp.76 98 61 78 ];
-        %tmp.76 = getv %tmp.75 :COLOR_TRANSPARENT;
-        invoke %tmp.71 %tmp.72(%tmp.74, %tmp.76);
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 99 16 ]
-        %tmp.77 = lgetv %dc;
-        symbol [ dc %tmp.77 99 16 18 ];
-        symbol [ setPenWidth %tmp.78 99 19 30 ];
-        %tmp.78 = getv function %tmp.77 :setPenWidth;
-        symbol [ IDLE_PEN %tmp.80 99 31 39 ];
-        %tmp.80 = getv ? :IDLE_PEN;
-        invoke %tmp.77 %tmp.78(%tmp.80);
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_97_19_100_12_stop:
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_94_12_100_12_if_end:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 101 12 ]
-        %tmp.81 = lgetv %dc;
-        symbol [ dc %tmp.81 101 12 14 ];
-        symbol [ drawArc %tmp.82 101 15 22 ];
-        %tmp.82 = getv function %tmp.81 :drawArc;
-        symbol [ Draw %tmp.84 101 23 27 ];
-        %tmp.84 = getv ? :Draw;
-        symbol [ CX %tmp.85 101 28 30 ];
-        %tmp.85 = getv %tmp.84 :CX;
-        %tmp.86 = 120;
-        symbol [ RING_R %tmp.88 101 37 43 ];
-        %tmp.88 = getv ? :RING_R;
-        symbol [ Graphics %tmp.89 101 45 53 ];
-        %tmp.89 = getm $.Toybox.Graphics;
-        symbol [ ARC_CLOCKWISE %tmp.90 101 54 67 ];
-        %tmp.90 = getv %tmp.89 :ARC_CLOCKWISE;
-        %tmp.91 = lgetv %a0.4;
-        symbol [ a0 %tmp.91 101 69 71 ];
-        %tmp.92 = lgetv %a1.5;
-        symbol [ a1 %tmp.92 101 73 75 ];
-        invoke %tmp.81 %tmp.82(%tmp.85, %tmp.86, %tmp.88, %tmp.90, %tmp.91, %tmp.92);
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_88_48_102_8_stop:
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_88_8_102_8_for_incr:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 88 ]
-        %tmp.95 = lgetv %i.2;
-        symbol [ i %tmp.95 88 43 44 ];
-        %tmp.96 = add %tmp.95 1;
-        lputv %i.2 %tmp.96;
-        symbol [ i %i.2 88 43 44 ];
-        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_88_8_102_8_for_test;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_88_8_102_8_for_end:
+        symbol [ fh %fh.1 94 12 14 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 96 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_91_26_166_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_91_26_166_4_stop" ]
+        %tl.2 = local;
+        symbol [ tl %tl.2 96 12 14 ];
+        %tmp.15 = self;
+        symbol [ tiles %tmp.16 96 17 22 ];
+        %tmp.16 = getv function %tmp.15 :tiles;
+        %tmp.17 = invoke %tmp.15 %tmp.16();
+        lputv %tl.2 %tmp.17;
+        symbol [ tl %tl.2 96 12 14 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 97 8 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_97_8_97_43_if_stmt:
+        symbol [ _sel %tmp.19 97 12 16 ];
+        %tmp.19 = getv ? :_sel;
+        %tmp.20 = lgetv %tl.2;
+        symbol [ tl %tmp.20 97 20 22 ];
+        symbol [ size %tmp.21 97 23 27 ];
+        %tmp.21 = getv function %tmp.20 :size;
+        %tmp.22 = invoke %tmp.20 %tmp.21();
+        %tmp.23 = gte %tmp.19 %tmp.22;
+        bf %tmp.23 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_97_8_97_43_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_97_8_97_43_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_97_31_97_43_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 97 33 ]
+        %tmp.24 = 0;
+        symbol [ _sel ? 97 33 37 ];
+        putv self :_sel %tmp.24;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_97_31_97_43_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_97_8_97_43_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_97_8_97_43_if_end:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 98 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_91_26_166_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_91_26_166_4_stop" ]
+        %slot.3 = local;
+        symbol [ slot %slot.3 98 12 16 ];
+        %tmp.25 = 360;
+        %tmp.26 = lgetv %tl.2;
+        symbol [ tl %tmp.26 98 25 27 ];
+        symbol [ size %tmp.27 98 28 32 ];
+        %tmp.27 = getv function %tmp.26 :size;
+        %tmp.28 = invoke %tmp.26 %tmp.27();
+        %tmp.29 = div %tmp.25 %tmp.28;
+        lputv %slot.3 %tmp.29;
+        symbol [ slot %slot.3 98 12 16 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 99 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_91_26_166_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_91_26_166_4_stop" ]
+        %span.4 = local;
+        symbol [ span %span.4 99 12 16 ];
+        %tmp.30 = lgetv %slot.3;
+        symbol [ slot %tmp.30 99 19 23 ];
+        symbol [ RING_GAP %tmp.32 99 26 34 ];
+        %tmp.32 = getv ? :RING_GAP;
+        %tmp.33 = sub %tmp.30 %tmp.32;
+        lputv %span.4 %tmp.33;
+        symbol [ span %span.4 99 12 16 ];
 [ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 103 8 ]
-        %tmp.97 = lgetv %dc;
-        symbol [ dc %tmp.97 103 8 10 ];
-        symbol [ setPenWidth %tmp.98 103 11 22 ];
-        %tmp.98 = getv function %tmp.97 :setPenWidth;
-        %tmp.99 = 1;
-        invoke %tmp.97 %tmp.98(%tmp.99);
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 106 8 ]
-        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_80_26_151_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_80_26_151_4_stop" ]
-        %batt.6 = local;
-        symbol [ batt %batt.6 106 12 16 ];
-        symbol [ System %tmp.100 106 19 25 ];
-        %tmp.100 = getm $.Toybox.System;
-        symbol [ getSystemStats %tmp.101 106 26 40 ];
-        %tmp.101 = getv function %tmp.100 :getSystemStats;
-        %tmp.102 = invoke %tmp.100 %tmp.101();
-        symbol [ battery %tmp.103 106 43 50 ];
-        %tmp.103 = getv %tmp.102 :battery;
-        lputv %batt.6 %tmp.103;
-        symbol [ batt %batt.6 106 12 16 ];
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 107 8 ]
-        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_80_26_151_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_80_26_151_4_stop" ]
-        %battStr.7 = local;
-        symbol [ battStr %battStr.7 107 12 19 ];
-        %tmp.104 = lgetv %batt.6;
-        symbol [ batt %tmp.104 107 22 26 ];
-        symbol [ format %tmp.105 107 27 33 ];
-        %tmp.105 = getv function %tmp.104 :format;
-        %tmp.106 = "%d";
-        %tmp.107 = invoke %tmp.104 %tmp.105(%tmp.106);
-        %tmp.108 = "%";
-        %tmp.109 = add %tmp.107 %tmp.108;
-        lputv %battStr.7 %tmp.109;
-        symbol [ battStr %battStr.7 107 12 19 ];
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 108 8 ]
-        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_80_26_151_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_80_26_151_4_stop" ]
-        %battW.8 = local;
-        symbol [ battW %battW.8 108 12 17 ];
-        %tmp.110 = lgetv %dc;
-        symbol [ dc %tmp.110 108 20 22 ];
-        symbol [ getTextWidthInPixels %tmp.111 108 23 43 ];
-        %tmp.111 = getv function %tmp.110 :getTextWidthInPixels;
-        %tmp.112 = lgetv %battStr.7;
-        symbol [ battStr %tmp.112 108 44 51 ];
-        symbol [ Draw %tmp.114 108 53 57 ];
-        %tmp.114 = getv ? :Draw;
-        symbol [ FONT %tmp.115 108 58 62 ];
-        %tmp.115 = getv %tmp.114 :FONT;
-        %tmp.116 = invoke %tmp.110 %tmp.111(%tmp.112, %tmp.115);
-        lputv %battW.8 %tmp.116;
-        symbol [ battW %battW.8 108 12 17 ];
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 109 8 ]
-        %tmp.117 = lgetv %dc;
-        symbol [ dc %tmp.117 109 8 10 ];
-        symbol [ setColor %tmp.118 109 11 19 ];
-        %tmp.118 = getv function %tmp.117 :setColor;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_109_20_109_64_begin:
-        %tmp.119 = lgetv %batt.6;
-        symbol [ batt %tmp.119 109 21 25 ];
-        %tmp.120 = 20;
-        %tmp.121 = lt %tmp.119 %tmp.120;
-        bf %tmp.121 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_109_20_109_64_else_false;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_109_20_109_64_true:
-        symbol [ Graphics %tmp.122 109 34 42 ];
-        %tmp.122 = getm $.Toybox.Graphics;
-        symbol [ COLOR_RED %tmp.123 109 43 52 ];
-        %tmp.123 = getv %tmp.122 :COLOR_RED;
-        push %tmp.123;
-        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_109_20_109_64_end;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_109_20_109_64_else_false:
-        symbol [ Graphics %tmp.124 109 55 63 ];
-        %tmp.124 = getm $.Toybox.Graphics;
-        symbol [ COLOR_GREEN %tmp.125 109 64 75 ];
-        %tmp.125 = getv %tmp.124 :COLOR_GREEN;
-        push %tmp.125;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_109_20_109_64_end:
-        %tmp.126 = phi [%tmp.121 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_109_20_109_64_begin] [%tmp.123 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_109_20_109_64_true] [%tmp.125 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_109_20_109_64_else_false] [%tmp.126 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_109_20_109_64_end];
-        symbol [ Graphics %tmp.127 109 77 85 ];
-        %tmp.127 = getm $.Toybox.Graphics;
-        symbol [ COLOR_TRANSPARENT %tmp.128 109 86 103 ];
-        %tmp.128 = getv %tmp.127 :COLOR_TRANSPARENT;
-        invoke %tmp.117 %tmp.118(%tmp.126, %tmp.128);
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 110 8 ]
-        %tmp.129 = lgetv %dc;
-        symbol [ dc %tmp.129 110 8 10 ];
-        symbol [ drawText %tmp.130 110 11 19 ];
-        %tmp.130 = getv function %tmp.129 :drawText;
-        symbol [ INFO_R %tmp.132 110 20 26 ];
-        %tmp.132 = getv ? :INFO_R;
-        symbol [ INFO_Y %tmp.134 110 28 34 ];
-        %tmp.134 = getv ? :INFO_Y;
-        symbol [ Draw %tmp.136 110 36 40 ];
-        %tmp.136 = getv ? :Draw;
-        symbol [ FONT %tmp.137 110 41 45 ];
-        %tmp.137 = getv %tmp.136 :FONT;
-        %tmp.138 = lgetv %battStr.7;
-        symbol [ battStr %tmp.138 110 47 54 ];
-        symbol [ Graphics %tmp.139 110 56 64 ];
-        %tmp.139 = getm $.Toybox.Graphics;
-        symbol [ TEXT_JUSTIFY_RIGHT %tmp.140 110 65 83 ];
-        %tmp.140 = getv %tmp.139 :TEXT_JUSTIFY_RIGHT;
-        invoke %tmp.129 %tmp.130(%tmp.132, %tmp.134, %tmp.137, %tmp.138, %tmp.140);
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 111 8 ]
-        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_80_26_151_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_80_26_151_4_stop" ]
-        %rightEdge.9 = local;
-        symbol [ rightEdge %rightEdge.9 111 12 21 ];
-        symbol [ INFO_R %tmp.142 111 24 30 ];
-        %tmp.142 = getv ? :INFO_R;
-        %tmp.143 = lgetv %battW.8;
-        symbol [ battW %tmp.143 111 33 38 ];
-        %tmp.144 = sub %tmp.142 %tmp.143;
-        %tmp.145 = 6;
-        %tmp.146 = sub %tmp.144 %tmp.145;
-        lputv %rightEdge.9 %tmp.146;
-        symbol [ rightEdge %rightEdge.9 111 12 21 ];
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 112 8 ]
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_112_8_119_8_if_stmt:
-        symbol [ gModel %tmp.148 112 12 18 ];
-        %tmp.148 = getv ? :gModel;
-        symbol [ nodeMv %tmp.149 112 19 25 ];
-        %tmp.149 = getv %tmp.148 :nodeMv;
-        %tmp.150 = 0;
-        %tmp.151 = gt %tmp.149 %tmp.150;
-        bf %tmp.151 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_112_8_119_8_if_end;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_112_8_119_8_if_true:
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_112_31_119_8_start:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 113 12 ]
-        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_112_31_119_8_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_112_31_119_8_stop" ]
-        %mv.10 = local;
-        symbol [ mv %mv.10 113 16 18 ];
-        symbol [ gModel %tmp.153 113 21 27 ];
-        %tmp.153 = getv ? :gModel;
-        symbol [ nodeMv %tmp.154 113 28 34 ];
-        %tmp.154 = getv %tmp.153 :nodeMv;
-        lputv %mv.10 %tmp.154;
-        symbol [ mv %mv.10 113 16 18 ];
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 114 12 ]
-        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_112_31_119_8_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_112_31_119_8_stop" ]
-        %volts.11 = local;
-        symbol [ volts %volts.11 114 16 21 ];
-        %tmp.155 = "";
-        %tmp.156 = lgetv %mv.10;
-        symbol [ mv %tmp.156 114 30 32 ];
-        %tmp.157 = 1000;
-        %tmp.158 = div %tmp.156 %tmp.157;
-        %tmp.159 = add %tmp.155 %tmp.158;
-        %tmp.160 = ".";
-        %tmp.161 = add %tmp.159 %tmp.160;
-        %tmp.162 = lgetv %mv.10;
-        symbol [ mv %tmp.162 114 51 53 ];
-        %tmp.163 = 1000;
-        %tmp.164 = mod %tmp.162 %tmp.163;
-        %tmp.165 = 10;
-        %tmp.166 = div %tmp.164 %tmp.165;
-        symbol [ format %tmp.167 114 68 74 ];
-        %tmp.167 = getv function %tmp.166 :format;
-        %tmp.168 = "%02d";
-        %tmp.169 = invoke %tmp.166 %tmp.167(%tmp.168);
-        %tmp.170 = add %tmp.161 %tmp.169;
-        %tmp.171 = "v";
-        %tmp.172 = add %tmp.170 %tmp.171;
-        lputv %volts.11 %tmp.172;
-        symbol [ volts %volts.11 114 16 21 ];
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 115 12 ]
-        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_112_31_119_8_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_112_31_119_8_stop" ]
-        %vW.12 = local;
-        symbol [ vW %vW.12 115 16 18 ];
-        %tmp.173 = lgetv %dc;
-        symbol [ dc %tmp.173 115 21 23 ];
-        symbol [ getTextWidthInPixels %tmp.174 115 24 44 ];
-        %tmp.174 = getv function %tmp.173 :getTextWidthInPixels;
-        %tmp.175 = lgetv %volts.11;
-        symbol [ volts %tmp.175 115 45 50 ];
-        symbol [ Draw %tmp.177 115 52 56 ];
-        %tmp.177 = getv ? :Draw;
-        symbol [ FONT %tmp.178 115 57 61 ];
-        %tmp.178 = getv %tmp.177 :FONT;
-        %tmp.179 = invoke %tmp.173 %tmp.174(%tmp.175, %tmp.178);
-        lputv %vW.12 %tmp.179;
-        symbol [ vW %vW.12 115 16 18 ];
+        for @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_103_8_117_8_for_test @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_103_8_117_8_for_incr @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_103_8_117_8_for_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_103_8_117_8_for_init:
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_103_8_117_8_for_begin" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_103_8_117_8_for_end" ]
+        %i.5 = local;
+        symbol [ i %i.5 103 17 18 ];
+        %tmp.34 = 0;
+        lputv %i.5 %tmp.34;
+        symbol [ i %i.5 103 17 18 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_103_8_117_8_for_test:
+        %tmp.35 = lgetv %i.5;
+        symbol [ i %tmp.35 103 24 25 ];
+        %tmp.36 = lgetv %tl.2;
+        symbol [ tl %tmp.36 103 28 30 ];
+        symbol [ size %tmp.37 103 31 35 ];
+        %tmp.37 = getv function %tmp.36 :size;
+        %tmp.38 = invoke %tmp.36 %tmp.37();
+        %tmp.39 = lt %tmp.35 %tmp.38;
+        bf %tmp.39 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_103_8_117_8_for_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_103_8_117_8_for_begin:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_103_44_117_8_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 104 12 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_103_44_117_8_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_103_44_117_8_stop" ]
+        %c.6 = local;
+        symbol [ c %c.6 104 16 17 ];
+        %tmp.40 = 90;
+        %tmp.41 = lgetv %slot.3;
+        symbol [ slot %tmp.41 104 25 29 ];
+        %tmp.42 = lgetv %i.5;
+        symbol [ i %tmp.42 104 32 33 ];
+        %tmp.43 = mul %tmp.41 %tmp.42;
+        %tmp.44 = sub %tmp.40 %tmp.43;
+        lputv %c.6 %tmp.44;
+        symbol [ c %c.6 104 16 17 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 105 12 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_103_44_117_8_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_103_44_117_8_stop" ]
+        %a0.7 = local;
+        symbol [ a0 %a0.7 105 16 18 ];
+        %tmp.45 = lgetv %c.6;
+        symbol [ c %tmp.45 105 21 22 ];
+        %tmp.46 = lgetv %span.4;
+        symbol [ span %tmp.46 105 25 29 ];
+        %tmp.47 = 2;
+        %tmp.48 = div %tmp.46 %tmp.47;
+        %tmp.49 = add %tmp.45 %tmp.48;
+        lputv %a0.7 %tmp.49;
+        symbol [ a0 %a0.7 105 16 18 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 106 12 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_103_44_117_8_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_103_44_117_8_stop" ]
+        %a1.8 = local;
+        symbol [ a1 %a1.8 106 16 18 ];
+        %tmp.50 = lgetv %c.6;
+        symbol [ c %tmp.50 106 21 22 ];
+        %tmp.51 = lgetv %span.4;
+        symbol [ span %tmp.51 106 25 29 ];
+        %tmp.52 = 2;
+        %tmp.53 = div %tmp.51 %tmp.52;
+        %tmp.54 = sub %tmp.50 %tmp.53;
+        lputv %a1.8 %tmp.54;
+        symbol [ a1 %a1.8 106 16 18 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 107 12 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_107_12_107_37_if_stmt:
+        %tmp.55 = lgetv %a0.7;
+        symbol [ a0 %tmp.55 107 16 18 ];
+        %tmp.56 = 0;
+        %tmp.57 = lt %tmp.55 %tmp.56;
+        bf %tmp.57 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_107_12_107_37_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_107_12_107_37_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_107_24_107_37_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 107 26 ]
+        %tmp.58 = lgetv %a0.7;
+        symbol [ a0 %tmp.58 107 26 28 ];
+        %tmp.59 = 360;
+        %tmp.60 = add %tmp.58 %tmp.59;
+        lputv %a0.7 %tmp.60;
+        symbol [ a0 %a0.7 107 26 28 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_107_24_107_37_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_107_12_107_37_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_107_12_107_37_if_end:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 108 12 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_108_12_108_37_if_stmt:
+        %tmp.61 = lgetv %a1.8;
+        symbol [ a1 %tmp.61 108 16 18 ];
+        %tmp.62 = 0;
+        %tmp.63 = lt %tmp.61 %tmp.62;
+        bf %tmp.63 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_108_12_108_37_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_108_12_108_37_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_108_24_108_37_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 108 26 ]
+        %tmp.64 = lgetv %a1.8;
+        symbol [ a1 %tmp.64 108 26 28 ];
+        %tmp.65 = 360;
+        %tmp.66 = add %tmp.64 %tmp.65;
+        lputv %a1.8 %tmp.66;
+        symbol [ a1 %a1.8 108 26 28 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_108_24_108_37_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_108_12_108_37_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_108_12_108_37_if_end:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 109 12 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_109_12_115_12_if_stmt:
+        %tmp.67 = lgetv %i.5;
+        symbol [ i %tmp.67 109 16 17 ];
+        symbol [ _sel %tmp.69 109 21 25 ];
+        %tmp.69 = getv ? :_sel;
+        %tmp.70 = eq %tmp.67 %tmp.69;
+        bf %tmp.70 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_109_12_115_12_if_else_false;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_109_12_115_12_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_109_27_112_12_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 110 16 ]
+        %tmp.71 = lgetv %dc;
+        symbol [ dc %tmp.71 110 16 18 ];
+        symbol [ setColor %tmp.72 110 19 27 ];
+        %tmp.72 = getv function %tmp.71 :setColor;
+        %tmp.73 = lgetv %tl.2;
+        symbol [ tl %tmp.73 110 28 30 ];
+        %tmp.74 = lgetv %i.5;
+        symbol [ i %tmp.74 110 31 32 ];
+        %tmp.75 = agetv %tmp.73 %tmp.74;
+        symbol [ get %tmp.76 110 34 37 ];
+        %tmp.76 = getv function %tmp.75 :get;
+        %tmp.78 = const :color;
+        symbol [ color %tmp.78 110 39 44 const ];
+        %tmp.79 = invoke %tmp.75 %tmp.76(%tmp.78);
+        symbol [ Graphics %tmp.80 110 47 55 ];
+        %tmp.80 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.81 110 56 73 ];
+        %tmp.81 = getv %tmp.80 :COLOR_TRANSPARENT;
+        invoke %tmp.71 %tmp.72(%tmp.79, %tmp.81);
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 111 16 ]
+        %tmp.82 = lgetv %dc;
+        symbol [ dc %tmp.82 111 16 18 ];
+        symbol [ setPenWidth %tmp.83 111 19 30 ];
+        %tmp.83 = getv function %tmp.82 :setPenWidth;
+        symbol [ SEL_PEN %tmp.85 111 31 38 ];
+        %tmp.85 = getv ? :SEL_PEN;
+        invoke %tmp.82 %tmp.83(%tmp.85);
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_109_27_112_12_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_109_12_115_12_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_109_12_115_12_if_else_false:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_112_19_115_12_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 113 16 ]
+        %tmp.86 = lgetv %dc;
+        symbol [ dc %tmp.86 113 16 18 ];
+        symbol [ setColor %tmp.87 113 19 27 ];
+        %tmp.87 = getv function %tmp.86 :setColor;
+        symbol [ Graphics %tmp.88 113 28 36 ];
+        %tmp.88 = getm $.Toybox.Graphics;
+        symbol [ COLOR_DK_GRAY %tmp.89 113 37 50 ];
+        %tmp.89 = getv %tmp.88 :COLOR_DK_GRAY;
+        symbol [ Graphics %tmp.90 113 52 60 ];
+        %tmp.90 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.91 113 61 78 ];
+        %tmp.91 = getv %tmp.90 :COLOR_TRANSPARENT;
+        invoke %tmp.86 %tmp.87(%tmp.89, %tmp.91);
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 114 16 ]
+        %tmp.92 = lgetv %dc;
+        symbol [ dc %tmp.92 114 16 18 ];
+        symbol [ setPenWidth %tmp.93 114 19 30 ];
+        %tmp.93 = getv function %tmp.92 :setPenWidth;
+        symbol [ IDLE_PEN %tmp.95 114 31 39 ];
+        %tmp.95 = getv ? :IDLE_PEN;
+        invoke %tmp.92 %tmp.93(%tmp.95);
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_112_19_115_12_stop:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_109_12_115_12_if_end:
 [ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 116 12 ]
-        %tmp.180 = lgetv %dc;
-        symbol [ dc %tmp.180 116 12 14 ];
-        symbol [ setColor %tmp.181 116 15 23 ];
-        %tmp.181 = getv function %tmp.180 :setColor;
-        symbol [ Graphics %tmp.182 116 24 32 ];
-        %tmp.182 = getm $.Toybox.Graphics;
-        symbol [ COLOR_DK_BLUE %tmp.183 116 33 46 ];
-        %tmp.183 = getv %tmp.182 :COLOR_DK_BLUE;
-        symbol [ Graphics %tmp.184 116 48 56 ];
-        %tmp.184 = getm $.Toybox.Graphics;
-        symbol [ COLOR_TRANSPARENT %tmp.185 116 57 74 ];
-        %tmp.185 = getv %tmp.184 :COLOR_TRANSPARENT;
-        invoke %tmp.180 %tmp.181(%tmp.183, %tmp.185);
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 117 12 ]
-        %tmp.186 = lgetv %dc;
-        symbol [ dc %tmp.186 117 12 14 ];
-        symbol [ drawText %tmp.187 117 15 23 ];
-        %tmp.187 = getv function %tmp.186 :drawText;
-        %tmp.188 = lgetv %rightEdge.9;
-        symbol [ rightEdge %tmp.188 117 24 33 ];
-        symbol [ INFO_Y %tmp.190 117 35 41 ];
-        %tmp.190 = getv ? :INFO_Y;
-        symbol [ Draw %tmp.192 117 43 47 ];
-        %tmp.192 = getv ? :Draw;
-        symbol [ FONT %tmp.193 117 48 52 ];
-        %tmp.193 = getv %tmp.192 :FONT;
-        %tmp.194 = lgetv %volts.11;
-        symbol [ volts %tmp.194 117 54 59 ];
-        symbol [ Graphics %tmp.195 117 61 69 ];
-        %tmp.195 = getm $.Toybox.Graphics;
-        symbol [ TEXT_JUSTIFY_RIGHT %tmp.196 117 70 88 ];
-        %tmp.196 = getv %tmp.195 :TEXT_JUSTIFY_RIGHT;
-        invoke %tmp.186 %tmp.187(%tmp.188, %tmp.190, %tmp.193, %tmp.194, %tmp.196);
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 118 12 ]
-        %tmp.197 = lgetv %rightEdge.9;
-        symbol [ rightEdge %tmp.197 118 24 33 ];
-        %tmp.198 = lgetv %vW.12;
-        symbol [ vW %tmp.198 118 36 38 ];
-        %tmp.199 = sub %tmp.197 %tmp.198;
-        %tmp.200 = 6;
-        %tmp.201 = sub %tmp.199 %tmp.200;
-        lputv %rightEdge.9 %tmp.201;
-        symbol [ rightEdge %rightEdge.9 118 12 21 ];
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_112_31_119_8_stop:
-        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_112_8_119_8_if_end;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_112_8_119_8_if_end:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 120 8 ]
-        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_80_26_151_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_80_26_151_4_stop" ]
-        %name.13 = local;
-        symbol [ name %name.13 120 12 16 ];
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_120_19_120_70_begin:
-        symbol [ gModel %tmp.203 120 20 26 ];
-        %tmp.203 = getv ? :gModel;
-        symbol [ nodeName %tmp.204 120 27 35 ];
-        %tmp.204 = getv %tmp.203 :nodeName;
-        symbol [ length %tmp.205 120 36 42 ];
-        %tmp.205 = getv function %tmp.204 :length;
-        %tmp.206 = invoke %tmp.204 %tmp.205();
-        %tmp.207 = 0;
-        %tmp.208 = gt %tmp.206 %tmp.207;
-        bf %tmp.208 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_120_19_120_70_else_false;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_120_19_120_70_true:
-        symbol [ gModel %tmp.210 120 52 58 ];
-        %tmp.210 = getv ? :gModel;
-        symbol [ nodeName %tmp.211 120 59 67 ];
-        %tmp.211 = getv %tmp.210 :nodeName;
-        push %tmp.211;
-        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_120_19_120_70_end;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_120_19_120_70_else_false:
-        %tmp.212 = "Meck";
-        push %tmp.212;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_120_19_120_70_end:
-        %tmp.213 = phi [%tmp.208 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_120_19_120_70_begin] [%tmp.211 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_120_19_120_70_true] [%tmp.212 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_120_19_120_70_else_false] [%tmp.213 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_120_19_120_70_end];
-        lputv %name.13 %tmp.213;
-        symbol [ name %name.13 120 12 16 ];
+        %tmp.96 = lgetv %dc;
+        symbol [ dc %tmp.96 116 12 14 ];
+        symbol [ drawArc %tmp.97 116 15 22 ];
+        %tmp.97 = getv function %tmp.96 :drawArc;
+        symbol [ Draw %tmp.99 116 23 27 ];
+        %tmp.99 = getv ? :Draw;
+        symbol [ CX %tmp.100 116 28 30 ];
+        %tmp.100 = getv %tmp.99 :CX;
+        %tmp.101 = 120;
+        symbol [ RING_R %tmp.103 116 37 43 ];
+        %tmp.103 = getv ? :RING_R;
+        symbol [ Graphics %tmp.104 116 45 53 ];
+        %tmp.104 = getm $.Toybox.Graphics;
+        symbol [ ARC_CLOCKWISE %tmp.105 116 54 67 ];
+        %tmp.105 = getv %tmp.104 :ARC_CLOCKWISE;
+        %tmp.106 = lgetv %a0.7;
+        symbol [ a0 %tmp.106 116 69 71 ];
+        %tmp.107 = lgetv %a1.8;
+        symbol [ a1 %tmp.107 116 73 75 ];
+        invoke %tmp.96 %tmp.97(%tmp.100, %tmp.101, %tmp.103, %tmp.105, %tmp.106, %tmp.107);
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_103_44_117_8_stop:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_103_8_117_8_for_incr:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 103 ]
+        %tmp.110 = lgetv %i.5;
+        symbol [ i %tmp.110 103 39 40 ];
+        %tmp.111 = add %tmp.110 1;
+        lputv %i.5 %tmp.111;
+        symbol [ i %i.5 103 39 40 ];
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_103_8_117_8_for_test;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_103_8_117_8_for_end:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 118 8 ]
+        %tmp.112 = lgetv %dc;
+        symbol [ dc %tmp.112 118 8 10 ];
+        symbol [ setPenWidth %tmp.113 118 11 22 ];
+        %tmp.113 = getv function %tmp.112 :setPenWidth;
+        %tmp.114 = 1;
+        invoke %tmp.112 %tmp.113(%tmp.114);
 [ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 121 8 ]
-        %tmp.214 = lgetv %dc;
-        symbol [ dc %tmp.214 121 8 10 ];
-        symbol [ setColor %tmp.215 121 11 19 ];
-        %tmp.215 = getv function %tmp.214 :setColor;
-        symbol [ Graphics %tmp.216 121 20 28 ];
-        %tmp.216 = getm $.Toybox.Graphics;
-        symbol [ COLOR_WHITE %tmp.217 121 29 40 ];
-        %tmp.217 = getv %tmp.216 :COLOR_WHITE;
-        symbol [ Graphics %tmp.218 121 42 50 ];
-        %tmp.218 = getm $.Toybox.Graphics;
-        symbol [ COLOR_TRANSPARENT %tmp.219 121 51 68 ];
-        %tmp.219 = getv %tmp.218 :COLOR_TRANSPARENT;
-        invoke %tmp.214 %tmp.215(%tmp.217, %tmp.219);
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_91_26_166_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_91_26_166_4_stop" ]
+        %batt.9 = local;
+        symbol [ batt %batt.9 121 12 16 ];
+        symbol [ System %tmp.115 121 19 25 ];
+        %tmp.115 = getm $.Toybox.System;
+        symbol [ getSystemStats %tmp.116 121 26 40 ];
+        %tmp.116 = getv function %tmp.115 :getSystemStats;
+        %tmp.117 = invoke %tmp.115 %tmp.116();
+        symbol [ battery %tmp.118 121 43 50 ];
+        %tmp.118 = getv %tmp.117 :battery;
+        lputv %batt.9 %tmp.118;
+        symbol [ batt %batt.9 121 12 16 ];
 [ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 122 8 ]
-        symbol [ Draw %tmp.221 122 8 12 ];
-        %tmp.221 = getv ? :Draw;
-        symbol [ text %tmp.222 122 13 17 ];
-        %tmp.222 = getv function %tmp.221 :text;
-        %tmp.223 = lgetv %dc;
-        symbol [ dc %tmp.223 122 18 20 ];
-        symbol [ INFO_X %tmp.225 122 22 28 ];
-        %tmp.225 = getv ? :INFO_X;
-        symbol [ INFO_Y %tmp.227 122 30 36 ];
-        %tmp.227 = getv ? :INFO_Y;
-        symbol [ Draw %tmp.229 122 38 42 ];
-        %tmp.229 = getv ? :Draw;
-        symbol [ fitTo %tmp.230 122 43 48 ];
-        %tmp.230 = getv function %tmp.229 :fitTo;
-        %tmp.231 = lgetv %dc;
-        symbol [ dc %tmp.231 122 49 51 ];
-        %tmp.232 = lgetv %name.13;
-        symbol [ name %tmp.232 122 53 57 ];
-        %tmp.233 = lgetv %rightEdge.9;
-        symbol [ rightEdge %tmp.233 122 59 68 ];
-        symbol [ INFO_X %tmp.235 122 71 77 ];
-        %tmp.235 = getv ? :INFO_X;
-        %tmp.236 = sub %tmp.233 %tmp.235;
-        %tmp.237 = invoke %tmp.229 %tmp.230(%tmp.231, %tmp.232, %tmp.236);
-        symbol [ Graphics %tmp.238 122 80 88 ];
-        %tmp.238 = getm $.Toybox.Graphics;
-        symbol [ TEXT_JUSTIFY_LEFT %tmp.239 122 89 106 ];
-        %tmp.239 = getv %tmp.238 :TEXT_JUSTIFY_LEFT;
-        invoke %tmp.221 %tmp.222(%tmp.223, %tmp.225, %tmp.227, %tmp.237, %tmp.239);
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_91_26_166_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_91_26_166_4_stop" ]
+        %battStr.10 = local;
+        symbol [ battStr %battStr.10 122 12 19 ];
+        %tmp.119 = lgetv %batt.9;
+        symbol [ batt %tmp.119 122 22 26 ];
+        symbol [ format %tmp.120 122 27 33 ];
+        %tmp.120 = getv function %tmp.119 :format;
+        %tmp.121 = "%d";
+        %tmp.122 = invoke %tmp.119 %tmp.120(%tmp.121);
+        %tmp.123 = "%";
+        %tmp.124 = add %tmp.122 %tmp.123;
+        lputv %battStr.10 %tmp.124;
+        symbol [ battStr %battStr.10 122 12 19 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 123 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_91_26_166_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_91_26_166_4_stop" ]
+        %battW.11 = local;
+        symbol [ battW %battW.11 123 12 17 ];
+        %tmp.125 = lgetv %dc;
+        symbol [ dc %tmp.125 123 20 22 ];
+        symbol [ getTextWidthInPixels %tmp.126 123 23 43 ];
+        %tmp.126 = getv function %tmp.125 :getTextWidthInPixels;
+        %tmp.127 = lgetv %battStr.10;
+        symbol [ battStr %tmp.127 123 44 51 ];
+        symbol [ Draw %tmp.129 123 53 57 ];
+        %tmp.129 = getv ? :Draw;
+        symbol [ FONT %tmp.130 123 58 62 ];
+        %tmp.130 = getv %tmp.129 :FONT;
+        %tmp.131 = invoke %tmp.125 %tmp.126(%tmp.127, %tmp.130);
+        lputv %battW.11 %tmp.131;
+        symbol [ battW %battW.11 123 12 17 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 124 8 ]
+        %tmp.132 = lgetv %dc;
+        symbol [ dc %tmp.132 124 8 10 ];
+        symbol [ setColor %tmp.133 124 11 19 ];
+        %tmp.133 = getv function %tmp.132 :setColor;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_124_20_124_64_begin:
+        %tmp.134 = lgetv %batt.9;
+        symbol [ batt %tmp.134 124 21 25 ];
+        %tmp.135 = 20;
+        %tmp.136 = lt %tmp.134 %tmp.135;
+        bf %tmp.136 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_124_20_124_64_else_false;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_124_20_124_64_true:
+        symbol [ Graphics %tmp.137 124 34 42 ];
+        %tmp.137 = getm $.Toybox.Graphics;
+        symbol [ COLOR_RED %tmp.138 124 43 52 ];
+        %tmp.138 = getv %tmp.137 :COLOR_RED;
+        push %tmp.138;
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_124_20_124_64_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_124_20_124_64_else_false:
+        symbol [ Graphics %tmp.139 124 55 63 ];
+        %tmp.139 = getm $.Toybox.Graphics;
+        symbol [ COLOR_GREEN %tmp.140 124 64 75 ];
+        %tmp.140 = getv %tmp.139 :COLOR_GREEN;
+        push %tmp.140;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_124_20_124_64_end:
+        %tmp.141 = phi [%tmp.136 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_124_20_124_64_begin] [%tmp.138 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_124_20_124_64_true] [%tmp.140 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_124_20_124_64_else_false] [%tmp.141 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_124_20_124_64_end];
+        symbol [ Graphics %tmp.142 124 77 85 ];
+        %tmp.142 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.143 124 86 103 ];
+        %tmp.143 = getv %tmp.142 :COLOR_TRANSPARENT;
+        invoke %tmp.132 %tmp.133(%tmp.141, %tmp.143);
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 125 8 ]
+        %tmp.144 = lgetv %dc;
+        symbol [ dc %tmp.144 125 8 10 ];
+        symbol [ drawText %tmp.145 125 11 19 ];
+        %tmp.145 = getv function %tmp.144 :drawText;
+        symbol [ INFO_R %tmp.147 125 20 26 ];
+        %tmp.147 = getv ? :INFO_R;
+        symbol [ INFO_Y %tmp.149 125 28 34 ];
+        %tmp.149 = getv ? :INFO_Y;
+        symbol [ Draw %tmp.151 125 36 40 ];
+        %tmp.151 = getv ? :Draw;
+        symbol [ FONT %tmp.152 125 41 45 ];
+        %tmp.152 = getv %tmp.151 :FONT;
+        %tmp.153 = lgetv %battStr.10;
+        symbol [ battStr %tmp.153 125 47 54 ];
+        symbol [ Graphics %tmp.154 125 56 64 ];
+        %tmp.154 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_RIGHT %tmp.155 125 65 83 ];
+        %tmp.155 = getv %tmp.154 :TEXT_JUSTIFY_RIGHT;
+        invoke %tmp.144 %tmp.145(%tmp.147, %tmp.149, %tmp.152, %tmp.153, %tmp.155);
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 126 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_91_26_166_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_91_26_166_4_stop" ]
+        %rightEdge.12 = local;
+        symbol [ rightEdge %rightEdge.12 126 12 21 ];
+        symbol [ INFO_R %tmp.157 126 24 30 ];
+        %tmp.157 = getv ? :INFO_R;
+        %tmp.158 = lgetv %battW.11;
+        symbol [ battW %tmp.158 126 33 38 ];
+        %tmp.159 = sub %tmp.157 %tmp.158;
+        %tmp.160 = 6;
+        %tmp.161 = sub %tmp.159 %tmp.160;
+        lputv %rightEdge.12 %tmp.161;
+        symbol [ rightEdge %rightEdge.12 126 12 21 ];
 [ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 127 8 ]
-        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_80_26_151_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_80_26_151_4_stop" ]
-        %ct.14 = local;
-        symbol [ ct %ct.14 127 12 14 ];
-        symbol [ System %tmp.240 127 17 23 ];
-        %tmp.240 = getm $.Toybox.System;
-        symbol [ getClockTime %tmp.241 127 24 36 ];
-        %tmp.241 = getv function %tmp.240 :getClockTime;
-        %tmp.242 = invoke %tmp.240 %tmp.241();
-        lputv %ct.14 %tmp.242;
-        symbol [ ct %ct.14 127 12 14 ];
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 128 8 ]
-        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_80_26_151_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_80_26_151_4_stop" ]
-        %timeStr.15 = local;
-        symbol [ timeStr %timeStr.15 128 12 19 ];
-        %tmp.243 = lgetv %ct.14;
-        symbol [ ct %tmp.243 128 22 24 ];
-        symbol [ hour %tmp.244 128 25 29 ];
-        %tmp.244 = getv %tmp.243 :hour;
-        symbol [ format %tmp.245 128 30 36 ];
-        %tmp.245 = getv function %tmp.244 :format;
-        %tmp.246 = "%02d";
-        %tmp.247 = invoke %tmp.244 %tmp.245(%tmp.246);
-        %tmp.248 = ":";
-        %tmp.249 = add %tmp.247 %tmp.248;
-        %tmp.250 = lgetv %ct.14;
-        symbol [ ct %tmp.250 128 53 55 ];
-        symbol [ min %tmp.251 128 56 59 ];
-        %tmp.251 = getv %tmp.250 :min;
-        symbol [ format %tmp.252 128 60 66 ];
-        %tmp.252 = getv function %tmp.251 :format;
-        %tmp.253 = "%02d";
-        %tmp.254 = invoke %tmp.251 %tmp.252(%tmp.253);
-        %tmp.255 = add %tmp.249 %tmp.254;
-        lputv %timeStr.15 %tmp.255;
-        symbol [ timeStr %timeStr.15 128 12 19 ];
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 129 8 ]
-        %tmp.256 = lgetv %dc;
-        symbol [ dc %tmp.256 129 8 10 ];
-        symbol [ drawText %tmp.257 129 11 19 ];
-        %tmp.257 = getv function %tmp.256 :drawText;
-        symbol [ Draw %tmp.259 129 20 24 ];
-        %tmp.259 = getv ? :Draw;
-        symbol [ CX %tmp.260 129 25 27 ];
-        %tmp.260 = getv %tmp.259 :CX;
-        symbol [ CLOCK_CY %tmp.262 129 29 37 ];
-        %tmp.262 = getv ? :CLOCK_CY;
-        symbol [ CLOCK_FONT %tmp.264 129 39 49 ];
-        %tmp.264 = getv ? :CLOCK_FONT;
-        %tmp.265 = lgetv %timeStr.15;
-        symbol [ timeStr %tmp.265 129 51 58 ];
-        symbol [ MID %tmp.267 129 60 63 ];
-        %tmp.267 = getv ? :MID;
-        invoke %tmp.256 %tmp.257(%tmp.260, %tmp.262, %tmp.264, %tmp.265, %tmp.267);
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 131 8 ]
-        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_80_26_151_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_80_26_151_4_stop" ]
-        %g.16 = local;
-        symbol [ g %g.16 131 12 13 ];
-        symbol [ Gregorian %tmp.268 131 16 25 ];
-        %tmp.268 = getm $.Toybox.Time.Gregorian;
-        symbol [ info %tmp.269 131 26 30 ];
-        %tmp.269 = getv function %tmp.268 :info;
-        symbol [ Time %tmp.270 131 31 35 ];
-        %tmp.270 = getm $.Toybox.Time;
-        symbol [ now %tmp.271 131 36 39 ];
-        %tmp.271 = getv function %tmp.270 :now;
-        %tmp.272 = invoke %tmp.270 %tmp.271();
-        symbol [ Time %tmp.273 131 43 47 ];
-        %tmp.273 = getm $.Toybox.Time;
-        symbol [ FORMAT_MEDIUM %tmp.274 131 48 61 ];
-        %tmp.274 = getv %tmp.273 :FORMAT_MEDIUM;
-        %tmp.275 = invoke %tmp.268 %tmp.269(%tmp.272, %tmp.274);
-        lputv %g.16 %tmp.275;
-        symbol [ g %g.16 131 12 13 ];
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 132 8 ]
-        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_80_26_151_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_80_26_151_4_stop" ]
-        %dateStr.17 = local;
-        symbol [ dateStr %dateStr.17 132 12 19 ];
-        %tmp.276 = "";
-        %tmp.277 = lgetv %g.16;
-        symbol [ g %tmp.277 132 27 28 ];
-        symbol [ day_of_week %tmp.278 132 29 40 ];
-        %tmp.278 = getv %tmp.277 :day_of_week;
-        %tmp.279 = add %tmp.276 %tmp.278;
-        %tmp.280 = " ";
-        %tmp.281 = add %tmp.279 %tmp.280;
-        %tmp.282 = lgetv %g.16;
-        symbol [ g %tmp.282 132 49 50 ];
-        symbol [ day %tmp.283 132 51 54 ];
-        %tmp.283 = getv %tmp.282 :day;
-        %tmp.284 = add %tmp.281 %tmp.283;
-        %tmp.285 = " ";
-        %tmp.286 = add %tmp.284 %tmp.285;
-        %tmp.287 = lgetv %g.16;
-        symbol [ g %tmp.287 132 63 64 ];
-        symbol [ month %tmp.288 132 65 70 ];
-        %tmp.288 = getv %tmp.287 :month;
-        %tmp.289 = add %tmp.286 %tmp.288;
-        lputv %dateStr.17 %tmp.289;
-        symbol [ dateStr %dateStr.17 132 12 19 ];
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 133 8 ]
-        %tmp.290 = lgetv %dc;
-        symbol [ dc %tmp.290 133 8 10 ];
-        symbol [ drawText %tmp.291 133 11 19 ];
-        %tmp.291 = getv function %tmp.290 :drawText;
-        symbol [ Draw %tmp.293 133 20 24 ];
-        %tmp.293 = getv ? :Draw;
-        symbol [ CX %tmp.294 133 25 27 ];
-        %tmp.294 = getv %tmp.293 :CX;
-        symbol [ DATE_CY %tmp.296 133 29 36 ];
-        %tmp.296 = getv ? :DATE_CY;
-        symbol [ LINE_FONT %tmp.298 133 38 47 ];
-        %tmp.298 = getv ? :LINE_FONT;
-        %tmp.299 = lgetv %dateStr.17;
-        symbol [ dateStr %tmp.299 133 49 56 ];
-        symbol [ MID %tmp.301 133 58 61 ];
-        %tmp.301 = getv ? :MID;
-        invoke %tmp.290 %tmp.291(%tmp.294, %tmp.296, %tmp.298, %tmp.299, %tmp.301);
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_127_8_134_8_if_stmt:
+        symbol [ gModel %tmp.163 127 12 18 ];
+        %tmp.163 = getv ? :gModel;
+        symbol [ nodeMv %tmp.164 127 19 25 ];
+        %tmp.164 = getv %tmp.163 :nodeMv;
+        %tmp.165 = 0;
+        %tmp.166 = gt %tmp.164 %tmp.165;
+        bf %tmp.166 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_127_8_134_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_127_8_134_8_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_127_31_134_8_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 128 12 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_127_31_134_8_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_127_31_134_8_stop" ]
+        %mv.13 = local;
+        symbol [ mv %mv.13 128 16 18 ];
+        symbol [ gModel %tmp.168 128 21 27 ];
+        %tmp.168 = getv ? :gModel;
+        symbol [ nodeMv %tmp.169 128 28 34 ];
+        %tmp.169 = getv %tmp.168 :nodeMv;
+        lputv %mv.13 %tmp.169;
+        symbol [ mv %mv.13 128 16 18 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 129 12 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_127_31_134_8_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_127_31_134_8_stop" ]
+        %volts.14 = local;
+        symbol [ volts %volts.14 129 16 21 ];
+        %tmp.170 = "";
+        %tmp.171 = lgetv %mv.13;
+        symbol [ mv %tmp.171 129 30 32 ];
+        %tmp.172 = 1000;
+        %tmp.173 = div %tmp.171 %tmp.172;
+        %tmp.174 = add %tmp.170 %tmp.173;
+        %tmp.175 = ".";
+        %tmp.176 = add %tmp.174 %tmp.175;
+        %tmp.177 = lgetv %mv.13;
+        symbol [ mv %tmp.177 129 51 53 ];
+        %tmp.178 = 1000;
+        %tmp.179 = mod %tmp.177 %tmp.178;
+        %tmp.180 = 10;
+        %tmp.181 = div %tmp.179 %tmp.180;
+        symbol [ format %tmp.182 129 68 74 ];
+        %tmp.182 = getv function %tmp.181 :format;
+        %tmp.183 = "%02d";
+        %tmp.184 = invoke %tmp.181 %tmp.182(%tmp.183);
+        %tmp.185 = add %tmp.176 %tmp.184;
+        %tmp.186 = "v";
+        %tmp.187 = add %tmp.185 %tmp.186;
+        lputv %volts.14 %tmp.187;
+        symbol [ volts %volts.14 129 16 21 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 130 12 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_127_31_134_8_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_127_31_134_8_stop" ]
+        %vW.15 = local;
+        symbol [ vW %vW.15 130 16 18 ];
+        %tmp.188 = lgetv %dc;
+        symbol [ dc %tmp.188 130 21 23 ];
+        symbol [ getTextWidthInPixels %tmp.189 130 24 44 ];
+        %tmp.189 = getv function %tmp.188 :getTextWidthInPixels;
+        %tmp.190 = lgetv %volts.14;
+        symbol [ volts %tmp.190 130 45 50 ];
+        symbol [ Draw %tmp.192 130 52 56 ];
+        %tmp.192 = getv ? :Draw;
+        symbol [ FONT %tmp.193 130 57 61 ];
+        %tmp.193 = getv %tmp.192 :FONT;
+        %tmp.194 = invoke %tmp.188 %tmp.189(%tmp.190, %tmp.193);
+        lputv %vW.15 %tmp.194;
+        symbol [ vW %vW.15 130 16 18 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 131 12 ]
+        %tmp.195 = lgetv %dc;
+        symbol [ dc %tmp.195 131 12 14 ];
+        symbol [ setColor %tmp.196 131 15 23 ];
+        %tmp.196 = getv function %tmp.195 :setColor;
+        symbol [ Graphics %tmp.197 131 24 32 ];
+        %tmp.197 = getm $.Toybox.Graphics;
+        symbol [ COLOR_DK_BLUE %tmp.198 131 33 46 ];
+        %tmp.198 = getv %tmp.197 :COLOR_DK_BLUE;
+        symbol [ Graphics %tmp.199 131 48 56 ];
+        %tmp.199 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.200 131 57 74 ];
+        %tmp.200 = getv %tmp.199 :COLOR_TRANSPARENT;
+        invoke %tmp.195 %tmp.196(%tmp.198, %tmp.200);
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 132 12 ]
+        %tmp.201 = lgetv %dc;
+        symbol [ dc %tmp.201 132 12 14 ];
+        symbol [ drawText %tmp.202 132 15 23 ];
+        %tmp.202 = getv function %tmp.201 :drawText;
+        %tmp.203 = lgetv %rightEdge.12;
+        symbol [ rightEdge %tmp.203 132 24 33 ];
+        symbol [ INFO_Y %tmp.205 132 35 41 ];
+        %tmp.205 = getv ? :INFO_Y;
+        symbol [ Draw %tmp.207 132 43 47 ];
+        %tmp.207 = getv ? :Draw;
+        symbol [ FONT %tmp.208 132 48 52 ];
+        %tmp.208 = getv %tmp.207 :FONT;
+        %tmp.209 = lgetv %volts.14;
+        symbol [ volts %tmp.209 132 54 59 ];
+        symbol [ Graphics %tmp.210 132 61 69 ];
+        %tmp.210 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_RIGHT %tmp.211 132 70 88 ];
+        %tmp.211 = getv %tmp.210 :TEXT_JUSTIFY_RIGHT;
+        invoke %tmp.201 %tmp.202(%tmp.203, %tmp.205, %tmp.208, %tmp.209, %tmp.211);
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 133 12 ]
+        %tmp.212 = lgetv %rightEdge.12;
+        symbol [ rightEdge %tmp.212 133 24 33 ];
+        %tmp.213 = lgetv %vW.15;
+        symbol [ vW %tmp.213 133 36 38 ];
+        %tmp.214 = sub %tmp.212 %tmp.213;
+        %tmp.215 = 6;
+        %tmp.216 = sub %tmp.214 %tmp.215;
+        lputv %rightEdge.12 %tmp.216;
+        symbol [ rightEdge %rightEdge.12 133 12 21 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_127_31_134_8_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_127_8_134_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_127_8_134_8_if_end:
 [ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 135 8 ]
-        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_80_26_151_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_80_26_151_4_stop" ]
-        %label.18 = local;
-        symbol [ label %label.18 135 12 17 ];
-        symbol [ _tiles %tmp.303 135 20 26 ];
-        %tmp.303 = getv ? :_tiles;
-        symbol [ _sel %tmp.305 135 27 31 ];
-        %tmp.305 = getv ? :_sel;
-        %tmp.306 = agetv %tmp.303 %tmp.305;
-        symbol [ get %tmp.307 135 33 36 ];
-        %tmp.307 = getv function %tmp.306 :get;
-        %tmp.309 = const :label;
-        symbol [ label %tmp.309 135 38 43 const ];
-        %tmp.310 = invoke %tmp.306 %tmp.307(%tmp.309);
-        lputv %label.18 %tmp.310;
-        symbol [ label %label.18 135 12 17 ];
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_91_26_166_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_91_26_166_4_stop" ]
+        %name.16 = local;
+        symbol [ name %name.16 135 12 16 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_135_19_135_70_begin:
+        symbol [ gModel %tmp.218 135 20 26 ];
+        %tmp.218 = getv ? :gModel;
+        symbol [ nodeName %tmp.219 135 27 35 ];
+        %tmp.219 = getv %tmp.218 :nodeName;
+        symbol [ length %tmp.220 135 36 42 ];
+        %tmp.220 = getv function %tmp.219 :length;
+        %tmp.221 = invoke %tmp.219 %tmp.220();
+        %tmp.222 = 0;
+        %tmp.223 = gt %tmp.221 %tmp.222;
+        bf %tmp.223 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_135_19_135_70_else_false;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_135_19_135_70_true:
+        symbol [ gModel %tmp.225 135 52 58 ];
+        %tmp.225 = getv ? :gModel;
+        symbol [ nodeName %tmp.226 135 59 67 ];
+        %tmp.226 = getv %tmp.225 :nodeName;
+        push %tmp.226;
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_135_19_135_70_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_135_19_135_70_else_false:
+        %tmp.227 = "Meck";
+        push %tmp.227;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_135_19_135_70_end:
+        %tmp.228 = phi [%tmp.223 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_135_19_135_70_begin] [%tmp.226 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_135_19_135_70_true] [%tmp.227 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_135_19_135_70_else_false] [%tmp.228 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_135_19_135_70_end];
+        lputv %name.16 %tmp.228;
+        symbol [ name %name.16 135 12 16 ];
 [ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 136 8 ]
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_136_8_141_8_if_stmt:
-        symbol [ _sel %tmp.312 136 12 16 ];
-        %tmp.312 = getv ? :_sel;
-        %tmp.313 = 0;
-        %tmp.314 = eq %tmp.312 %tmp.313;
-        bf %tmp.314 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_136_8_141_8_if_end;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_136_8_141_8_if_true:
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_136_23_141_8_start:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 137 12 ]
-        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_136_23_141_8_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_136_23_141_8_stop" ]
-        %unread.19 = local;
-        symbol [ unread %unread.19 137 16 22 ];
-        symbol [ gModel %tmp.316 137 25 31 ];
-        %tmp.316 = getv ? :gModel;
-        symbol [ totalUnread %tmp.317 137 32 43 ];
-        %tmp.317 = getv function %tmp.316 :totalUnread;
-        %tmp.318 = invoke %tmp.316 %tmp.317();
-        lputv %unread.19 %tmp.318;
-        symbol [ unread %unread.19 137 16 22 ];
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 138 12 ]
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_138_12_140_12_if_stmt:
-        %tmp.319 = lgetv %unread.19;
-        symbol [ unread %tmp.319 138 16 22 ];
-        %tmp.320 = 0;
-        %tmp.321 = gt %tmp.319 %tmp.320;
-        bf %tmp.321 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_138_12_140_12_if_end;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_138_12_140_12_if_true:
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_138_28_140_12_start:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 139 16 ]
-        %tmp.322 = lgetv %label.18;
-        symbol [ label %tmp.322 139 24 29 ];
-        %tmp.323 = "  ";
-        %tmp.324 = add %tmp.322 %tmp.323;
-        %tmp.325 = lgetv %unread.19;
-        symbol [ unread %tmp.325 139 39 45 ];
-        %tmp.326 = add %tmp.324 %tmp.325;
-        lputv %label.18 %tmp.326;
-        symbol [ label %label.18 139 16 21 ];
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_138_28_140_12_stop:
-        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_138_12_140_12_if_end;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_138_12_140_12_if_end:
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_136_23_141_8_stop:
-        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_136_8_141_8_if_end;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_136_8_141_8_if_end:
+        %tmp.229 = lgetv %dc;
+        symbol [ dc %tmp.229 136 8 10 ];
+        symbol [ setColor %tmp.230 136 11 19 ];
+        %tmp.230 = getv function %tmp.229 :setColor;
+        symbol [ Graphics %tmp.231 136 20 28 ];
+        %tmp.231 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.232 136 29 40 ];
+        %tmp.232 = getv %tmp.231 :COLOR_WHITE;
+        symbol [ Graphics %tmp.233 136 42 50 ];
+        %tmp.233 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.234 136 51 68 ];
+        %tmp.234 = getv %tmp.233 :COLOR_TRANSPARENT;
+        invoke %tmp.229 %tmp.230(%tmp.232, %tmp.234);
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 137 8 ]
+        symbol [ Draw %tmp.236 137 8 12 ];
+        %tmp.236 = getv ? :Draw;
+        symbol [ text %tmp.237 137 13 17 ];
+        %tmp.237 = getv function %tmp.236 :text;
+        %tmp.238 = lgetv %dc;
+        symbol [ dc %tmp.238 137 18 20 ];
+        symbol [ INFO_X %tmp.240 137 22 28 ];
+        %tmp.240 = getv ? :INFO_X;
+        symbol [ INFO_Y %tmp.242 137 30 36 ];
+        %tmp.242 = getv ? :INFO_Y;
+        symbol [ Draw %tmp.244 137 38 42 ];
+        %tmp.244 = getv ? :Draw;
+        symbol [ fitTo %tmp.245 137 43 48 ];
+        %tmp.245 = getv function %tmp.244 :fitTo;
+        %tmp.246 = lgetv %dc;
+        symbol [ dc %tmp.246 137 49 51 ];
+        %tmp.247 = lgetv %name.16;
+        symbol [ name %tmp.247 137 53 57 ];
+        %tmp.248 = lgetv %rightEdge.12;
+        symbol [ rightEdge %tmp.248 137 59 68 ];
+        symbol [ INFO_X %tmp.250 137 71 77 ];
+        %tmp.250 = getv ? :INFO_X;
+        %tmp.251 = sub %tmp.248 %tmp.250;
+        %tmp.252 = invoke %tmp.244 %tmp.245(%tmp.246, %tmp.247, %tmp.251);
+        symbol [ Graphics %tmp.253 137 80 88 ];
+        %tmp.253 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_LEFT %tmp.254 137 89 106 ];
+        %tmp.254 = getv %tmp.253 :TEXT_JUSTIFY_LEFT;
+        invoke %tmp.236 %tmp.237(%tmp.238, %tmp.240, %tmp.242, %tmp.252, %tmp.254);
 [ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 142 8 ]
-        %tmp.327 = lgetv %dc;
-        symbol [ dc %tmp.327 142 8 10 ];
-        symbol [ setColor %tmp.328 142 11 19 ];
-        %tmp.328 = getv function %tmp.327 :setColor;
-        symbol [ _tiles %tmp.330 142 20 26 ];
-        %tmp.330 = getv ? :_tiles;
-        symbol [ _sel %tmp.332 142 27 31 ];
-        %tmp.332 = getv ? :_sel;
-        %tmp.333 = agetv %tmp.330 %tmp.332;
-        symbol [ get %tmp.334 142 33 36 ];
-        %tmp.334 = getv function %tmp.333 :get;
-        %tmp.336 = const :color;
-        symbol [ color %tmp.336 142 38 43 const ];
-        %tmp.337 = invoke %tmp.333 %tmp.334(%tmp.336);
-        symbol [ Graphics %tmp.338 142 46 54 ];
-        %tmp.338 = getm $.Toybox.Graphics;
-        symbol [ COLOR_TRANSPARENT %tmp.339 142 55 72 ];
-        %tmp.339 = getv %tmp.338 :COLOR_TRANSPARENT;
-        invoke %tmp.327 %tmp.328(%tmp.337, %tmp.339);
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_91_26_166_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_91_26_166_4_stop" ]
+        %ct.17 = local;
+        symbol [ ct %ct.17 142 12 14 ];
+        symbol [ System %tmp.255 142 17 23 ];
+        %tmp.255 = getm $.Toybox.System;
+        symbol [ getClockTime %tmp.256 142 24 36 ];
+        %tmp.256 = getv function %tmp.255 :getClockTime;
+        %tmp.257 = invoke %tmp.255 %tmp.256();
+        lputv %ct.17 %tmp.257;
+        symbol [ ct %ct.17 142 12 14 ];
 [ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 143 8 ]
-        %tmp.340 = lgetv %dc;
-        symbol [ dc %tmp.340 143 8 10 ];
-        symbol [ drawText %tmp.341 143 11 19 ];
-        %tmp.341 = getv function %tmp.340 :drawText;
-        symbol [ Draw %tmp.343 143 20 24 ];
-        %tmp.343 = getv ? :Draw;
-        symbol [ CX %tmp.344 143 25 27 ];
-        %tmp.344 = getv %tmp.343 :CX;
-        symbol [ SEL_CY %tmp.346 143 29 35 ];
-        %tmp.346 = getv ? :SEL_CY;
-        symbol [ LINE_FONT %tmp.348 143 37 46 ];
-        %tmp.348 = getv ? :LINE_FONT;
-        %tmp.349 = lgetv %label.18;
-        symbol [ label %tmp.349 143 48 53 ];
-        symbol [ MID %tmp.351 143 55 58 ];
-        %tmp.351 = getv ? :MID;
-        invoke %tmp.340 %tmp.341(%tmp.344, %tmp.346, %tmp.348, %tmp.349, %tmp.351);
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 145 8 ]
-        %tmp.352 = lgetv %dc;
-        symbol [ dc %tmp.352 145 8 10 ];
-        symbol [ setColor %tmp.353 145 11 19 ];
-        %tmp.353 = getv function %tmp.352 :setColor;
-        symbol [ Graphics %tmp.354 145 20 28 ];
-        %tmp.354 = getm $.Toybox.Graphics;
-        symbol [ COLOR_LT_GRAY %tmp.355 145 29 42 ];
-        %tmp.355 = getv %tmp.354 :COLOR_LT_GRAY;
-        symbol [ Graphics %tmp.356 145 44 52 ];
-        %tmp.356 = getm $.Toybox.Graphics;
-        symbol [ COLOR_TRANSPARENT %tmp.357 145 53 70 ];
-        %tmp.357 = getv %tmp.356 :COLOR_TRANSPARENT;
-        invoke %tmp.352 %tmp.353(%tmp.355, %tmp.357);
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_91_26_166_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_91_26_166_4_stop" ]
+        %timeStr.18 = local;
+        symbol [ timeStr %timeStr.18 143 12 19 ];
+        %tmp.258 = lgetv %ct.17;
+        symbol [ ct %tmp.258 143 22 24 ];
+        symbol [ hour %tmp.259 143 25 29 ];
+        %tmp.259 = getv %tmp.258 :hour;
+        symbol [ format %tmp.260 143 30 36 ];
+        %tmp.260 = getv function %tmp.259 :format;
+        %tmp.261 = "%02d";
+        %tmp.262 = invoke %tmp.259 %tmp.260(%tmp.261);
+        %tmp.263 = ":";
+        %tmp.264 = add %tmp.262 %tmp.263;
+        %tmp.265 = lgetv %ct.17;
+        symbol [ ct %tmp.265 143 53 55 ];
+        symbol [ min %tmp.266 143 56 59 ];
+        %tmp.266 = getv %tmp.265 :min;
+        symbol [ format %tmp.267 143 60 66 ];
+        %tmp.267 = getv function %tmp.266 :format;
+        %tmp.268 = "%02d";
+        %tmp.269 = invoke %tmp.266 %tmp.267(%tmp.268);
+        %tmp.270 = add %tmp.264 %tmp.269;
+        lputv %timeStr.18 %tmp.270;
+        symbol [ timeStr %timeStr.18 143 12 19 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 144 8 ]
+        %tmp.271 = lgetv %dc;
+        symbol [ dc %tmp.271 144 8 10 ];
+        symbol [ drawText %tmp.272 144 11 19 ];
+        %tmp.272 = getv function %tmp.271 :drawText;
+        symbol [ Draw %tmp.274 144 20 24 ];
+        %tmp.274 = getv ? :Draw;
+        symbol [ CX %tmp.275 144 25 27 ];
+        %tmp.275 = getv %tmp.274 :CX;
+        symbol [ CLOCK_CY %tmp.277 144 29 37 ];
+        %tmp.277 = getv ? :CLOCK_CY;
+        symbol [ CLOCK_FONT %tmp.279 144 39 49 ];
+        %tmp.279 = getv ? :CLOCK_FONT;
+        %tmp.280 = lgetv %timeStr.18;
+        symbol [ timeStr %tmp.280 144 51 58 ];
+        symbol [ MID %tmp.282 144 60 63 ];
+        %tmp.282 = getv ? :MID;
+        invoke %tmp.271 %tmp.272(%tmp.275, %tmp.277, %tmp.279, %tmp.280, %tmp.282);
 [ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 146 8 ]
-        %tmp.358 = lgetv %dc;
-        symbol [ dc %tmp.358 146 8 10 ];
-        symbol [ drawText %tmp.359 146 11 19 ];
-        %tmp.359 = getv function %tmp.358 :drawText;
-        symbol [ Draw %tmp.361 146 20 24 ];
-        %tmp.361 = getv ? :Draw;
-        symbol [ CX %tmp.362 146 25 27 ];
-        %tmp.362 = getv %tmp.361 :CX;
-        symbol [ STATUS_CY %tmp.364 146 29 38 ];
-        %tmp.364 = getv ? :STATUS_CY;
-        symbol [ Draw %tmp.366 146 40 44 ];
-        %tmp.366 = getv ? :Draw;
-        symbol [ FONT %tmp.367 146 45 49 ];
-        %tmp.367 = getv %tmp.366 :FONT;
-        symbol [ Draw %tmp.369 146 51 55 ];
-        %tmp.369 = getv ? :Draw;
-        symbol [ fitTo %tmp.370 146 56 61 ];
-        %tmp.370 = getv function %tmp.369 :fitTo;
-        %tmp.371 = lgetv %dc;
-        symbol [ dc %tmp.371 146 62 64 ];
-        symbol [ gModel %tmp.373 146 66 72 ];
-        %tmp.373 = getv ? :gModel;
-        symbol [ status %tmp.374 146 73 79 ];
-        %tmp.374 = getv %tmp.373 :status;
-        %tmp.375 = 120;
-        %tmp.376 = invoke %tmp.369 %tmp.370(%tmp.371, %tmp.374, %tmp.375);
-        symbol [ MID %tmp.378 146 87 90 ];
-        %tmp.378 = getv ? :MID;
-        invoke %tmp.358 %tmp.359(%tmp.362, %tmp.364, %tmp.367, %tmp.376, %tmp.378);
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_91_26_166_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_91_26_166_4_stop" ]
+        %g.19 = local;
+        symbol [ g %g.19 146 12 13 ];
+        symbol [ Gregorian %tmp.283 146 16 25 ];
+        %tmp.283 = getm $.Toybox.Time.Gregorian;
+        symbol [ info %tmp.284 146 26 30 ];
+        %tmp.284 = getv function %tmp.283 :info;
+        symbol [ Time %tmp.285 146 31 35 ];
+        %tmp.285 = getm $.Toybox.Time;
+        symbol [ now %tmp.286 146 36 39 ];
+        %tmp.286 = getv function %tmp.285 :now;
+        %tmp.287 = invoke %tmp.285 %tmp.286();
+        symbol [ Time %tmp.288 146 43 47 ];
+        %tmp.288 = getm $.Toybox.Time;
+        symbol [ FORMAT_MEDIUM %tmp.289 146 48 61 ];
+        %tmp.289 = getv %tmp.288 :FORMAT_MEDIUM;
+        %tmp.290 = invoke %tmp.283 %tmp.284(%tmp.287, %tmp.289);
+        lputv %g.19 %tmp.290;
+        symbol [ g %g.19 146 12 13 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 147 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_91_26_166_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_91_26_166_4_stop" ]
+        %dateStr.20 = local;
+        symbol [ dateStr %dateStr.20 147 12 19 ];
+        %tmp.291 = "";
+        %tmp.292 = lgetv %g.19;
+        symbol [ g %tmp.292 147 27 28 ];
+        symbol [ day_of_week %tmp.293 147 29 40 ];
+        %tmp.293 = getv %tmp.292 :day_of_week;
+        %tmp.294 = add %tmp.291 %tmp.293;
+        %tmp.295 = " ";
+        %tmp.296 = add %tmp.294 %tmp.295;
+        %tmp.297 = lgetv %g.19;
+        symbol [ g %tmp.297 147 49 50 ];
+        symbol [ day %tmp.298 147 51 54 ];
+        %tmp.298 = getv %tmp.297 :day;
+        %tmp.299 = add %tmp.296 %tmp.298;
+        %tmp.300 = " ";
+        %tmp.301 = add %tmp.299 %tmp.300;
+        %tmp.302 = lgetv %g.19;
+        symbol [ g %tmp.302 147 63 64 ];
+        symbol [ month %tmp.303 147 65 70 ];
+        %tmp.303 = getv %tmp.302 :month;
+        %tmp.304 = add %tmp.301 %tmp.303;
+        lputv %dateStr.20 %tmp.304;
+        symbol [ dateStr %dateStr.20 147 12 19 ];
 [ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 148 8 ]
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_148_8_150_8_if_stmt:
-        symbol [ gModel %tmp.380 148 12 18 ];
-        %tmp.380 = getv ? :gModel;
-        symbol [ toast %tmp.381 148 19 24 ];
-        %tmp.381 = getv %tmp.380 :toast;
-        %tmp.382 = null;
-        %tmp.383 = ne %tmp.381 %tmp.382;
-        bf %tmp.383 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_148_8_150_8_if_end;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_148_8_150_8_if_true:
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_148_34_150_8_start:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 149 12 ]
-        symbol [ ChannelView %tmp.385 149 12 23 ];
-        %tmp.385 = getv ? :ChannelView;
-        symbol [ drawToastStatic %tmp.386 149 24 39 ];
-        %tmp.386 = getv function %tmp.385 :drawToastStatic;
-        %tmp.387 = lgetv %dc;
-        symbol [ dc %tmp.387 149 40 42 ];
-        symbol [ gModel %tmp.389 149 44 50 ];
-        %tmp.389 = getv ? :gModel;
-        symbol [ toast %tmp.390 149 51 56 ];
-        %tmp.390 = getv %tmp.389 :toast;
-        invoke %tmp.385 %tmp.386(%tmp.387, %tmp.390);
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_148_34_150_8_stop:
-        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_148_8_150_8_if_end;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_148_8_150_8_if_end:
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_80_26_151_4_stop:
+        %tmp.305 = lgetv %dc;
+        symbol [ dc %tmp.305 148 8 10 ];
+        symbol [ drawText %tmp.306 148 11 19 ];
+        %tmp.306 = getv function %tmp.305 :drawText;
+        symbol [ Draw %tmp.308 148 20 24 ];
+        %tmp.308 = getv ? :Draw;
+        symbol [ CX %tmp.309 148 25 27 ];
+        %tmp.309 = getv %tmp.308 :CX;
+        symbol [ DATE_CY %tmp.311 148 29 36 ];
+        %tmp.311 = getv ? :DATE_CY;
+        symbol [ LINE_FONT %tmp.313 148 38 47 ];
+        %tmp.313 = getv ? :LINE_FONT;
+        %tmp.314 = lgetv %dateStr.20;
+        symbol [ dateStr %tmp.314 148 49 56 ];
+        symbol [ MID %tmp.316 148 58 61 ];
+        %tmp.316 = getv ? :MID;
+        invoke %tmp.305 %tmp.306(%tmp.309, %tmp.311, %tmp.313, %tmp.314, %tmp.316);
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 150 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_91_26_166_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_91_26_166_4_stop" ]
+        %label.21 = local;
+        symbol [ label %label.21 150 12 17 ];
+        %tmp.317 = lgetv %tl.2;
+        symbol [ tl %tmp.317 150 20 22 ];
+        symbol [ _sel %tmp.319 150 23 27 ];
+        %tmp.319 = getv ? :_sel;
+        %tmp.320 = agetv %tmp.317 %tmp.319;
+        symbol [ get %tmp.321 150 29 32 ];
+        %tmp.321 = getv function %tmp.320 :get;
+        %tmp.323 = const :label;
+        symbol [ label %tmp.323 150 34 39 const ];
+        %tmp.324 = invoke %tmp.320 %tmp.321(%tmp.323);
+        lputv %label.21 %tmp.324;
+        symbol [ label %label.21 150 12 17 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 151 8 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_151_8_156_8_if_stmt:
+        symbol [ _sel %tmp.326 151 12 16 ];
+        %tmp.326 = getv ? :_sel;
+        %tmp.327 = 0;
+        %tmp.328 = eq %tmp.326 %tmp.327;
+        bf %tmp.328 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_151_8_156_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_151_8_156_8_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_151_23_156_8_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 152 12 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_151_23_156_8_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_151_23_156_8_stop" ]
+        %unread.22 = local;
+        symbol [ unread %unread.22 152 16 22 ];
+        symbol [ gModel %tmp.330 152 25 31 ];
+        %tmp.330 = getv ? :gModel;
+        symbol [ totalUnread %tmp.331 152 32 43 ];
+        %tmp.331 = getv function %tmp.330 :totalUnread;
+        %tmp.332 = invoke %tmp.330 %tmp.331();
+        lputv %unread.22 %tmp.332;
+        symbol [ unread %unread.22 152 16 22 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 153 12 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_153_12_155_12_if_stmt:
+        %tmp.333 = lgetv %unread.22;
+        symbol [ unread %tmp.333 153 16 22 ];
+        %tmp.334 = 0;
+        %tmp.335 = gt %tmp.333 %tmp.334;
+        bf %tmp.335 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_153_12_155_12_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_153_12_155_12_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_153_28_155_12_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 154 16 ]
+        %tmp.336 = lgetv %label.21;
+        symbol [ label %tmp.336 154 24 29 ];
+        %tmp.337 = "  ";
+        %tmp.338 = add %tmp.336 %tmp.337;
+        %tmp.339 = lgetv %unread.22;
+        symbol [ unread %tmp.339 154 39 45 ];
+        %tmp.340 = add %tmp.338 %tmp.339;
+        lputv %label.21 %tmp.340;
+        symbol [ label %label.21 154 16 21 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_153_28_155_12_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_153_12_155_12_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_153_12_155_12_if_end:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_151_23_156_8_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_151_8_156_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_151_8_156_8_if_end:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 157 8 ]
+        %tmp.341 = lgetv %dc;
+        symbol [ dc %tmp.341 157 8 10 ];
+        symbol [ setColor %tmp.342 157 11 19 ];
+        %tmp.342 = getv function %tmp.341 :setColor;
+        %tmp.343 = lgetv %tl.2;
+        symbol [ tl %tmp.343 157 20 22 ];
+        symbol [ _sel %tmp.345 157 23 27 ];
+        %tmp.345 = getv ? :_sel;
+        %tmp.346 = agetv %tmp.343 %tmp.345;
+        symbol [ get %tmp.347 157 29 32 ];
+        %tmp.347 = getv function %tmp.346 :get;
+        %tmp.349 = const :color;
+        symbol [ color %tmp.349 157 34 39 const ];
+        %tmp.350 = invoke %tmp.346 %tmp.347(%tmp.349);
+        symbol [ Graphics %tmp.351 157 42 50 ];
+        %tmp.351 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.352 157 51 68 ];
+        %tmp.352 = getv %tmp.351 :COLOR_TRANSPARENT;
+        invoke %tmp.341 %tmp.342(%tmp.350, %tmp.352);
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 158 8 ]
+        %tmp.353 = lgetv %dc;
+        symbol [ dc %tmp.353 158 8 10 ];
+        symbol [ drawText %tmp.354 158 11 19 ];
+        %tmp.354 = getv function %tmp.353 :drawText;
+        symbol [ Draw %tmp.356 158 20 24 ];
+        %tmp.356 = getv ? :Draw;
+        symbol [ CX %tmp.357 158 25 27 ];
+        %tmp.357 = getv %tmp.356 :CX;
+        symbol [ SEL_CY %tmp.359 158 29 35 ];
+        %tmp.359 = getv ? :SEL_CY;
+        symbol [ LINE_FONT %tmp.361 158 37 46 ];
+        %tmp.361 = getv ? :LINE_FONT;
+        %tmp.362 = lgetv %label.21;
+        symbol [ label %tmp.362 158 48 53 ];
+        symbol [ MID %tmp.364 158 55 58 ];
+        %tmp.364 = getv ? :MID;
+        invoke %tmp.353 %tmp.354(%tmp.357, %tmp.359, %tmp.361, %tmp.362, %tmp.364);
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 160 8 ]
+        %tmp.365 = lgetv %dc;
+        symbol [ dc %tmp.365 160 8 10 ];
+        symbol [ setColor %tmp.366 160 11 19 ];
+        %tmp.366 = getv function %tmp.365 :setColor;
+        symbol [ Graphics %tmp.367 160 20 28 ];
+        %tmp.367 = getm $.Toybox.Graphics;
+        symbol [ COLOR_LT_GRAY %tmp.368 160 29 42 ];
+        %tmp.368 = getv %tmp.367 :COLOR_LT_GRAY;
+        symbol [ Graphics %tmp.369 160 44 52 ];
+        %tmp.369 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.370 160 53 70 ];
+        %tmp.370 = getv %tmp.369 :COLOR_TRANSPARENT;
+        invoke %tmp.365 %tmp.366(%tmp.368, %tmp.370);
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 161 8 ]
+        %tmp.371 = lgetv %dc;
+        symbol [ dc %tmp.371 161 8 10 ];
+        symbol [ drawText %tmp.372 161 11 19 ];
+        %tmp.372 = getv function %tmp.371 :drawText;
+        symbol [ Draw %tmp.374 161 20 24 ];
+        %tmp.374 = getv ? :Draw;
+        symbol [ CX %tmp.375 161 25 27 ];
+        %tmp.375 = getv %tmp.374 :CX;
+        symbol [ STATUS_CY %tmp.377 161 29 38 ];
+        %tmp.377 = getv ? :STATUS_CY;
+        symbol [ Draw %tmp.379 161 40 44 ];
+        %tmp.379 = getv ? :Draw;
+        symbol [ FONT %tmp.380 161 45 49 ];
+        %tmp.380 = getv %tmp.379 :FONT;
+        symbol [ Draw %tmp.382 161 51 55 ];
+        %tmp.382 = getv ? :Draw;
+        symbol [ fitTo %tmp.383 161 56 61 ];
+        %tmp.383 = getv function %tmp.382 :fitTo;
+        %tmp.384 = lgetv %dc;
+        symbol [ dc %tmp.384 161 62 64 ];
+        symbol [ gModel %tmp.386 161 66 72 ];
+        %tmp.386 = getv ? :gModel;
+        symbol [ status %tmp.387 161 73 79 ];
+        %tmp.387 = getv %tmp.386 :status;
+        %tmp.388 = 120;
+        %tmp.389 = invoke %tmp.382 %tmp.383(%tmp.384, %tmp.387, %tmp.388);
+        symbol [ MID %tmp.391 161 87 90 ];
+        %tmp.391 = getv ? :MID;
+        invoke %tmp.371 %tmp.372(%tmp.375, %tmp.377, %tmp.380, %tmp.389, %tmp.391);
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 163 8 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_163_8_165_8_if_stmt:
+        symbol [ gModel %tmp.393 163 12 18 ];
+        %tmp.393 = getv ? :gModel;
+        symbol [ toast %tmp.394 163 19 24 ];
+        %tmp.394 = getv %tmp.393 :toast;
+        %tmp.395 = null;
+        %tmp.396 = ne %tmp.394 %tmp.395;
+        bf %tmp.396 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_163_8_165_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_163_8_165_8_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_163_34_165_8_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 164 12 ]
+        symbol [ ChannelView %tmp.398 164 12 23 ];
+        %tmp.398 = getv ? :ChannelView;
+        symbol [ drawToastStatic %tmp.399 164 24 39 ];
+        %tmp.399 = getv function %tmp.398 :drawToastStatic;
+        %tmp.400 = lgetv %dc;
+        symbol [ dc %tmp.400 164 40 42 ];
+        symbol [ gModel %tmp.402 164 44 50 ];
+        %tmp.402 = getv ? :gModel;
+        symbol [ toast %tmp.403 164 51 56 ];
+        %tmp.403 = getv %tmp.402 :toast;
+        invoke %tmp.398 %tmp.399(%tmp.400, %tmp.403);
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_163_34_165_8_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_163_8_165_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_163_8_165_8_if_end:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_91_26_166_4_stop:
     }
-    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 153; @symbol_functiondef = [move,153,13,17]; @symbol_param<0> = [d,153,18,19]; ]
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 168; @symbol_functiondef = [move,168,13,17]; @symbol_param<0> = [d,168,18,19]; ]
     function move(d) {
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_153_21_156_4_start:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 154 8 ]
-        symbol [ _sel %tmp.2 154 16 20 ];
-        %tmp.2 = getv ? :_sel;
-        %tmp.3 = lgetv %d;
-        symbol [ d %tmp.3 154 23 24 ];
-        %tmp.4 = add %tmp.2 %tmp.3;
-        symbol [ _tiles %tmp.6 154 27 33 ];
-        %tmp.6 = getv ? :_tiles;
-        symbol [ size %tmp.7 154 34 38 ];
-        %tmp.7 = getv function %tmp.6 :size;
-        %tmp.8 = invoke %tmp.6 %tmp.7();
-        %tmp.9 = add %tmp.4 %tmp.8;
-        symbol [ _tiles %tmp.11 154 44 50 ];
-        %tmp.11 = getv ? :_tiles;
-        symbol [ size %tmp.12 154 51 55 ];
-        %tmp.12 = getv function %tmp.11 :size;
-        %tmp.13 = invoke %tmp.11 %tmp.12();
-        %tmp.14 = mod %tmp.9 %tmp.13;
-        symbol [ _sel ? 154 8 12 ];
-        putv self :_sel %tmp.14;
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 155 8 ]
-        symbol [ WatchUi %tmp.15 155 8 15 ];
-        %tmp.15 = getm $.Toybox.WatchUi;
-        symbol [ requestUpdate %tmp.16 155 16 29 ];
-        %tmp.16 = getv function %tmp.15 :requestUpdate;
-        invoke %tmp.15 %tmp.16();
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_153_21_156_4_stop:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_168_21_172_4_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 169 8 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_168_21_172_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_168_21_172_4_stop" ]
+        %n.1 = local;
+        symbol [ n %n.1 169 12 13 ];
+        %tmp.1 = self;
+        symbol [ tiles %tmp.2 169 16 21 ];
+        %tmp.2 = getv function %tmp.1 :tiles;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        symbol [ size %tmp.4 169 24 28 ];
+        %tmp.4 = getv function %tmp.3 :size;
+        %tmp.5 = invoke %tmp.3 %tmp.4();
+        lputv %n.1 %tmp.5;
+        symbol [ n %n.1 169 12 13 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 170 8 ]
+        symbol [ _sel %tmp.7 170 16 20 ];
+        %tmp.7 = getv ? :_sel;
+        %tmp.8 = lgetv %d;
+        symbol [ d %tmp.8 170 23 24 ];
+        %tmp.9 = add %tmp.7 %tmp.8;
+        %tmp.10 = lgetv %n.1;
+        symbol [ n %tmp.10 170 27 28 ];
+        %tmp.11 = add %tmp.9 %tmp.10;
+        %tmp.12 = lgetv %n.1;
+        symbol [ n %tmp.12 170 32 33 ];
+        %tmp.13 = mod %tmp.11 %tmp.12;
+        symbol [ _sel ? 170 8 12 ];
+        putv self :_sel %tmp.13;
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 171 8 ]
+        symbol [ WatchUi %tmp.14 171 8 15 ];
+        %tmp.14 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.15 171 16 29 ];
+        %tmp.15 = getv function %tmp.14 :requestUpdate;
+        invoke %tmp.14 %tmp.15();
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_168_21_172_4_stop:
     }
-    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 158; @symbol_functiondef = [open,158,13,17]; ]
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 174; @symbol_functiondef = [open,174,13,17]; ]
     function open() {
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_158_20_175_4_start:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 159 8 ]
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_159_8_174_8_if_stmt:
-        symbol [ _sel %tmp.2 159 12 16 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_174_20_194_4_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 175 8 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_175_8_193_8_if_stmt:
+        symbol [ _sel %tmp.2 175 12 16 ];
         %tmp.2 = getv ? :_sel;
         %tmp.3 = 0;
         %tmp.4 = eq %tmp.2 %tmp.3;
-        bf %tmp.4 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_159_8_174_8_if_false;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_159_8_174_8_if_true:
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_159_23_162_8_start:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 160 12 ]
-        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_159_23_162_8_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_159_23_162_8_stop" ]
+        bf %tmp.4 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_175_8_193_8_if_false;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_175_8_193_8_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_175_23_178_8_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 176 12 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_175_23_178_8_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_175_23_178_8_stop" ]
         %p.1 = local;
-        symbol [ p %p.1 160 16 17 ];
-        symbol [ PickerView %tmp.8 160 24 34 ];
+        symbol [ p %p.1 176 16 17 ];
+        symbol [ PickerView %tmp.8 176 24 34 ];
         %tmp.8 = getv ? :PickerView;
         %tmp.5 = newc %tmp.8 ();
         lputv %p.1 %tmp.5;
-        symbol [ p %p.1 160 16 17 ];
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 161 12 ]
-        symbol [ WatchUi %tmp.9 161 12 19 ];
+        symbol [ p %p.1 176 16 17 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 177 12 ]
+        symbol [ WatchUi %tmp.9 177 12 19 ];
         %tmp.9 = getm $.Toybox.WatchUi;
-        symbol [ pushView %tmp.10 161 20 28 ];
+        symbol [ pushView %tmp.10 177 20 28 ];
         %tmp.10 = getv function %tmp.9 :pushView;
         %tmp.11 = lgetv %p.1;
-        symbol [ p %tmp.11 161 29 30 ];
-        symbol [ PickerDelegate %tmp.15 161 36 50 ];
+        symbol [ p %tmp.11 177 29 30 ];
+        symbol [ PickerDelegate %tmp.15 177 36 50 ];
         %tmp.15 = getv ? :PickerDelegate;
         %tmp.16 = lgetv %p.1;
-        symbol [ p %tmp.16 161 51 52 ];
+        symbol [ p %tmp.16 177 51 52 ];
         %tmp.12 = newc %tmp.15 (%tmp.16);
-        symbol [ WatchUi %tmp.17 161 55 62 ];
+        symbol [ WatchUi %tmp.17 177 55 62 ];
         %tmp.17 = getm $.Toybox.WatchUi;
-        symbol [ SLIDE_LEFT %tmp.18 161 63 73 ];
+        symbol [ SLIDE_LEFT %tmp.18 177 63 73 ];
         %tmp.18 = getv %tmp.17 :SLIDE_LEFT;
         invoke %tmp.9 %tmp.10(%tmp.11, %tmp.12, %tmp.18);
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_159_23_162_8_stop:
-        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_159_8_174_8_if_end;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_159_8_174_8_if_false:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 162 15 ]
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_162_15_174_8_if_stmt:
-        symbol [ _sel %tmp.20 162 19 23 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_175_23_178_8_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_175_8_193_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_175_8_193_8_if_false:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 178 15 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_178_15_193_8_if_stmt:
+        symbol [ _sel %tmp.20 178 19 23 ];
         %tmp.20 = getv ? :_sel;
         %tmp.21 = 1;
         %tmp.22 = eq %tmp.20 %tmp.21;
-        bf %tmp.22 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_162_15_174_8_if_false;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_162_15_174_8_if_true:
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_162_30_165_8_start:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 163 12 ]
-        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_162_30_165_8_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_162_30_165_8_stop" ]
+        bf %tmp.22 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_178_15_193_8_if_false;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_178_15_193_8_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_178_30_181_8_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 179 12 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_178_30_181_8_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_178_30_181_8_stop" ]
         %sv.2 = local;
-        symbol [ sv %sv.2 163 16 18 ];
-        symbol [ SettingsView %tmp.26 163 25 37 ];
+        symbol [ sv %sv.2 179 16 18 ];
+        symbol [ SettingsView %tmp.26 179 25 37 ];
         %tmp.26 = getv ? :SettingsView;
         %tmp.23 = newc %tmp.26 ();
         lputv %sv.2 %tmp.23;
-        symbol [ sv %sv.2 163 16 18 ];
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 164 12 ]
-        symbol [ WatchUi %tmp.27 164 12 19 ];
+        symbol [ sv %sv.2 179 16 18 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 180 12 ]
+        symbol [ WatchUi %tmp.27 180 12 19 ];
         %tmp.27 = getm $.Toybox.WatchUi;
-        symbol [ pushView %tmp.28 164 20 28 ];
+        symbol [ pushView %tmp.28 180 20 28 ];
         %tmp.28 = getv function %tmp.27 :pushView;
         %tmp.29 = lgetv %sv.2;
-        symbol [ sv %tmp.29 164 29 31 ];
-        symbol [ SettingsDelegate %tmp.33 164 37 53 ];
+        symbol [ sv %tmp.29 180 29 31 ];
+        symbol [ SettingsDelegate %tmp.33 180 37 53 ];
         %tmp.33 = getv ? :SettingsDelegate;
         %tmp.34 = lgetv %sv.2;
-        symbol [ sv %tmp.34 164 54 56 ];
+        symbol [ sv %tmp.34 180 54 56 ];
         %tmp.30 = newc %tmp.33 (%tmp.34);
-        symbol [ WatchUi %tmp.35 164 59 66 ];
+        symbol [ WatchUi %tmp.35 180 59 66 ];
         %tmp.35 = getm $.Toybox.WatchUi;
-        symbol [ SLIDE_LEFT %tmp.36 164 67 77 ];
+        symbol [ SLIDE_LEFT %tmp.36 180 67 77 ];
         %tmp.36 = getv %tmp.35 :SLIDE_LEFT;
         invoke %tmp.27 %tmp.28(%tmp.29, %tmp.30, %tmp.36);
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_162_30_165_8_stop:
-        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_162_15_174_8_if_end;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_162_15_174_8_if_false:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 165 15 ]
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_165_15_174_8_if_stmt:
-        symbol [ _sel %tmp.38 165 19 23 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_178_30_181_8_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_178_15_193_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_178_15_193_8_if_false:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 181 15 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_181_15_193_8_if_stmt:
+        symbol [ _sel %tmp.38 181 19 23 ];
         %tmp.38 = getv ? :_sel;
         %tmp.39 = 2;
         %tmp.40 = eq %tmp.38 %tmp.39;
-        bf %tmp.40 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_165_15_174_8_if_false;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_165_15_174_8_if_true:
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_165_30_168_8_start:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 166 12 ]
-        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_165_30_168_8_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_165_30_168_8_stop" ]
+        bf %tmp.40 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_181_15_193_8_if_false;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_181_15_193_8_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_181_30_184_8_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 182 12 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_181_30_184_8_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_181_30_184_8_stop" ]
         %dv.3 = local;
-        symbol [ dv %dv.3 166 16 18 ];
-        symbol [ DiscoverView %tmp.44 166 25 37 ];
+        symbol [ dv %dv.3 182 16 18 ];
+        symbol [ DiscoverView %tmp.44 182 25 37 ];
         %tmp.44 = getv ? :DiscoverView;
         %tmp.41 = newc %tmp.44 ();
         lputv %dv.3 %tmp.41;
-        symbol [ dv %dv.3 166 16 18 ];
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 167 12 ]
-        symbol [ WatchUi %tmp.45 167 12 19 ];
+        symbol [ dv %dv.3 182 16 18 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 183 12 ]
+        symbol [ WatchUi %tmp.45 183 12 19 ];
         %tmp.45 = getm $.Toybox.WatchUi;
-        symbol [ pushView %tmp.46 167 20 28 ];
+        symbol [ pushView %tmp.46 183 20 28 ];
         %tmp.46 = getv function %tmp.45 :pushView;
         %tmp.47 = lgetv %dv.3;
-        symbol [ dv %tmp.47 167 29 31 ];
-        symbol [ DiscoverDelegate %tmp.51 167 37 53 ];
+        symbol [ dv %tmp.47 183 29 31 ];
+        symbol [ DiscoverDelegate %tmp.51 183 37 53 ];
         %tmp.51 = getv ? :DiscoverDelegate;
         %tmp.52 = lgetv %dv.3;
-        symbol [ dv %tmp.52 167 54 56 ];
+        symbol [ dv %tmp.52 183 54 56 ];
         %tmp.48 = newc %tmp.51 (%tmp.52);
-        symbol [ WatchUi %tmp.53 167 59 66 ];
+        symbol [ WatchUi %tmp.53 183 59 66 ];
         %tmp.53 = getm $.Toybox.WatchUi;
-        symbol [ SLIDE_LEFT %tmp.54 167 67 77 ];
+        symbol [ SLIDE_LEFT %tmp.54 183 67 77 ];
         %tmp.54 = getv %tmp.53 :SLIDE_LEFT;
         invoke %tmp.45 %tmp.46(%tmp.47, %tmp.48, %tmp.54);
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_165_30_168_8_stop:
-        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_165_15_174_8_if_end;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_165_15_174_8_if_false:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 168 15 ]
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_168_15_174_8_if_stmt:
-        symbol [ _sel %tmp.56 168 19 23 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_181_30_184_8_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_181_15_193_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_181_15_193_8_if_false:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 184 15 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_184_15_193_8_if_stmt:
+        symbol [ _sel %tmp.56 184 19 23 ];
         %tmp.56 = getv ? :_sel;
         %tmp.57 = 3;
         %tmp.58 = eq %tmp.56 %tmp.57;
-        bf %tmp.58 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_168_15_174_8_if_else_false;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_168_15_174_8_if_true:
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_168_30_171_8_start:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 169 12 ]
-        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_168_30_171_8_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_168_30_171_8_stop" ]
+        bf %tmp.58 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_184_15_193_8_if_false;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_184_15_193_8_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_184_30_187_8_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 185 12 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_184_30_187_8_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_184_30_187_8_stop" ]
         %tv.4 = local;
-        symbol [ tv %tv.4 169 16 18 ];
-        symbol [ TraceView %tmp.62 169 25 34 ];
+        symbol [ tv %tv.4 185 16 18 ];
+        symbol [ TraceView %tmp.62 185 25 34 ];
         %tmp.62 = getv ? :TraceView;
         %tmp.59 = newc %tmp.62 ();
         lputv %tv.4 %tmp.59;
-        symbol [ tv %tv.4 169 16 18 ];
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 170 12 ]
-        symbol [ WatchUi %tmp.63 170 12 19 ];
+        symbol [ tv %tv.4 185 16 18 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 186 12 ]
+        symbol [ WatchUi %tmp.63 186 12 19 ];
         %tmp.63 = getm $.Toybox.WatchUi;
-        symbol [ pushView %tmp.64 170 20 28 ];
+        symbol [ pushView %tmp.64 186 20 28 ];
         %tmp.64 = getv function %tmp.63 :pushView;
         %tmp.65 = lgetv %tv.4;
-        symbol [ tv %tmp.65 170 29 31 ];
-        symbol [ TraceDelegate %tmp.69 170 37 50 ];
+        symbol [ tv %tmp.65 186 29 31 ];
+        symbol [ TraceDelegate %tmp.69 186 37 50 ];
         %tmp.69 = getv ? :TraceDelegate;
         %tmp.70 = lgetv %tv.4;
-        symbol [ tv %tmp.70 170 51 53 ];
+        symbol [ tv %tmp.70 186 51 53 ];
         %tmp.66 = newc %tmp.69 (%tmp.70);
-        symbol [ WatchUi %tmp.71 170 56 63 ];
+        symbol [ WatchUi %tmp.71 186 56 63 ];
         %tmp.71 = getm $.Toybox.WatchUi;
-        symbol [ SLIDE_LEFT %tmp.72 170 64 74 ];
+        symbol [ SLIDE_LEFT %tmp.72 186 64 74 ];
         %tmp.72 = getv %tmp.71 :SLIDE_LEFT;
         invoke %tmp.63 %tmp.64(%tmp.65, %tmp.66, %tmp.72);
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_168_30_171_8_stop:
-        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_168_15_174_8_if_end;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_168_15_174_8_if_else_false:
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_171_15_174_8_start:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 172 12 ]
-        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_171_15_174_8_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_171_15_174_8_stop" ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_184_30_187_8_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_184_15_193_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_184_15_193_8_if_false:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 187 15 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_187_15_193_8_if_stmt:
+        symbol [ _sel %tmp.74 187 19 23 ];
+        %tmp.74 = getv ? :_sel;
+        %tmp.75 = 4;
+        %tmp.76 = eq %tmp.74 %tmp.75;
+        bf %tmp.76 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_187_15_193_8_if_false;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_187_15_193_8_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_187_30_190_8_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 188 12 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_187_30_190_8_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_187_30_190_8_stop" ]
         %fv.5 = local;
-        symbol [ fv %fv.5 172 16 18 ];
-        symbol [ FavouritesView %tmp.76 172 25 39 ];
-        %tmp.76 = getv ? :FavouritesView;
-        %tmp.73 = newc %tmp.76 ();
-        lputv %fv.5 %tmp.73;
-        symbol [ fv %fv.5 172 16 18 ];
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 173 12 ]
-        symbol [ WatchUi %tmp.77 173 12 19 ];
-        %tmp.77 = getm $.Toybox.WatchUi;
-        symbol [ pushView %tmp.78 173 20 28 ];
-        %tmp.78 = getv function %tmp.77 :pushView;
-        %tmp.79 = lgetv %fv.5;
-        symbol [ fv %tmp.79 173 29 31 ];
-        symbol [ FavouritesDelegate %tmp.83 173 37 55 ];
-        %tmp.83 = getv ? :FavouritesDelegate;
-        %tmp.84 = lgetv %fv.5;
-        symbol [ fv %tmp.84 173 56 58 ];
-        %tmp.80 = newc %tmp.83 (%tmp.84);
-        symbol [ WatchUi %tmp.85 173 61 68 ];
-        %tmp.85 = getm $.Toybox.WatchUi;
-        symbol [ SLIDE_LEFT %tmp.86 173 69 79 ];
-        %tmp.86 = getv %tmp.85 :SLIDE_LEFT;
-        invoke %tmp.77 %tmp.78(%tmp.79, %tmp.80, %tmp.86);
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_171_15_174_8_stop:
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_168_15_174_8_if_end:
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_165_15_174_8_if_end:
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_162_15_174_8_if_end:
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_159_8_174_8_if_end:
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_158_20_175_4_stop:
+        symbol [ fv %fv.5 188 16 18 ];
+        symbol [ FavouritesView %tmp.80 188 25 39 ];
+        %tmp.80 = getv ? :FavouritesView;
+        %tmp.77 = newc %tmp.80 ();
+        lputv %fv.5 %tmp.77;
+        symbol [ fv %fv.5 188 16 18 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 189 12 ]
+        symbol [ WatchUi %tmp.81 189 12 19 ];
+        %tmp.81 = getm $.Toybox.WatchUi;
+        symbol [ pushView %tmp.82 189 20 28 ];
+        %tmp.82 = getv function %tmp.81 :pushView;
+        %tmp.83 = lgetv %fv.5;
+        symbol [ fv %tmp.83 189 29 31 ];
+        symbol [ FavouritesDelegate %tmp.87 189 37 55 ];
+        %tmp.87 = getv ? :FavouritesDelegate;
+        %tmp.88 = lgetv %fv.5;
+        symbol [ fv %tmp.88 189 56 58 ];
+        %tmp.84 = newc %tmp.87 (%tmp.88);
+        symbol [ WatchUi %tmp.89 189 61 68 ];
+        %tmp.89 = getm $.Toybox.WatchUi;
+        symbol [ SLIDE_LEFT %tmp.90 189 69 79 ];
+        %tmp.90 = getv %tmp.89 :SLIDE_LEFT;
+        invoke %tmp.81 %tmp.82(%tmp.83, %tmp.84, %tmp.90);
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_187_30_190_8_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_187_15_193_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_187_15_193_8_if_false:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 190 15 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_190_15_193_8_if_stmt:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_190_19_190_39_begin:
+        symbol [ _sel %tmp.92 190 19 23 ];
+        %tmp.92 = getv ? :_sel;
+        %tmp.93 = 5;
+        %tmp.94 = eq %tmp.92 %tmp.93;
+        bf %tmp.94 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_190_15_193_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_190_32_190_39_true:
+        symbol [ gModel %tmp.96 190 32 38 ];
+        %tmp.96 = getv ? :gModel;
+        symbol [ lgAvailable %tmp.97 190 39 50 ];
+        %tmp.97 = getv %tmp.96 :lgAvailable;
+        push %tmp.97;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_190_32_190_39_end:
+        %tmp.98 = phi [%tmp.94 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_190_19_190_39_begin] [%tmp.97 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_190_32_190_39_true] [%tmp.98 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_190_32_190_39_end];
+        bf %tmp.98 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_190_15_193_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_190_15_193_8_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_190_52_193_8_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 191 12 ]
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_190_52_193_8_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_190_52_193_8_stop" ]
+        %lv.6 = local;
+        symbol [ lv %lv.6 191 16 18 ];
+        symbol [ LgTankView %tmp.102 191 25 35 ];
+        %tmp.102 = getv ? :LgTankView;
+        %tmp.99 = newc %tmp.102 ();
+        lputv %lv.6 %tmp.99;
+        symbol [ lv %lv.6 191 16 18 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 192 12 ]
+        symbol [ WatchUi %tmp.103 192 12 19 ];
+        %tmp.103 = getm $.Toybox.WatchUi;
+        symbol [ pushView %tmp.104 192 20 28 ];
+        %tmp.104 = getv function %tmp.103 :pushView;
+        %tmp.105 = lgetv %lv.6;
+        symbol [ lv %tmp.105 192 29 31 ];
+        symbol [ LgTankDelegate %tmp.109 192 37 51 ];
+        %tmp.109 = getv ? :LgTankDelegate;
+        %tmp.110 = lgetv %lv.6;
+        symbol [ lv %tmp.110 192 52 54 ];
+        %tmp.106 = newc %tmp.109 (%tmp.110);
+        symbol [ WatchUi %tmp.111 192 57 64 ];
+        %tmp.111 = getm $.Toybox.WatchUi;
+        symbol [ SLIDE_LEFT %tmp.112 192 65 75 ];
+        %tmp.112 = getv %tmp.111 :SLIDE_LEFT;
+        invoke %tmp.103 %tmp.104(%tmp.105, %tmp.106, %tmp.112);
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_190_52_193_8_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_190_15_193_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_190_15_193_8_if_end:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_187_15_193_8_if_end:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_184_15_193_8_if_end:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_181_15_193_8_if_end:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_178_15_193_8_if_end:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_175_8_193_8_if_end:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_174_20_194_4_stop:
     }
 }
-[ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 178; @symbol_classdef = [HomeDelegate,178,6,18]; @symbol_extends<0> = [WatchUi,178,27,34]; @symbol_extends<1> = [BehaviorDelegate,178,35,51]; ]
+[ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 197; @symbol_classdef = [HomeDelegate,197,6,18]; @symbol_extends<0> = [WatchUi,197,27,34]; @symbol_extends<1> = [BehaviorDelegate,197,35,51]; ]
 class HomeDelegate extends WatchUi.BehaviorDelegate {
-    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 178; ]
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 197; ]
     <init> {
     }
-    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 178; ]
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 197; ]
     static
     <init> {
     }
-    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 179; @position = 8; @symbol_vardef = [_v,179,8,10]; ]
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 198; @position = 8; @symbol_vardef = [_v,198,8,10]; ]
     var _v;
-    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 181; @symbol_functiondef = [initialize,181,13,23]; @symbol_param<0> = [v,181,24,25]; ]
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 200; @symbol_functiondef = [initialize,200,13,23]; @symbol_param<0> = [v,200,24,25]; ]
     function initialize(v) as Void {
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_181_27_184_4_start:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 182 8 ]
-        symbol [ BehaviorDelegate %tmp.2 182 8 24 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_200_27_203_4_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 201 8 ]
+        symbol [ BehaviorDelegate %tmp.2 201 8 24 ];
         %tmp.2 = getv ? :BehaviorDelegate;
-        symbol [ initialize %tmp.3 182 25 35 ];
+        symbol [ initialize %tmp.3 201 25 35 ];
         %tmp.3 = getv function %tmp.2 :initialize;
         invoke %tmp.2 %tmp.3();
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 183 8 ]
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 202 8 ]
         %tmp.4 = lgetv %v;
-        symbol [ v %tmp.4 183 13 14 ];
-        symbol [ _v ? 183 8 10 ];
+        symbol [ v %tmp.4 202 13 14 ];
+        symbol [ _v ? 202 8 10 ];
         putv self :_v %tmp.4;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_181_27_184_4_stop:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_200_27_203_4_stop:
     }
-    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 186; @symbol_functiondef = [onNextPage,186,13,23]; ]
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 205; @symbol_functiondef = [onNextPage,205,13,23]; ]
     function onNextPage() {
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_186_26_186_53_start:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 186 28 ]
-        symbol [ _v %tmp.2 186 28 30 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_205_26_205_53_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 205 28 ]
+        symbol [ _v %tmp.2 205 28 30 ];
         %tmp.2 = getv ? :_v;
-        symbol [ move %tmp.3 186 31 35 ];
+        symbol [ move %tmp.3 205 31 35 ];
         %tmp.3 = getv function %tmp.2 :move;
         %tmp.4 = 1;
         invoke %tmp.2 %tmp.3(%tmp.4);
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 186 40 ]
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 205 40 ]
         %tmp.5 = true;
         ret %tmp.5;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_186_26_186_53_stop:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_205_26_205_53_stop:
     }
-    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 187; @symbol_functiondef = [onPreviousPage,187,13,27]; ]
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 206; @symbol_functiondef = [onPreviousPage,206,13,27]; ]
     function onPreviousPage() {
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_187_30_187_58_start:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 187 32 ]
-        symbol [ _v %tmp.2 187 32 34 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_206_30_206_58_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 206 32 ]
+        symbol [ _v %tmp.2 206 32 34 ];
         %tmp.2 = getv ? :_v;
-        symbol [ move %tmp.3 187 35 39 ];
+        symbol [ move %tmp.3 206 35 39 ];
         %tmp.3 = getv function %tmp.2 :move;
         %tmp.4 = -1;
         invoke %tmp.2 %tmp.3(%tmp.4);
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 187 45 ]
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 206 45 ]
         %tmp.5 = true;
         ret %tmp.5;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_187_30_187_58_stop:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_206_30_206_58_stop:
     }
-    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 189; @symbol_functiondef = [onKey,189,13,18]; @symbol_param<0> = [evt,189,19,22]; ]
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 208; @symbol_functiondef = [onKey,208,13,18]; @symbol_param<0> = [evt,208,19,22]; ]
     function onKey(evt) {
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_189_24_195_4_start:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 190 8 ]
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_190_8_193_8_if_stmt:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_208_24_214_4_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 209 8 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_209_8_212_8_if_stmt:
         %tmp.1 = lgetv %evt;
-        symbol [ evt %tmp.1 190 12 15 ];
-        symbol [ getKey %tmp.2 190 16 22 ];
+        symbol [ evt %tmp.1 209 12 15 ];
+        symbol [ getKey %tmp.2 209 16 22 ];
         %tmp.2 = getv function %tmp.1 :getKey;
         %tmp.3 = invoke %tmp.1 %tmp.2();
-        symbol [ WatchUi %tmp.4 190 28 35 ];
+        symbol [ WatchUi %tmp.4 209 28 35 ];
         %tmp.4 = getm $.Toybox.WatchUi;
-        symbol [ KEY_ENTER %tmp.5 190 36 45 ];
+        symbol [ KEY_ENTER %tmp.5 209 36 45 ];
         %tmp.5 = getv %tmp.4 :KEY_ENTER;
         %tmp.6 = eq %tmp.3 %tmp.5;
-        bf %tmp.6 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_190_8_193_8_if_end;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_190_8_193_8_if_true:
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_190_47_193_8_start:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 191 12 ]
-        symbol [ _v %tmp.8 191 12 14 ];
+        bf %tmp.6 @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_209_8_212_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_209_8_212_8_if_true:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_209_47_212_8_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 210 12 ]
+        symbol [ _v %tmp.8 210 12 14 ];
         %tmp.8 = getv ? :_v;
-        symbol [ open %tmp.9 191 15 19 ];
+        symbol [ open %tmp.9 210 15 19 ];
         %tmp.9 = getv function %tmp.8 :open;
         invoke %tmp.8 %tmp.9();
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 192 12 ]
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 211 12 ]
         %tmp.10 = true;
         ret %tmp.10;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_190_47_193_8_stop:
-        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_190_8_193_8_if_end;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_190_8_193_8_if_end:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 194 8 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_209_47_212_8_stop:
+        goto @_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_209_8_212_8_if_end;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_209_8_212_8_if_end:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 213 8 ]
         %tmp.11 = false;
         ret %tmp.11;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_189_24_195_4_stop:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_208_24_214_4_stop:
     }
-    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 198; @symbol_functiondef = [onTap,198,13,18]; @symbol_param<0> = [evt,198,19,22]; ]
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 217; @symbol_functiondef = [onTap,217,13,18]; @symbol_param<0> = [evt,217,19,22]; ]
     function onTap(evt) {
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_198_24_200_4_start:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 199 8 ]
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_217_24_219_4_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 218 8 ]
         %tmp.1 = true;
         ret %tmp.1;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_198_24_200_4_stop:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_217_24_219_4_stop:
     }
 }
-[ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 204; @symbol_classdef = [SimpleBackDelegate,204,6,24]; @symbol_extends<0> = [WatchUi,204,33,40]; @symbol_extends<1> = [BehaviorDelegate,204,41,57]; ]
+[ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 223; @symbol_classdef = [SimpleBackDelegate,223,6,24]; @symbol_extends<0> = [WatchUi,223,33,40]; @symbol_extends<1> = [BehaviorDelegate,223,41,57]; ]
 class SimpleBackDelegate extends WatchUi.BehaviorDelegate {
-    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 204; ]
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 223; ]
     <init> {
     }
-    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 204; ]
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 223; ]
     static
     <init> {
     }
-    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 205; @symbol_functiondef = [initialize,205,13,23]; ]
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 224; @symbol_functiondef = [initialize,224,13,23]; ]
     function initialize() as Void {
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_205_26_207_4_start:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 206 8 ]
-        symbol [ BehaviorDelegate %tmp.2 206 8 24 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_224_26_226_4_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 225 8 ]
+        symbol [ BehaviorDelegate %tmp.2 225 8 24 ];
         %tmp.2 = getv ? :BehaviorDelegate;
-        symbol [ initialize %tmp.3 206 25 35 ];
+        symbol [ initialize %tmp.3 225 25 35 ];
         %tmp.3 = getv function %tmp.2 :initialize;
         invoke %tmp.2 %tmp.3();
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_205_26_207_4_stop:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_224_26_226_4_stop:
     }
-    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 209; @symbol_functiondef = [onBack,209,13,19]; ]
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 228; @symbol_functiondef = [onBack,228,13,19]; ]
     function onBack() {
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_209_22_212_4_start:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 210 8 ]
-        symbol [ WatchUi %tmp.1 210 8 15 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_228_22_231_4_start:
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 229 8 ]
+        symbol [ WatchUi %tmp.1 229 8 15 ];
         %tmp.1 = getm $.Toybox.WatchUi;
-        symbol [ popView %tmp.2 210 16 23 ];
+        symbol [ popView %tmp.2 229 16 23 ];
         %tmp.2 = getv function %tmp.1 :popView;
-        symbol [ WatchUi %tmp.3 210 24 31 ];
+        symbol [ WatchUi %tmp.3 229 24 31 ];
         %tmp.3 = getm $.Toybox.WatchUi;
-        symbol [ SLIDE_RIGHT %tmp.4 210 32 43 ];
+        symbol [ SLIDE_RIGHT %tmp.4 229 32 43 ];
         %tmp.4 = getv %tmp.3 :SLIDE_RIGHT;
         invoke %tmp.1 %tmp.2(%tmp.4);
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 211 8 ]
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc" 230 8 ]
         %tmp.5 = true;
         ret %tmp.5;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_209_22_212_4_stop:
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_228_22_231_4_stop:
     }
 }
 [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/HomeView.mc"; @line = 1; ]

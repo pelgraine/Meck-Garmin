@@ -81,33 +81,34 @@ _Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_MeckApp_mc_23_27_25_8_st
 _Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_MeckApp_mc_23_8_25_8_if_end:
 _Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_MeckApp_mc_22_27_26_4_stop:
     }
-    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/MeckApp.mc"; @line = 28; @symbol_functiondef = [getInitialView,28,13,27]; ]
+    [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/MeckApp.mc"; @line = 29; @symbol_functiondef = [getInitialView,29,13,27]; ]
     function getInitialView() {
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_MeckApp_mc_28_30_31_4_start:
-[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/MeckApp.mc" 29 8 ]
-        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_MeckApp_mc_28_30_31_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_MeckApp_mc_28_30_31_4_stop" ]
-        %v.1 = local;
-        symbol [ v %v.1 29 12 13 ];
-        symbol [ HomeView %tmp.4 29 20 28 ];
-        %tmp.4 = getv ? :HomeView;
-        %tmp.1 = newc %tmp.4 ();
-        lputv %v.1 %tmp.1;
-        symbol [ v %v.1 29 12 13 ];
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_MeckApp_mc_29_30_32_4_start:
 [ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/MeckApp.mc" 30 8 ]
-        %tmp.5 = newa 2;
-        %tmp.6 = lgetv %v.1;
-        symbol [ v %tmp.6 30 16 17 ];
-        %tmp.7 = dup %tmp.5;
-        %tmp.8 = aputv %tmp.7 0 %tmp.6;
-        symbol [ HomeDelegate %tmp.12 30 23 35 ];
-        %tmp.12 = getv ? :HomeDelegate;
-        %tmp.13 = lgetv %v.1;
-        symbol [ v %tmp.13 30 36 37 ];
-        %tmp.9 = newc %tmp.12 (%tmp.13);
-        %tmp.14 = dup %tmp.8;
-        %tmp.15 = aputv %tmp.14 1 %tmp.9;
-        ret %tmp.15;
-_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_MeckApp_mc_28_30_31_4_stop:
+        [ "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_MeckApp_mc_29_30_32_4_start" "_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_MeckApp_mc_29_30_32_4_stop" ]
+        %v.1 = local;
+        symbol [ v %v.1 30 12 13 ];
+        symbol [ NodeListView %tmp.4 30 20 32 ];
+        %tmp.4 = getv ? :NodeListView;
+        %tmp.5 = true;
+        %tmp.1 = newc %tmp.4 (%tmp.5);
+        lputv %v.1 %tmp.1;
+        symbol [ v %v.1 30 12 13 ];
+[ "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/MeckApp.mc" 31 8 ]
+        %tmp.6 = newa 2;
+        %tmp.7 = lgetv %v.1;
+        symbol [ v %tmp.7 31 16 17 ];
+        %tmp.8 = dup %tmp.6;
+        %tmp.9 = aputv %tmp.8 0 %tmp.7;
+        symbol [ NodeListDelegate %tmp.13 31 23 39 ];
+        %tmp.13 = getv ? :NodeListDelegate;
+        %tmp.14 = lgetv %v.1;
+        symbol [ v %tmp.14 31 40 41 ];
+        %tmp.10 = newc %tmp.13 (%tmp.14);
+        %tmp.15 = dup %tmp.9;
+        %tmp.16 = aputv %tmp.15 1 %tmp.10;
+        ret %tmp.16;
+_Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_MeckApp_mc_29_30_32_4_stop:
     }
 }
 [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/MeckApp.mc"; @line = 1; ]
