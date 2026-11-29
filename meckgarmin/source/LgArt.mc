@@ -7,8 +7,10 @@ using Toybox.Lang;
 // placeholder colours (resources/drawables/loragotchi). Each placeholder
 // stands for a group of pixels with a fixed colour plus amounts of the body,
 // fin and eye colours (or of the egg tint / headstone ornament). A strip is
-// copied into a palette picture once, then given the real colours by
-// swapping its palette.
+// copied into a palette picture once, given the real colours by swapping its
+// palette, then copied into an ordinary full-colour picture; only that one is
+// drawn on the screen (drawing the palette pictures directly flashed boxes
+// round the pet on the fenix 7S).
 //   animal strips: 9 frames across (one tail beat), row 0 facing right,
 //                  row 1 facing left; see-through around the animal
 //   egg strip: 7 growth frames, 5 hatching frames, the Mystery egg, each
@@ -130,7 +132,7 @@ class LgArt {
         return pal;
     }
 
-    // A strip in a palette picture, recoloured; cached by key (at most 4).
+    // A strip, recoloured and copied into a full-colour picture; cached by key (at most 4).
     function strip(key, bitmapId, tableId, nAmounts, cols, seeThrough) {
         if (_cache.hasKey(key)) {
             var old = _cache.get(key);
@@ -158,7 +160,22 @@ class LgArt {
         }
         bdc.drawBitmap(0, 0, raw);
         bb.setPalette(palette(readTable(tableId, 3 + nAmounts), cols, first));
-        var e = {:ref => ref, :w => raw.getWidth(), :h => raw.getHeight()};
+        // copy the recoloured strip once into an ordinary full-colour picture
+        // (no palette); only that is drawn on the screen
+        var fullRef = Graphics.createBufferedBitmap({:width => raw.getWidth(), :height => raw.getHeight()});
+        var full = fullRef.get();
+        if (full == null) {
+            return null;
+        }
+        var fdc = full.getDc();
+        if (seeThrough) {
+            fdc.setColor(Graphics.COLOR_TRANSPARENT, Graphics.COLOR_TRANSPARENT);
+            fdc.clear();
+        }
+        fdc.drawBitmap(0, 0, bb);
+        bb = null;
+        ref = null;
+        var e = {:ref => fullRef, :w => raw.getWidth(), :h => raw.getHeight()};
         _cache.put(key, e);
         _order.add(key);
         while (_order.size() > 4) {
