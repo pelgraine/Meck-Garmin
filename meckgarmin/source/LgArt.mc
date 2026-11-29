@@ -17,7 +17,7 @@ using Toybox.Lang;
 class LgArt {
 
     const FRAMES = 9;
-    const PERIOD_MS = 1111;        // one tail beat, as the P4 (0.9 a second)
+    const PERIOD_MS = 1287;        // one tail beat: 9 frames at 7 a second
     const EGG_PROGRESS = [0, 10, 25, 40, 55, 70, 85];
 
     var _placeholders;              // the 62 placeholder colours, in group order

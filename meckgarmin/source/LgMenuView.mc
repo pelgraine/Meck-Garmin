@@ -8,8 +8,8 @@ using Toybox.System;
 // Lines are grouped by height on the P4 page: the top line is the title, a
 // line starting ">" is the highlighted row, text further right on the same
 // line is the row's value, and a line the P4 centres stays centred.
-// Buttons: Up / Down move, hold Up / hold Down change page (Stats, DX Visit,
-// Options), Start selects, Back goes back.
+// Buttons: Up / Down move, Start selects, hold Start changes page (Stats,
+// DX Visit, Options), Back goes back.
 class LgMenuView extends WatchUi.View {
 
     const MAIN_PAGES = [1, 4, 5];   // Stats, DX visit, Options (P4 page numbers)
@@ -63,6 +63,13 @@ class LgMenuView extends WatchUi.View {
             _backAt = System.getTimer();
         }
         gLink.lgInput(0, k);
+    }
+
+    // hold Start: the P4's next main page (a sideways swipe on the P4)
+    function nextPage() {
+        _keySeq = gModel.lgInputSeq;
+        _waitKey = true;
+        gLink.lgInput(3, 1);
     }
 
     // P4 titles in the watch's style ("Choose Pet": the P4 is Water only)
@@ -210,21 +217,21 @@ class LgMenuView extends WatchUi.View {
                 }
             }
         }
-        Draw.footer(dc, (mainIdx >= 0) ? "Hold Up/Down: page" : "Start: select");
+        Draw.footer(dc, (mainIdx >= 0) ? "Hold Start: page" : "Start: select");
         if (p.get(:alert) != null) {
             ChannelView.drawToastStatic(dc, p.get(:alert));
         }
     }
 }
 
-// Up and Down are timed here: a short press moves, a hold (2/3 s) changes
-// page. The built-in next / previous / menu actions do nothing on this screen
-// so a press is never acted on twice.
+// Up and Down are the watch's own next / previous actions. Start is timed
+// here: a short press selects, a hold (2/3 s) changes page. The built-in
+// select and menu actions do nothing on this screen so a press is never acted
+// on twice.
 class LgMenuDelegate extends WatchUi.BehaviorDelegate {
     const HOLD_MS = 650;
     var _v;
-    var _upAt = -1;
-    var _downAt = -1;
+    var _startAt = -1;
 
     function initialize(v) {
         BehaviorDelegate.initialize();
@@ -232,14 +239,8 @@ class LgMenuDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function onKeyPressed(evt) {
-        var k = evt.getKey();
-        if (k == WatchUi.KEY_UP) {
-            _upAt = System.getTimer();
-            gSched.after(HOLD_MS, "lghold", method(:holdCheck));
-            return true;
-        }
-        if (k == WatchUi.KEY_DOWN) {
-            _downAt = System.getTimer();
+        if (evt.getKey() == WatchUi.KEY_ENTER) {
+            _startAt = System.getTimer();
             gSched.after(HOLD_MS, "lghold", method(:holdCheck));
             return true;
         }
@@ -247,44 +248,40 @@ class LgMenuDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function onKeyReleased(evt) {
-        var k = evt.getKey();
-        if (k == WatchUi.KEY_UP) {
-            if (_upAt >= 0) {
-                _upAt = -1;
+        if (evt.getKey() == WatchUi.KEY_ENTER) {
+            if (_startAt >= 0) {
+                _startAt = -1;
                 gSched.cancel("lghold");
-                _v.key(2);
-            }
-            return true;
-        }
-        if (k == WatchUi.KEY_DOWN) {
-            if (_downAt >= 0) {
-                _downAt = -1;
-                gSched.cancel("lghold");
-                _v.key(3);
+                _v.key(4);
             }
             return true;
         }
         return false;
     }
 
-    // still held after HOLD_MS: change page
+    // Start still held after HOLD_MS: change page
     function holdCheck() {
-        if (_upAt >= 0) {
-            _upAt = -1;
-            _v.key(0);
-        } else if (_downAt >= 0) {
-            _downAt = -1;
-            _v.key(1);
+        if (_startAt >= 0) {
+            _startAt = -1;
+            _v.nextPage();
         }
     }
 
-    function onNextPage() { return true; }
-    function onPreviousPage() { return true; }
+    function onPreviousPage() {
+        _v.key(2);
+        return true;
+    }
+
+    function onNextPage() {
+        _v.key(3);
+        return true;
+    }
+
     function onMenu() { return true; }
+    function onSelect() { return true; }
 
     function onKey(evt) {
         if (evt.getKey() == WatchUi.KEY_ENTER) {
-            _v.key(4);
             return true;
         }
         return false;

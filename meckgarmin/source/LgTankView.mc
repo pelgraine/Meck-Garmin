@@ -7,7 +7,7 @@ var gLgArt = null;   // LgArt, made on first use
 
 // LoRaGotchi tank (Meck-P4 with LoRaGotchi). The pet lives on the P4; the
 // watch asks for the tank page every 1.5 s (NodeLink.lgPageFetch) and draws
-// it itself at 8 frames a second, in the P4's own art:
+// it itself at 7 frames a second, in the P4's own art:
 //   background   the P4 tank scenery (reef pulled in, greener seagrass and
 //                stronger coral for the watch)
 //   animals      the pet and any visitor, in the colours the P4 sends; they
@@ -25,7 +25,7 @@ class LgTankView extends WatchUi.View {
     const SCALE = 1.875;        // panel pixels per LoRaGotchi page pixel
     const BAND_SHIFT = 32;      // swim band moved down, as Meck-Fish's tall tank
     const PAGE_W = 128;
-    const FRAME_MS = 125;       // 8 frames a second
+    const FRAME_MS = 143;       // 7 frames a second
     const POLL_MS = 1500;
 
     // watch-only background bubble stream

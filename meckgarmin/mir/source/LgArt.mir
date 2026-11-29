@@ -46,7 +46,7 @@ class LgArt {
     [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc"; @line = 19; @position = 10; @symbol_constdef = [FRAMES,19,10,16]; ]
     const FRAMES = 9;
     [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc"; @line = 20; @position = 10; @symbol_constdef = [PERIOD_MS,20,10,19]; ]
-    const PERIOD_MS = 1111;
+    const PERIOD_MS = 1287;
     [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc"; @line = 21; @position = 10; @symbol_constdef = [EGG_PROGRESS,21,10,22]; ]
     const EGG_PROGRESS;
     [ @file = "/Users/elizabethseabrooke/Meck-Garmin/meckgarmin/source/LgArt.mc"; @line = 23; @position = 8; @symbol_vardef = [_placeholders,23,8,21]; ]
