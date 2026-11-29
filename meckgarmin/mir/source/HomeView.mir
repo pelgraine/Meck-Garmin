@@ -204,7 +204,7 @@ _Users_elizabethseabrooke_Meck_Garmin_meckgarmin_source_HomeView_mc_50_8_52_8_if
         %tmp.23 = aputv %tmp.22 %tmp.20 %tmp.21;
         %tmp.25 = const :color;
         symbol [ color %tmp.25 54 40 45 const ];
-        %tmp.26 = 0x00BCD4;
+        %tmp.26 = 0xAA0055;
         %tmp.27 = dup %tmp.23;
         %tmp.28 = aputv %tmp.27 %tmp.25 %tmp.26;
         invoke %tmp.16 %tmp.17(%tmp.28);

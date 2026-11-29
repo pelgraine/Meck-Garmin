@@ -51,7 +51,7 @@ class HomeView extends WatchUi.View {
             return _tiles;
         }
         var t = _tiles.slice(0, _tiles.size());
-        t.add({:label => "LoRaGotchi", :color => 0x00BCD4});
+        t.add({:label => "LoRaGotchi", :color => 0xAA0055});
         return t;
     }
 
